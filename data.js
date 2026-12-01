@@ -45,7 +45,7 @@ const PRODUCTS = [
     dHe:"יד שנייה · זהב 14K מלא, לא ציפוי · לוח כסוף עם מחוגים מוזהבים · שעון וינטג׳ משנות השישים · רצועת עור חומה · מק״ט HAY-1008",
     dEn:"Pre-owned · Solid 14K gold, not plated · Silver dial with gold-tone hands · 1960s vintage piece · Brown leather strap · SKU HAY-1008" },
 
-  { id:"men-14", sku:"HAY-1009", cat:"men", name:{he:"שעון הסרט הצהוב, מהדורה מוגבלת 07.10.2023", en:"Yellow Ribbon Watch, Limited Edition 07.10.2023"}, price:200, cond:"new", img:"images/products/men-14-1.webp?v=20261023",
+  { id:"men-14", sku:"HAY-1009", lastUnit:true, cat:"men", name:{he:"שעון הסרט הצהוב, מהדורה מוגבלת 07.10.2023", en:"Yellow Ribbon Watch, Limited Edition 07.10.2023"}, price:200, cond:"new", img:"images/products/men-14-1.webp?v=20261023",
     imgs:["images/products/men-14-1.webp?v=20261023","images/products/men-14-2.webp?v=20261023"],
     dHe:"כשכל דקה נושאת בתוכה רגעים של זיכרון ומשמעות, הגיע הזמן לשעון שיש לו נשמה. שעון זה הוא לא רק אביזר, הוא תזכורת לרגעים החשובים באמת. בואו לרכוש את השעון שיספר את הסיפור שלכם, כי הזמן לא עוצר, אבל הזיכרונות נשארים לנצח. יחידות בודדות · מק״ט HAY-1009",
     dEn:"When every minute carries moments of memory and meaning, it is time for a watch with a soul. This watch is not just an accessory, it is a reminder of the moments that truly matter. Come and get the watch that will tell your story, because time does not stop, but memories remain forever. Limited units · SKU HAY-1009" },
@@ -60,7 +60,7 @@ const PRODUCTS = [
     dHe:"יד שנייה · דגם Santos-Dumont, מארז Large Model · מארז פלדה מוברשת מרובע עם ברגים גלויים במסגרת, בהשראת השעון שעיצב לואי קרטייה ב-1904 עבור הטייס אלברטו סנטוס-דומון, ונחשב לאחד השעונים הראשונים שנועדו לענידה על פרק היד · לוח כסוף עם ספרות רומיות ומחוגים כחולים · כתר עם אבן ספיר · רצועת עור תנין כחולה-שחורה · מק״ט HAY-1011",
     dEn:"Pre-owned · Santos-Dumont model, Large Model case · Brushed steel square case with exposed screws on the bezel, inspired by the watch Louis Cartier designed in 1904 for aviator Alberto Santos-Dumont, regarded as one of the first watches made for the wrist · Silver dial with Roman numerals and blue hands · Sapphire-set crown · Blue-black alligator leather strap · SKU HAY-1011" },
 
-  { id:"men-17", sku:"HAY-1012", cat:"men", brand:"Rolex", name:{he:"Rolex Oyster Perpetual וינטג׳ (לוח שמפניה, 34 מ״מ)", en:"Vintage Rolex Oyster Perpetual (Champagne Dial, 34mm)"}, price:13000, cond:"used",
+  { id:"men-17", sku:"HAY-1012", sold:true, cat:"men", brand:"Rolex", name:{he:"Rolex Oyster Perpetual וינטג׳ (לוח שמפניה, 34 מ״מ)", en:"Vintage Rolex Oyster Perpetual (Champagne Dial, 34mm)"}, price:13000, cond:"used",
     img:"images/products/men-17-2.webp?v=20261023", imgs:["images/products/men-17-2.webp?v=20261023","images/products/men-17-1.webp?v=20261023","images/products/men-17-3.webp?v=20261023","images/products/men-17-4.webp?v=20261023"],
     dHe:"יד שנייה · וינטג׳ · קוטר 34 מ״מ · מארז וביזל בצבע זהב צהוב · לוח שמפניה עם סממני מקל ללא ספרות · זכוכית פלקסיגלס · תנועה אוטומטית · רצועת עור שחורה · מק״ט HAY-1012",
     dEn:"Pre-owned · Vintage · 34mm case · Yellow gold case and bezel · Champagne dial with baton markers, no numerals · Plexiglass crystal · Automatic movement · Black leather strap · SKU HAY-1012" },
@@ -203,9 +203,10 @@ function fmtPrice(n){ return "₪" + Number(n).toLocaleString("en-US"); }
 function availabilityHtml(p){
   const isSold = p.sold === true;
   const isAvailable = !isSold && p.available !== false; // default: available, unless sold or explicitly set to false
-  const cls = isAvailable ? "available" : "unavailable";
-  const heTxt = isSold ? "נמכר" : (isAvailable ? "זמין" : "לא זמין");
-  const enTxt = isSold ? "Sold" : (isAvailable ? "Available" : "Unavailable");
+  const isLast = isAvailable && p.lastUnit === true; // still purchasable, but only one left
+  const cls = isLast ? "available last-unit" : (isAvailable ? "available" : "unavailable");
+  const heTxt = isSold ? "נמכר" : (isLast ? "יחידה אחרונה במלאי" : (isAvailable ? "זמין" : "לא זמין"));
+  const enTxt = isSold ? "Sold" : (isLast ? "Last unit in stock" : (isAvailable ? "Available" : "Unavailable"));
   return `<span class="avail-badge ${cls}"><span class="avail-dot"></span><span class="he-txt">${heTxt}</span><span class="en-txt">${enTxt}</span></span>`;
 }
 

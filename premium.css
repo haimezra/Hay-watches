@@ -381,6 +381,11 @@ footer{
 .badge, .badge.used, .avail-badge{ background:rgba(10,10,16,.82) !important; }
 /* infinite box-shadow pulse on every card's availability dot = constant repaints while scrolling */
 .avail-dot, .avail-badge.unavailable .avail-dot{ animation:none !important; box-shadow:none !important; }
+/* "last unit in stock": yellow dot that blinks (opacity only, cheap to paint) */
+.avail-badge.last-unit{ color:#FFD84D !important; }
+.avail-badge.last-unit .avail-dot{ background:#FFD84D !important; animation:lastUnitBlink 1s ease-in-out infinite !important; }
+@keyframes lastUnitBlink{ 0%,100%{ opacity:1; } 50%{ opacity:.15; } }
+@media (prefers-reduced-motion:reduce){ .avail-badge.last-unit .avail-dot{ animation:none !important; } }
 /* let the browser skip rendering of long, off-screen blocks */
 footer{ content-visibility:auto; contain-intrinsic-size:auto 420px; }
 
