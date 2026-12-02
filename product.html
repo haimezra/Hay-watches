@@ -202,8 +202,8 @@
       <div class="pd-price" id="pdPrice">${fmtPrice(p.price)}</div>
       <p class="pd-desc">
         ${(p.strap || p.cat==='accessories') ? `<span class="he-txt">${p.dHe}.</span><span class="en-txt">${p.dEn}.</span>` : `
-        <span class="he-txt">${p.dHe}. שעון זה עומד בתקני האיכות המחמירים שלנו ומגיע עם תעודת אחריות ואריזה מקורית.</span>
-        <span class="en-txt">${p.dEn}. This piece meets our strict quality standards and arrives with a warranty certificate and original packaging.</span>`}
+        <span class="he-txt">${p.dHe}. שעון זה עומד בתקני האיכות המחמירים שלנו ${p.cond==='used' ? 'ומגיע עם כרטיס ואחריות של 6 חודשים על התנועה הפנימית, בדרך כלל עם קופסה (לעיתים ללא קופסה).' : 'ומגיע באריזה ובתעודות כמו חדש.'}</span>
+        <span class="en-txt">${p.dEn}. This piece meets our strict quality standards ${p.cond==='used' ? 'and comes with a card and a 6-month warranty on the movement, usually with a box (occasionally without one).' : 'and arrives boxed with its papers, as new.'}</span>`}
       </p>
       ${p.strap ? '<div id="strapOpts"></div>' : ''}
       ${p.boxColors ? '<div id="boxOpts"></div>' : ''}
@@ -235,8 +235,8 @@
         <details class="pd-policy">
           <summary><span class="he-txt">החזרות ואחריות</span><span class="en-txt">Returns &amp; Warranty</span></summary>
           <div class="pd-policy-body">
-            <span class="he-txt">ניתן להחזיר מוצר תוך 14 יום ממועד הקבלה, במצבו המקורי ועם כל האריזות והתעודות. כל שעון חדש מגיע עם שנתיים אחריות יצרן; שעונים יד שנייה מגיעים עם תעודת בדיקה ואחריות של 6 חודשים על התנועה הפנימית.</span>
-            <span class="en-txt">Items may be returned within 14 days of receipt, in original condition with all packaging and certificates. New watches include a 2-year manufacturer warranty; pre-owned watches come with an inspection certificate and a 6-month movement warranty.</span>
+            <span class="he-txt">ניתן להחזיר מוצר תוך 14 יום ממועד הקבלה, במצבו המקורי ועם כל האריזות והתעודות. שעונים חדשים מגיעים באריזה ובתעודות כמו חדש, עם אחריות יצרן של שנתיים לפחות (בדגמים מסוימים אחריות עולמית מהיצרן, בהתאם לדגם ולשנת ההוצאה). שעונים יד שנייה מגיעים עם כרטיס, בדרך כלל עם קופסה (לעיתים ללא קופסה), ואחריות של 6 חודשים על התנועה הפנימית.</span>
+            <span class="en-txt">Items may be returned within 14 days of receipt, in original condition with all packaging and certificates. New watches come boxed with their papers, as new, with a manufacturer warranty of at least 2 years (some models carry a worldwide manufacturer warranty, depending on the model and year of issue). Pre-owned watches come with a card, usually with a box (occasionally without one), and a 6-month warranty on the movement.</span>
           </div>
         </details>
       </div>
