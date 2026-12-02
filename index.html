@@ -430,6 +430,7 @@
 .sw-form{ gap:16px !important; }
 .sw-form input:not([type=file]), .sw-form select{ font-size:1rem !important; padding:15px 16px !important; }
 .sw-file{ font-size:.98rem !important; padding:15px 16px !important; }
+.sw-form input[type=checkbox]{ width:18px !important; height:18px !important; padding:0 !important; }
 .sw-status{ font-size:.95rem !important; }
 @media (max-width:720px){ .sw-card{ gap:28px !important; } }
 
@@ -814,6 +815,10 @@ html body #policy .wrap{ max-width:1000px !important; }
           </select>
           <input class="full" type="text" name="watch" placeholder="מותג, דגם ושנת רכישה / Brand, model &amp; year" required>
           <label class="sw-file full"><input type="file" name="attachment" accept="image/*"><span id="swFileName"><span class="he-txt">צירוף תמונה של השעון</span><span class="en-txt">Attach a photo of the watch</span></span></label>
+          <label class="full" style="display:flex; align-items:flex-start; gap:10px; font-size:.88rem; line-height:1.6; cursor:pointer; color:var(--mute);">
+            <input type="checkbox" name="consent" style="flex:none; width:18px; height:18px; margin:3px 0 0; padding:0; accent-color:#9b6ef3; cursor:pointer;">
+            <span><span class="he-txt">קראתי ואני מסכים/ה ל<a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline;">מדיניות הפרטיות</a>, ומאשר/ת שהפרטים והתמונה ישמשו להערכת השעון ולחזרה אליי.</span><span class="en-txt">I have read and agree to the <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline;">Privacy Policy</a> (Hebrew), and consent to my details and photo being used to evaluate the watch and contact me.</span></span>
+          </label>
           <button type="submit" class="btn solid full"><span class="he-txt">שליחה לבדיקה</span><span class="en-txt">Send for evaluation</span></button>
           <div class="sw-status full" id="swStatus" role="status" aria-live="polite"></div>
         </form>
@@ -843,15 +848,15 @@ html body #policy .wrap{ max-width:1000px !important; }
         <span class="he-txt">תנאי שימוש</span><span class="en-txt">Terms of Use</span>
       </h3>
       <p style="margin-bottom:22px;">
-        <span class="he-txt">השימוש באתר ובביצוע הזמנות מהווה הסכמה לתנאים אלו. המחירים המוצגים כוללים מע״מ ואינם כוללים דמי משלוח, אלא אם צוין אחרת. החברה שומרת לעצמה את הזכות לעדכן מחירים וזמינות מוצרים ללא הודעה מוקדמת. שעונים המוצגים כ״יד שנייה״ נבדקים ומתועדים במלואם לפני מכירה, וכל פרט על מצבם מוצג בעמוד המוצר.</span>
-        <span class="en-txt">Using this site and placing an order constitutes agreement to these terms. Listed prices include VAT and exclude shipping unless stated otherwise. HAY Watches reserves the right to update prices and availability without prior notice. Watches listed as "pre-owned" are inspected and fully documented before sale, with condition details shown on each product page.</span>
+        <span class="he-txt">השימוש באתר ובביצוע הזמנות מהווה הסכמה לתנאים אלו. המחירים המוצגים כוללים מע״מ ואינם כוללים דמי משלוח, אלא אם צוין אחרת. החברה שומרת לעצמה את הזכות לעדכן מחירים וזמינות מוצרים ללא הודעה מוקדמת. שעונים המוצגים כ״יד שנייה״ נבדקים ומתועדים במלואם לפני מכירה, וכל פרט על מצבם מוצג בעמוד המוצר. <a href="terms.html" style="text-decoration:underline;">לתקנון המלא</a>.</span>
+        <span class="en-txt">Using this site and placing an order constitutes agreement to these terms. Listed prices include VAT and exclude shipping unless stated otherwise. HAY Watches reserves the right to update prices and availability without prior notice. Watches listed as "pre-owned" are inspected and fully documented before sale, with condition details shown on each product page. <a href="terms.html" style="text-decoration:underline;">Read the full terms</a> (Hebrew).</span>
       </p>
       <h3 class="serif" style="font-size:1.05rem; margin-bottom:8px;">
         <span class="he-txt">מדיניות פרטיות</span><span class="en-txt">Privacy Policy</span>
       </h3>
       <p>
-        <span class="he-txt">אנו אוספים פרטים אישיים (שם, טלפון, אימייל וכתובת) לצורך עיבוד הזמנות, משלוח ותקשורת שירות בלבד, ולא נעביר אותם לצד שלישי למטרות שיווקיות ללא הסכמתכם. האתר עושה שימוש בעוגיות (Cookies) לשיפור חוויית הגלישה. לבקשת עיון, תיקון או מחיקת מידע אישי, ניתן לפנות אלינו במייל <a href="mailto:info@haywatches.co.il" class="email-em">info@haywatches.co.il</a> או בטלפון 02-9999119.</span>
-        <span class="en-txt">We collect personal details (name, phone, email, address) solely to process orders, arrange shipping and provide customer service, and never share them with third parties for marketing without your consent. The site uses cookies to improve browsing experience. To review, correct or delete your personal data, contact us at <a href="mailto:info@haywatches.co.il" class="email-em">info@haywatches.co.il</a> or 02-9999119.</span>
+        <span class="he-txt">אנו אוספים פרטים אישיים (שם, טלפון, אימייל וכתובת) לצורך עיבוד הזמנות, משלוח ותקשורת שירות בלבד, ולא נעביר אותם לצד שלישי למטרות שיווקיות ללא הסכמתכם. האתר עושה שימוש בעוגיות (Cookies) לשיפור חוויית הגלישה. לבקשת עיון, תיקון או מחיקת מידע אישי, ניתן לפנות אלינו במייל <a href="mailto:info@haywatches.co.il" class="email-em">info@haywatches.co.il</a> או בטלפון 02-9999119. <a href="privacy.html" style="text-decoration:underline;">למדיניות הפרטיות המלאה</a>.</span>
+        <span class="en-txt">We collect personal details (name, phone, email, address) solely to process orders, arrange shipping and provide customer service, and never share them with third parties for marketing without your consent. The site uses cookies to improve browsing experience. To review, correct or delete your personal data, contact us at <a href="mailto:info@haywatches.co.il" class="email-em">info@haywatches.co.il</a> or 02-9999119. <a href="privacy.html" style="text-decoration:underline;">Read the full privacy policy</a> (Hebrew).</span>
       </p>
     </div>
   </div>
@@ -880,7 +885,9 @@ html body #policy .wrap{ max-width:1000px !important; }
           <li><a href="contact.html#shipping"><span class="he-txt">משלוחים והחזרות</span><span class="en-txt">Shipping &amp; Returns</span></a></li>
           <li><a href="contact.html#warranty"><span class="he-txt">אחריות</span><span class="en-txt">Warranty</span></a></li>
           <li><a href="contact.html"><span class="he-txt">צור קשר</span><span class="en-txt">Contact</span></a></li>
-          <li><a href="#policy"><span class="he-txt">תקנון ומדיניות פרטיות</span><span class="en-txt">Terms &amp; Privacy</span></a></li>
+          <li><a href="terms.html"><span class="he-txt">תקנון האתר</span><span class="en-txt">Terms of Use</span></a></li>
+          <li><a href="privacy.html"><span class="he-txt">מדיניות פרטיות</span><span class="en-txt">Privacy Policy</span></a></li>
+          <li><a href="accessibility.html"><span class="he-txt">הצהרת נגישות</span><span class="en-txt">Accessibility</span></a></li>
           <li class="foot-contact" style="margin-top:14px;"><a href="tel:029999119">📞 02-9999119</a></li>
           <li class="foot-contact"><a href="mailto:info@haywatches.co.il" class="email-em">✉ info@haywatches.co.il</a></li>
         </ul>
@@ -901,8 +908,8 @@ html body #policy .wrap{ max-width:1000px !important; }
   </div>
 </footer>
 
-<script src="data.js?v=202612011800"></script>
-<script src="main.js?v=202610291200"></script>
+<script src="data.js?v=202612021800"></script>
+<script src="main.js?v=202612021800"></script>
 <script>
   // Homepage shows the curated "featured" products from the shared catalog (data.js)
   function prodCardHtml(p){
@@ -961,6 +968,7 @@ html body #policy .wrap{ max-width:1000px !important; }
       if(f.botcheck.value) return;
       const name = f.name.value.trim(), phone = f.phone.value.trim(), watch = f.watch.value.trim();
       if(!name || !phone || !watch){ say('err','נא למלא שם, טלפון ופרטי השעון.','Please fill in name, phone and watch details.'); return; }
+      if(!f.consent.checked){ say('err','יש לאשר את מדיניות הפרטיות כדי לשלוח.','Please accept the privacy policy to send.'); return; }
       const img = file.files[0];
       if(img && (!/^image\//.test(img.type) || img.size > 5*1024*1024)){ say('err','נא לצרף תמונה עד 5MB.','Please attach an image up to 5MB.'); return; }
       const btn = f.querySelector('button'); btn.disabled = true; say('', 'שולח...', 'Sending...');

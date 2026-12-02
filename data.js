@@ -226,6 +226,38 @@ function productImgHtml(p){
   </div>`;
 }
 
+// ===== Terms confirmation before payment =====
+// Shows a small dialog with a required checkbox (terms + privacy policy). Resolves true only if the visitor agrees.
+function confirmTerms(){
+  return new Promise(function(resolve){
+    const prevFocus = document.activeElement;
+    const ov = document.createElement('div');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:rgba(5,4,10,.78);display:flex;align-items:center;justify-content:center;padding:18px;';
+    ov.innerHTML =
+      '<div role="dialog" aria-modal="true" aria-labelledby="ctTitle" dir="rtl" style="background:#131019;color:#F3F0FA;border:1px solid rgba(155,110,243,.35);border-radius:4px;max-width:420px;width:100%;padding:26px 24px;font-family:inherit;line-height:1.7;">' +
+        '<h3 id="ctTitle" style="margin:0 0 10px;font-size:1.2rem;font-weight:500;">לפני התשלום</h3>' +
+        '<label style="display:flex;align-items:flex-start;gap:10px;font-size:.95rem;cursor:pointer;">' +
+          '<input type="checkbox" id="ctOk" style="flex:none;width:18px;height:18px;margin:4px 0 0;accent-color:#9b6ef3;cursor:pointer;">' +
+          '<span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank" rel="noopener" style="color:#b99bff;text-decoration:underline;">תקנון האתר</a> ול<a href="privacy.html" target="_blank" rel="noopener" style="color:#b99bff;text-decoration:underline;">מדיניות הפרטיות</a>.</span>' +
+        '</label>' +
+        '<div style="display:flex;gap:10px;margin-top:20px;">' +
+          '<button type="button" id="ctGo" disabled style="flex:1;padding:12px;border:1px solid #9b6ef3;background:#9b6ef3;color:#fff;border-radius:2px;font:inherit;cursor:not-allowed;opacity:.5;">המשך לתשלום</button>' +
+          '<button type="button" id="ctNo" style="padding:12px 18px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#F3F0FA;border-radius:2px;font:inherit;cursor:pointer;">ביטול</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(ov);
+    const ok = ov.querySelector('#ctOk'), go = ov.querySelector('#ctGo'), no = ov.querySelector('#ctNo');
+    function done(v){ document.removeEventListener('keydown', onKey); ov.remove(); try{ prevFocus && prevFocus.focus(); }catch(e){} resolve(v); }
+    function onKey(e){ if(e.key === 'Escape') done(false); }
+    document.addEventListener('keydown', onKey);
+    ok.addEventListener('change', function(){ go.disabled = !ok.checked; go.style.opacity = ok.checked ? '1' : '.5'; go.style.cursor = ok.checked ? 'pointer' : 'not-allowed'; });
+    go.addEventListener('click', function(){ if(ok.checked) done(true); });
+    no.addEventListener('click', function(){ done(false); });
+    ov.addEventListener('click', function(e){ if(e.target === ov) done(false); });
+    ok.focus();
+  });
+}
+
 // ===== סליקת HYPAY (יאד) =====
 // הלקוח שולח לשרת רק מזהה מוצר ואפשרויות. המחיר, שם המוצר וחתימת התשלום נקבעים בשרת (api/checkout.js),
 // כך שאי אפשר לשנות מחיר מהדפדפן.
@@ -251,6 +283,7 @@ async function buyNow(productId, opts){
   if(_buying) return;
   _buying = true;
   try{
+    if(!(await confirmTerms())) return;
     const r = await fetch('/api/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

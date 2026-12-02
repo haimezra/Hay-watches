@@ -65,7 +65,7 @@ document.querySelectorAll('form.newsletter').forEach(function(form){
   const consent = document.createElement('label');
   consent.style.cssText = 'display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:.85rem;line-height:1.5;cursor:pointer;';
   consent.innerHTML = '<input type="checkbox" id="nlConsent" style="margin-top:3px;flex:none;width:16px;height:16px;accent-color:#9b6ef3;cursor:pointer;">' +
-    '<span>קראתי ואני מאשר/ת את <a href="index.html#policy" target="_blank" rel="noopener" style="text-decoration:underline;">מדיניות הפרטיות</a> ומסכים/ה לקבל עדכונים למייל.</span>';
+    '<span>קראתי ואני מאשר/ת את <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline;">מדיניות הפרטיות</a> ומסכים/ה לקבל מ-HAY Watches דיוור פרסומי (פרסומות ועדכונים) למייל. ניתן להסיר את ההסכמה בכל עת.</span>';
   form.insertAdjacentElement('afterend', consent);
   const cb = consent.querySelector('input');
 

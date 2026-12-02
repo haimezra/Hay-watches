@@ -305,6 +305,7 @@
     if(busy) return; busy = true;
     var btn = $('gbNext'); btn.disabled = true;
     try{
+      if(!(await confirmTerms())) return;
       var r = await fetch('/api/checkout', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ gift:payload() }) });
       var data = await r.json().catch(function(){ return {}; });
       if(r.ok && data.ok && typeof data.url==='string' && (data.url.indexOf('https://pay.hyp.co.il/')===0 || data.url.indexOf('https://icom.yaad.net/')===0)){ location.href = data.url; return; }

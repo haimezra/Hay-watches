@@ -136,6 +136,10 @@
       <input type="text" id="ctWebsite" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; top:0; inset-inline-start:0; width:1px; height:1px; opacity:0; pointer-events:none; overflow:hidden;">
       <label for="ctMsg"><span class="he-txt">הודעה</span><span class="en-txt">Message</span></label>
       <textarea id="ctMsg" required></textarea>
+      <label for="ctConsent" style="display:flex; align-items:flex-start; gap:10px; margin:14px 0 4px; font-size:.9rem; line-height:1.6; cursor:pointer;">
+        <input id="ctConsent" type="checkbox" required style="flex:none; width:18px; height:18px; margin:3px 0 0; padding:0; accent-color:#9b6ef3; cursor:pointer;">
+        <span><span class="he-txt">קראתי ואני מסכים/ה ל<a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline;">מדיניות הפרטיות</a>, ומאשר/ת שהפרטים שמסרתי ישמשו לטיפול בפנייה.</span><span class="en-txt">I have read and agree to the <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline;">Privacy Policy</a> (Hebrew), and consent to my details being used to handle this inquiry.</span></span>
+      </label>
       <button type="submit" id="ctBtn"><span class="he-txt">שליחה</span><span class="en-txt">Send</span></button>
       <p id="ctStatus" role="status" style="margin-top:14px; font-size:.95rem; text-align:center; min-height:1.4em;"></p>
     </form>
@@ -178,7 +182,9 @@
           <li><a href="contact.html#shipping"><span class="he-txt">משלוחים והחזרות</span><span class="en-txt">Shipping &amp; Returns</span></a></li>
           <li><a href="contact.html#warranty"><span class="he-txt">אחריות</span><span class="en-txt">Warranty</span></a></li>
           <li><a href="contact.html"><span class="he-txt">צור קשר</span><span class="en-txt">Contact</span></a></li>
-          <li><a href="index.html#policy"><span class="he-txt">תקנון ומדיניות פרטיות</span><span class="en-txt">Terms &amp; Privacy</span></a></li>
+          <li><a href="terms.html"><span class="he-txt">תקנון האתר</span><span class="en-txt">Terms of Use</span></a></li>
+          <li><a href="privacy.html"><span class="he-txt">מדיניות פרטיות</span><span class="en-txt">Privacy Policy</span></a></li>
+          <li><a href="accessibility.html"><span class="he-txt">הצהרת נגישות</span><span class="en-txt">Accessibility</span></a></li>
           <li class="foot-contact" style="margin-top:14px;"><a href="tel:029999119">📞 02-9999119</a></li>
           <li class="foot-contact"><a href="mailto:info@haywatches.co.il" class="email-em">✉ info@haywatches.co.il</a></li>
         </ul>
@@ -199,8 +205,8 @@
   </div>
 </footer>
 
-<script src="data.js?v=202612011800"></script>
-<script src="main.js?v=202610291200"></script>
+<script src="data.js?v=202612021800"></script>
+<script src="main.js?v=202612021800"></script>
 <script>
   document.getElementById('ctForm').addEventListener('submit', async function(e){
     e.preventDefault();
