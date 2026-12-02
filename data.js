@@ -109,8 +109,8 @@ const PRODUCTS = [
     dEn:"Pre-owned · Tank Large model · 2015 · Like-new condition · Steel rectangular case · White dial with Roman numerals and blue hands · Blue cabochon crown · Black leather strap · SKU HAY-1020" },
   { id:"women-8", sku:"HAY-1021", sold:true, cat:"women", brand:"Rosefield", name:{he:"Rosefield HBBLS בורדו", en:"Rosefield HBBLS Burgundy"}, price:350, cond:"used",
     img:"images/products/women-8-1.webp?v=20261027", imgs:["images/products/women-8-1.webp?v=20261027","images/products/women-8-2.webp?v=20261027"],
-    dHe:"יד שנייה · כמו חדש, לא נענד · אחריות מלאה · דגם HBBLS · מארז פלדה מלבני בגימור כסף · לוח בורדו עם מחוגים וסימני שעות כסופים · רצועת עור בורדו · מגיע בקופסה המקורית של המותג, עם השם ROSEFIELD · מחיר הזדמנות · יחידה אחת במלאי · מק״ט HAY-1021",
-    dEn:"Pre-owned · Like new, never worn · Full warranty · Model HBBLS · Rectangular silver-tone steel case · Burgundy dial with silver hands and indexes · Burgundy leather strap · Comes in the brand's original box, marked ROSEFIELD · Opportunity price · 1 unit in stock · SKU HAY-1021" },
+    dHe:"יד שנייה · כמו חדש, לא נענד · אחריות מלאה · דגם HBBLS · מארז פלדה מלבני בגימור כסף · לוח בורדו עם מחוגים וסימני שעות כסופים · רצועת עור בורדו · מגיע בקופסה המקורית של המותג, עם השם ROSEFIELD · מחיר הזדמנות · מק״ט HAY-1021",
+    dEn:"Pre-owned · Like new, never worn · Full warranty · Model HBBLS · Rectangular silver-tone steel case · Burgundy dial with silver hands and indexes · Burgundy leather strap · Comes in the brand's original box, marked ROSEFIELD · Opportunity price · SKU HAY-1021" },
 
   { id:"women-9", sku:"HAY-1022", available:true, cat:"women", brand:"Cartier", name:{he:"Cartier Tank Solo Large", en:"Cartier Tank Solo Large"}, price:13500, cond:"used",
     img:"images/products/women-9-1.webp?v=20261121", imgs:["images/products/women-9-1.webp?v=20261121"],
