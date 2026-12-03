@@ -45,6 +45,9 @@
 .kd-policy b{ color:var(--pearl); font-weight:500; }
 .kd-policy a{ color:var(--kd-accent); }
 .kd-alert{ border:1px solid var(--kd-soft); border-radius:3px; padding:14px 18px; margin:14px 0; color:var(--pearl); line-height:1.85; background:rgba(155,110,243,.08); }
+.kd-crit{ color:#ff6b6b; font-weight:600; }
+.kd-alert-red{ border-color:rgba(255,107,107,.65); background:rgba(255,80,80,.09); }
+.kd-alert-red b{ color:#ff6b6b; font-weight:700; }
 .kd-contact{ display:flex; flex-wrap:wrap; gap:10px 22px; margin-top:6px; }
 .kd-contact a{ color:var(--pearl); text-decoration:none; border-bottom:1px solid var(--kd-soft); padding-bottom:2px; }
 
