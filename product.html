@@ -55,6 +55,7 @@
 </style>
 <link rel="stylesheet" href="boutique-theme.css?v=202610181200">
 <link rel="stylesheet" href="premium.css?v=202612022330">
+<link rel="stylesheet" href="kids.css?v=202612031100">
 </head>
 <body>
 
@@ -79,6 +80,7 @@
       <a href="index.html#catalog"><span class="he-txt">קטלוג</span><span class="en-txt">Catalog</span></a>
       <a href="category.html?cat=accessories"><span class="he-txt">אביזרים</span><span class="en-txt">Accessories</span></a>
       <a href="gifts.html"><span class="he-txt">מתנות</span><span class="en-txt">Gifts</span></a>
+      <a href="kids.html"><span class="he-txt">שעוני ילדים ונוער</span><span class="en-txt">Kids &amp; Teens Watches</span></a>
       <a href="index.html#magazine"><span class="he-txt">מגזין</span><span class="en-txt">Magazine</span></a>
       <a href="about.html"><span class="he-txt">אודות</span><span class="en-txt">About</span></a>
       <a href="contact.html"><span class="he-txt">צור קשר</span><span class="en-txt">Contact</span></a>
@@ -97,6 +99,7 @@
     <a href="index.html#catalog" onclick="toggleMobileMenu()"><span class="he-txt">קטלוג</span><span class="en-txt">Catalog</span></a>
     <a href="category.html?cat=accessories" onclick="toggleMobileMenu()"><span class="he-txt">אביזרים</span><span class="en-txt">Accessories</span></a>
     <a href="gifts.html" onclick="toggleMobileMenu()"><span class="he-txt">מתנות</span><span class="en-txt">Gifts</span></a>
+    <a href="kids.html" onclick="toggleMobileMenu()"><span class="he-txt">שעוני ילדים ונוער</span><span class="en-txt">Kids &amp; Teens Watches</span></a>
     <a href="index.html#magazine" onclick="toggleMobileMenu()"><span class="he-txt">מגזין</span><span class="en-txt">Magazine</span></a>
     <a href="about.html" onclick="toggleMobileMenu()"><span class="he-txt">אודות</span><span class="en-txt">About</span></a>
     <a href="contact.html" onclick="toggleMobileMenu()"><span class="he-txt">צור קשר</span><span class="en-txt">Contact</span></a>
@@ -141,6 +144,7 @@
           <li><a href="index.html#catalog"><span class="he-txt">קטלוג</span><span class="en-txt">Catalog</span></a></li>
           <li><a href="category.html?cat=accessories"><span class="he-txt">אביזרים</span><span class="en-txt">Accessories</span></a></li>
           <li><a href="gifts.html"><span class="he-txt">מתנות</span><span class="en-txt">Gifts</span></a></li>
+          <li><a href="kids.html"><span class="he-txt">שעוני ילדים ונוער</span><span class="en-txt">Kids &amp; Teens Watches</span></a></li>
           <li><a href="index.html#magazine"><span class="he-txt">מגזין</span><span class="en-txt">Magazine</span></a></li>
           <li><a href="about.html"><span class="he-txt">אודות</span><span class="en-txt">About</span></a></li>
         </ul>
@@ -174,7 +178,7 @@
   </div>
 </footer>
 
-<script src="data.js?v=202612022300"></script>
+<script src="data.js?v=202612031100"></script>
 <script src="main.js?v=202612021800"></script>
 <script>
   const pid = qs('id');
@@ -206,10 +210,14 @@
       <h1><span class="he-txt">${p.name.he}</span><span class="en-txt">${p.name.en}</span></h1>
       <div class="pd-price" id="pdPrice">${fmtPrice(p.price)}</div>
       <p class="pd-desc">
-        ${(p.strap || p.cat==='accessories') ? `<span class="he-txt">${p.dHe}.</span><span class="en-txt">${p.dEn}.</span>` : `
+        ${(p.strap || p.cat==='accessories' || p.cat==='kids') ? `<span class="he-txt">${p.dHe}.</span><span class="en-txt">${p.dEn}.</span>` : `
         <span class="he-txt">${p.dHe}. שעון זה עומד בתקני האיכות המחמירים שלנו ${p.cond==='used' ? 'ומגיע עם כרטיס ואחריות של 6 חודשים על התנועה הפנימית, בדרך כלל עם קופסה (לעיתים ללא קופסה).' : 'ומגיע באריזה ובתעודות כמו חדש.'}</span>
         <span class="en-txt">${p.dEn}. This piece meets our strict quality standards ${p.cond==='used' ? 'and comes with a card and a 6-month warranty on the movement, usually with a box (occasionally without one).' : 'and arrives boxed with its papers, as new.'}</span>`}
       </p>
+      ${p.cat==='kids' ? `<div class="pd-kids-note">
+        <span class="he-txt"><b>שעון לילדים ונוער.</b> ההזמנה מיועדת להורים או לאפוטרופוסים בני 18 ומעלה. הגיל המומלץ הוא המלצה כללית בלבד, וההורה מחליט לפי בגרות הילד. מומלץ להשגיח על ילדים צעירים.${p.kidType==='smart' ? ' <b>שעון חכם:</b> יכולות כמו שיחות, מיקום ולחצן מצוקה משתנות בין הדגמים. השעון דורש בדרך כלל כרטיס SIM ותוכנית של חברת תקשורת בתשלום נפרד, וכן אפליקציית הורים. דיוק המיקום והזמינות תלויים בכיסוי הרשת ובסביבה. לחצן המצוקה אינו תחליף לפנייה לשירותי החירום או להשגחה. המידע על המיקום והשיחות מעובד על ידי היצרן והאפליקציה, ולא על ידי HAY Watches.' : ''} <a href="kids.html#usage">למדיניות השימוש המלאה</a></span>
+        <span class="en-txt"><b>A watch for kids and teens.</b> Orders are for parents or legal guardians aged 18 and over. The recommended age is general guidance only; parents decide according to the child's maturity, and young children should be supervised.${p.kidType==='smart' ? ' <b>Smart watch:</b> features such as calls, location and an SOS button vary by model. It usually needs a SIM card and a separately paid plan from a carrier, plus a parent app. Location accuracy and availability depend on network coverage and surroundings. The SOS button is not a substitute for contacting emergency services or for supervision. Location and call data is processed by the manufacturer and the app, not by HAY Watches.' : ''} <a href="kids.html#usage">Full usage policy (Hebrew)</a></span>
+      </div>` : ''}
       ${p.strap ? '<div id="strapOpts"></div>' : ''}
       ${p.boxColors ? '<div id="boxOpts"></div>' : ''}
       <div class="pd-actions">

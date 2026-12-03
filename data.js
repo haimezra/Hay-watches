@@ -6,8 +6,19 @@ const CATEGORIES = {
   men:         { he:"שעוני גברים",        en:"Men's Watches",       img:"images/products/men-7-2.webp?v=20261023" },
   women:       { he:"שעוני נשים",         en:"Women's Watches",     img:"images/categories/women.webp" },
   straps:      { he:"רצועות פרימיום",      en:"Premium Straps",      img:"images/categories/straps.webp" },
-  accessories: { he:"אביזרים וקופסאות",    en:"Accessories & Boxes", img:"images/categories/accessories-box.jpg" }
+  accessories: { he:"אביזרים וקופסאות",    en:"Accessories & Boxes", img:"images/categories/accessories-box.jpg" },
+  kids:        { he:"שעוני ילדים ונוער",   en:"Kids & Teens Watches" }
 };
+
+// ===== Kids & Teens watches: how to add a product =====
+// Add an entry to PRODUCTS below with cat:"kids" plus these two fields (they decide where it shows on kids.html):
+//   kidType: "analog" | "digital" | "smart"      (analog = hands, digital = display, smart = SIM/GPS/SOS)
+//   gender:  "boys" | "girls" | "unisex"          (unisex shows under both the boys and the girls filters)
+// Example (remove the comment markers to use):
+// { id:"kids-1", sku:"HAY-2001", cat:"kids", kidType:"analog", gender:"girls", brand:"", cond:"new",
+//   name:{he:"שם הדגם", en:"Model name"}, price:199, img:"images/products/kids-1-1.webp", imgs:["images/products/kids-1-1.webp"],
+//   dHe:"קוטר 30 מ״מ · רצועת סיליקון · עמיד למים · מק״ט HAY-2001", dEn:"30mm case · Silicone strap · Water resistant · SKU HAY-2001" },
+// For smart watches also mention in dHe/dEn: SIM required (yes/no), 4G/2G, GPS, SOS button, importer and warranty period.
 
 const PRODUCTS = [
   // ---- Men's Watches ----
