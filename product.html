@@ -1,29 +1,370 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>האתר בתחזוקה | HAY Watches</title>
-<link rel="icon" href="/favicon-32.png">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KND2RTV1CR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KND2RTV1CR');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Start cookieyes banner --> <script id="cookieyes" async type="text/javascript" src="https://cdn-cookieyes.com/client_data/b5c79bfc042da7ab64dac9b5111770f7/script.js"></script> <!-- End cookieyes banner -->
+<title>HAY Watches</title>
+<meta name="description" content="פרטי מוצר, תמונות ומחיר. שעונים שנבדקו ואומתו, עם אחריות ומשלוח עד הבית.">
+<meta name="theme-color" content="#0A0A10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HAY Watches">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="HAY Watches">
+<meta property="og:description" content="פרטי מוצר, תמונות ומחיר. שעונים שנבדקו ואומתו, עם אחריות ומשלוח עד הבית.">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Assistant:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Rubik:wght@500;600;700;800&family=Playfair+Display:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&family=Assistant:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Rubik:wght@500;600;700;800&family=Playfair+Display:wght@400;500&display=swap"></noscript>
+<link rel="stylesheet" href="styles.css?v=202609301043">
 <style>
-  html,body{height:100%;margin:0}
-  body{background:radial-gradient(ellipse at 50% 0%,#2a1850 0%,#0d0b14 60%);color:#F3F0FA;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
-  main{max-width:460px}
-  .brand{letter-spacing:.32em;font-size:.8rem;color:#9B6EF3;margin-bottom:22px}
-  h1{font-weight:300;font-size:clamp(1.8rem,6vw,2.5rem);margin:0 0 14px;line-height:1.3}
-  p{color:#b9b3c9;line-height:1.9;margin:0 0 10px;font-weight:300}
-  .rule{width:64px;height:1px;background:#9B6EF3;margin:22px auto}
-  a{color:#b99bff}
+  .logo-img-footer{ width:190px !important; max-width:60% !important; height:auto !important; }
+  .hero-logo-main{ display:block; width:190px; max-width:60%; height:auto; margin:56px auto 0; position:relative; z-index:2; }
+  @media (max-width: 640px){ .hero-logo-main{ width:150px; margin-top:40px; } }
+  .cat-hero{ padding-top:0 !important; padding-bottom:26px !important; }
+  /* strap options */
+  .st-row{ margin:0 0 22px; }
+  .st-label{ font-size:.95rem; color:var(--pearl); margin-bottom:10px; }
+  .st-label span{ color:var(--mute); }
+  .st-label span.na{ color:#e07a6a; }
+  .st-swatches{ display:flex; flex-wrap:wrap; gap:10px; }
+  .st-sw{ position:relative; width:44px; height:44px; padding:4px; border-radius:50%; border:1px solid var(--line); background:transparent; cursor:pointer; }
+  .st-sw i{ display:block; width:100%; height:100%; border-radius:50%; }
+  .st-sw.active{ border-color:var(--gold-light); box-shadow:0 0 0 1px var(--gold-light); }
+  .st-sw.na i{ opacity:.4; }
+  .st-sw.na::after{ content:""; position:absolute; left:8px; right:8px; top:50%; height:1px; background:#e07a6a; transform:rotate(-45deg); }
+  .st-chips{ display:flex; flex-wrap:wrap; gap:10px; }
+  .st-chip{ padding:9px 18px; min-width:64px; border:1px solid var(--line); border-radius:8px; background:transparent; color:var(--pearl); font:inherit; font-size:.95rem; cursor:pointer; }
+  .st-chip.active{ border-color:var(--gold-light); color:var(--gold-light); box-shadow:0 0 0 1px var(--gold-light); }
+  .st-qty{ display:inline-flex; align-items:center; border:1px solid var(--line); border-radius:8px; }
+  .st-qty button{ width:44px; height:44px; background:transparent; border:none; color:var(--pearl); font-size:1.3rem; cursor:pointer; }
+  .st-qty span{ min-width:36px; text-align:center; font-weight:600; }
+  .st-note{ color:var(--mute); font-size:.82rem; margin:-10px 0 14px; }
+  .st-warn{ color:#e07a6a; font-size:.88rem; min-height:1.4em; margin:-8px 0 10px; }
+  .add-cart[disabled]{ opacity:.45; cursor:not-allowed; }
 </style>
+<link rel="stylesheet" href="boutique-theme.css?v=202610181200">
+<link rel="stylesheet" href="premium.css?v=202612022330">
 </head>
 <body>
-<main>
-  <div class="brand">HAY WATCHES</div>
-  <h1>האתר בתחזוקה</h1>
-  <p>אנחנו מבצעים כרגע עדכונים באתר ונחזור בקרוב.</p>
-  <div class="rule"></div>
-  <p>לפרטים ולהזמנות: <a href="tel:029999119">02-9999119</a><br><a href="mailto:info@haywatches.co.il">info@haywatches.co.il</a></p>
-</main>
+
+<!-- Top Bar -->
+<div class="topbar">
+  <div class="wrap">
+    <div>
+      <a href="tel:029999119">📞 02-9999119</a>
+      &nbsp;&nbsp;
+      <a href="mailto:info@haywatches.co.il" class="email-em">info@haywatches.co.il</a>
+    </div>
+    <div><span class="he-txt">משלוח חינם בהזמנה מעל ₪1,500</span><span class="en-txt">Free shipping on orders over ₪1,500</span></div>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="wrap headrow">
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="menu" onclick="toggleMobileMenu()">☰</button>
+    <nav class="mainnav">
+      <a href="index.html"><span class="he-txt">בית</span><span class="en-txt">Home</span></a>
+      <a href="index.html#catalog"><span class="he-txt">קטלוג</span><span class="en-txt">Catalog</span></a>
+      <a href="category.html?cat=accessories"><span class="he-txt">אביזרים</span><span class="en-txt">Accessories</span></a>
+      <a href="gifts.html"><span class="he-txt">מתנות</span><span class="en-txt">Gifts</span></a>
+      <a href="index.html#magazine"><span class="he-txt">מגזין</span><span class="en-txt">Magazine</span></a>
+      <a href="about.html"><span class="he-txt">אודות</span><span class="en-txt">About</span></a>
+      <a href="contact.html"><span class="he-txt">צור קשר</span><span class="en-txt">Contact</span></a>
+    </nav>
+    <div class="headicons">
+      <a class="icon-btn" aria-label="cart" href="cart.html">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7h12l-1 12.2a2 2 0 0 1-2 1.8H9a2 2 0 0 1-2-1.8L6 7Z"/>
+          <path d="M9 7V5.5a3 3 0 0 1 6 0V7"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html" onclick="toggleMobileMenu()"><span class="he-txt">בית</span><span class="en-txt">Home</span></a>
+    <a href="index.html#catalog" onclick="toggleMobileMenu()"><span class="he-txt">קטלוג</span><span class="en-txt">Catalog</span></a>
+    <a href="category.html?cat=accessories" onclick="toggleMobileMenu()"><span class="he-txt">אביזרים</span><span class="en-txt">Accessories</span></a>
+    <a href="gifts.html" onclick="toggleMobileMenu()"><span class="he-txt">מתנות</span><span class="en-txt">Gifts</span></a>
+    <a href="index.html#magazine" onclick="toggleMobileMenu()"><span class="he-txt">מגזין</span><span class="en-txt">Magazine</span></a>
+    <a href="about.html" onclick="toggleMobileMenu()"><span class="he-txt">אודות</span><span class="en-txt">About</span></a>
+    <a href="contact.html" onclick="toggleMobileMenu()"><span class="he-txt">צור קשר</span><span class="en-txt">Contact</span></a>
+    <div class="mn-legal">
+      <a href="terms.html"><span class="he-txt">תקנון</span><span class="en-txt">Terms</span></a>
+      <a href="privacy.html"><span class="he-txt">מדיניות פרטיות</span><span class="en-txt">Privacy</span></a>
+      <a href="accessibility.html"><span class="he-txt">הצהרת נגישות</span><span class="en-txt">Accessibility</span></a>
+    </div>
+  </nav>
+</header>
+
+<section class="cat-hero" id="pdHero">
+  <div class="wrap">
+    <img src="assets/logo.png" alt="HAY Watches" class="hero-logo-main">
+  </div>
+</section>
+
+<!-- Breadcrumb -->
+<div class="wrap breadcrumb">
+  <a href="index.html"><span class="he-txt">בית</span><span class="en-txt">Home</span></a>
+  <span class="sep">/</span>
+  <a id="crumbCat" href="category.html"><span class="he-txt">קטגוריה</span><span class="en-txt">Category</span></a>
+  <span class="sep">/</span>
+  <span id="crumbName">…</span>
+</div>
+
+<div class="wrap">
+  <div class="pd-wrap" id="pdWrap"></div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <a class="logo" href="index.html" style="margin-bottom:14px; display:inline-block;"><img src="assets/logo.png" alt="HAY Watches" class="logo-img logo-img-footer"></a>
+        <p><span class="he-txt">כל שעון מספר סיפור של דיוק, מלאכת יד ותשוקה לזמן.</span><span class="en-txt">Every watch tells a story of precision, craftsmanship, and a passion for time.</span></p>
+      </div>
+      <div class="foot-col">
+        <h5><span class="he-txt">קישורים</span><span class="en-txt">Links</span></h5>
+        <ul>
+          <li><a href="index.html#catalog"><span class="he-txt">קטלוג</span><span class="en-txt">Catalog</span></a></li>
+          <li><a href="category.html?cat=accessories"><span class="he-txt">אביזרים</span><span class="en-txt">Accessories</span></a></li>
+          <li><a href="gifts.html"><span class="he-txt">מתנות</span><span class="en-txt">Gifts</span></a></li>
+          <li><a href="index.html#magazine"><span class="he-txt">מגזין</span><span class="en-txt">Magazine</span></a></li>
+          <li><a href="about.html"><span class="he-txt">אודות</span><span class="en-txt">About</span></a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5><span class="he-txt">שירות לקוחות</span><span class="en-txt">Customer Care</span></h5>
+        <ul>
+          <li><a href="contact.html#shipping"><span class="he-txt">משלוחים והחזרות</span><span class="en-txt">Shipping &amp; Returns</span></a></li>
+          <li><a href="contact.html#warranty"><span class="he-txt">אחריות</span><span class="en-txt">Warranty</span></a></li>
+          <li><a href="contact.html"><span class="he-txt">צור קשר</span><span class="en-txt">Contact</span></a></li>
+          <li><a href="terms.html"><span class="he-txt">תקנון האתר</span><span class="en-txt">Terms of Use</span></a></li>
+          <li><a href="privacy.html"><span class="he-txt">מדיניות פרטיות</span><span class="en-txt">Privacy Policy</span></a></li>
+          <li><a href="accessibility.html"><span class="he-txt">הצהרת נגישות</span><span class="en-txt">Accessibility</span></a></li>
+          <li class="foot-contact" style="margin-top:14px;"><a href="tel:029999119">📞 02-9999119</a></li>
+          <li class="foot-contact"><a href="mailto:info@haywatches.co.il" class="email-em">✉ info@haywatches.co.il</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5><span class="he-txt">הרשמה לניוזלטר VIP</span><span class="en-txt">Join the VIP Newsletter</span></h5>
+        <p><span class="he-txt">עדכונים על הגעות חדשות ואירועים בלעדיים</span><span class="en-txt">New arrivals and exclusive events</span></p>
+        <form class="newsletter">
+          <input type="email" placeholder="you@email.com" required>
+          <button type="submit"><span class="he-txt">הרשמה</span><span class="en-txt">Join</span></button>
+        </form>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 HAY Watches. <span class="he-txt">כל הזכויות שמורות</span><span class="en-txt">All rights reserved</span></span>
+      <span><a href="tel:029999119">02-9999119</a> · <a href="mailto:info@haywatches.co.il" class="email-em">info@haywatches.co.il</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="data.js?v=202612022300"></script>
+<script src="main.js?v=202612021800"></script>
+<script>
+  const pid = qs('id');
+  const p = PRODUCTS.find(x=>x.id===pid) || PRODUCTS[0];
+  const meta = CATEGORIES[p.cat];
+  if(meta.img){
+    document.getElementById('pdHero').style.backgroundImage =
+      `linear-gradient(180deg, rgba(10,10,16,.6) 0%, rgba(10,10,16,.88) 100%), url("${meta.img}")`;
+  }
+
+  document.title = `HAY Watches: ${p.name.en}`;
+
+  const crumbCat = document.getElementById('crumbCat');
+  crumbCat.href = `category.html?cat=${p.cat}`;
+  crumbCat.querySelector('.he-txt').textContent = meta.he;
+  crumbCat.querySelector('.en-txt').textContent = meta.en;
+  document.getElementById('crumbName').innerHTML =
+    `<span class="he-txt">${p.name.he}</span><span class="en-txt">${p.name.en}</span>`;
+
+  document.getElementById('pdWrap').innerHTML = `
+    <div>
+      <div class="pd-img" id="pdMainImgWrap">${productImgHtml(p)}</div>
+      <div class="pd-thumbs" id="pdThumbs"></div>
+    </div>
+    <div class="pd-info">
+      <span class="badge ${p.cond==='used'?'used':''}" style="position:static; display:inline-block; margin-bottom:14px;">
+        <span class="he-txt">${p.cond==='used'?'יד שנייה':'חדש'}</span><span class="en-txt">${p.cond==='used'?'Pre-Owned':'New'}</span>
+      </span>
+      <h1><span class="he-txt">${p.name.he}</span><span class="en-txt">${p.name.en}</span></h1>
+      <div class="pd-price" id="pdPrice">${fmtPrice(p.price)}</div>
+      <p class="pd-desc">
+        ${(p.strap || p.cat==='accessories') ? `<span class="he-txt">${p.dHe}.</span><span class="en-txt">${p.dEn}.</span>` : `
+        <span class="he-txt">${p.dHe}. שעון זה עומד בתקני האיכות המחמירים שלנו ${p.cond==='used' ? 'ומגיע עם כרטיס ואחריות של 6 חודשים על התנועה הפנימית, בדרך כלל עם קופסה (לעיתים ללא קופסה).' : 'ומגיע באריזה ובתעודות כמו חדש.'}</span>
+        <span class="en-txt">${p.dEn}. This piece meets our strict quality standards ${p.cond==='used' ? 'and comes with a card and a 6-month warranty on the movement, usually with a box (occasionally without one).' : 'and arrives boxed with its papers, as new.'}</span>`}
+      </p>
+      ${p.strap ? '<div id="strapOpts"></div>' : ''}
+      ${p.boxColors ? '<div id="boxOpts"></div>' : ''}
+      <div class="pd-actions">
+        <button class="add-cart"><span class="he-txt">הוסף לעגלה</span><span class="en-txt">Add to Cart</span></button>
+        <button class="add-cart buy-now" id="pdBuyNow" style="background:var(--gold); color:#0D0D0D; border-color:var(--gold);" onclick="${p.strap ? 'strapBuy()' : p.boxColors ? 'boxBuy()' : `buyNow('${p.id}')`}"><span class="he-txt">קנה עכשיו</span><span class="en-txt">Buy Now</span></button>
+      </div>
+      <div class="pd-facts">
+        <div><b><span class="he-txt">מצב: </span><span class="en-txt">Condition: </span></b><span class="he-txt">${p.cond==='used'?'יד שנייה, נבדק ומאומת':'חדש, אריזה סגורה'}</span><span class="en-txt">${p.cond==='used'?'Pre-owned, inspected & authenticated':'New, sealed packaging'}</span></div>
+        <div><b><span class="he-txt">קטגוריה: </span><span class="en-txt">Category: </span></b><span class="he-txt">${meta.he}</span><span class="en-txt">${meta.en}</span></div>
+        <div><b><span class="he-txt">זמינות: </span><span class="en-txt">Availability: </span></b><span class="he-txt">במלאי · משלוח תוך 2-4 ימי עסקים</span><span class="en-txt">In stock · Ships within 2-4 business days</span></div>
+      </div>
+
+      <div class="pd-policies">
+        <details class="pd-policy" open>
+          <summary><span class="he-txt">מדיניות משלוחים</span><span class="en-txt">Shipping Policy</span></summary>
+          <div class="pd-policy-body">
+            <span class="he-txt">משלוח חינם בהזמנה מעל ₪1,500, אחרת עלות משלוח קבועה של ₪45. ההזמנה נארזת באריזה ממותגת ומאובטחת ונשלחת עם מעקב מלא באמצעות שליח עד הבית תוך 2–4 ימי עסקים. משלוחים לחו״ל זמינים בתיאום מראש וכפופים לעלות ומועד הגעה משתנים.</span>
+            <span class="en-txt">Free shipping on orders over ₪1,500, otherwise a flat ₪45 shipping fee applies. Orders are packed securely in branded packaging and shipped with full courier tracking within 2–4 business days. International shipping is available on request, with cost and delivery time varying by destination.</span>
+          </div>
+        </details>
+        <details class="pd-policy">
+          <summary><span class="he-txt">מדיניות סליקה ותשלום</span><span class="en-txt">Payment &amp; Checkout Policy</span></summary>
+          <div class="pd-policy-body">
+            <span class="he-txt">התשלום מתבצע באמצעות מערכת סליקה מאובטחת (Hypay/יאד), התומכת בכרטיסי אשראי ישראליים ובינלאומיים. פרטי הכרטיס מוצפנים ואינם נשמרים באתר. החיוב מתבצע רק לאחר אישור העסקה, וניתן לשלם גם בתשלומים בהתאם למדיניות חברת האשראי. ביטול עסקה כפוף לחוק הגנת הצרכן (ביטול עסקה), התשע"א-2010.</span>
+            <span class="en-txt">Payment is processed through a secure clearing system (Hypay/Yaad), supporting Israeli and international credit cards. Card details are encrypted and never stored on our site. Charges are made only after transaction approval, and installment payments may be available per your card issuer's policy. Order cancellations are subject to applicable consumer protection law.</span>
+          </div>
+        </details>
+        <details class="pd-policy">
+          <summary><span class="he-txt">החזרות ואחריות</span><span class="en-txt">Returns &amp; Warranty</span></summary>
+          <div class="pd-policy-body">
+            <span class="he-txt">ניתן להחזיר מוצר תוך 14 יום ממועד הקבלה, במצבו המקורי ועם כל האריזות והתעודות. שעונים חדשים מגיעים באריזה ובתעודות כמו חדש, עם אחריות יצרן של שנתיים לפחות (בדגמים מסוימים אחריות עולמית מהיצרן, בהתאם לדגם ולשנת ההוצאה). שעונים יד שנייה מגיעים עם כרטיס, בדרך כלל עם קופסה (לעיתים ללא קופסה), ואחריות של 6 חודשים על התנועה הפנימית.</span>
+            <span class="en-txt">Items may be returned within 14 days of receipt, in original condition with all packaging and certificates. New watches come boxed with their papers, as new, with a manufacturer warranty of at least 2 years (some models carry a worldwide manufacturer warranty, depending on the model and year of issue). Pre-owned watches come with a card, usually with a box (occasionally without one), and a 6-month warranty on the movement.</span>
+          </div>
+        </details>
+      </div>
+    </div>
+  `;
+
+  // ===== Photo gallery logic =====
+  let catalogImgs = p.imgs && p.imgs.length ? p.imgs : (p.img ? [p.img] : []);
+
+  function renderThumbs(){
+    const thumbsEl = document.getElementById('pdThumbs');
+    let html = '';
+    catalogImgs.forEach((src, i)=>{
+      html += `<div class="pd-thumb ${i===0?'active':''}" onclick="setMainCatalogPhoto(${i}, this)">
+                 <img src="${src}" alt="" draggable="false">
+               </div>`;
+    });
+    thumbsEl.innerHTML = html;
+  }
+
+  window.setMainCatalogPhoto = function(index, el){
+    if(p.strap){ showStrapMain(catalogImgs[index], strapAvailable()); }
+    else document.getElementById('pdMainImgWrap').innerHTML = `<img src="${catalogImgs[index]}" alt="${p.name.en}">`;
+    document.querySelectorAll('#pdThumbs .pd-thumb').forEach(t=>t.classList.remove('active'));
+    if(el) el.classList.add('active');
+  };
+
+  function refreshMainImg(){
+    document.getElementById('pdMainImgWrap').innerHTML = productImgHtml(p);
+    renderThumbs();
+  }
+
+  renderThumbs();
+
+  // ===== Strap options (color / length / size / quantity) =====
+  const st = { color:null, length:null, size:null, qty:1 };
+  const colorOk = c => c.imgs.length > 0 || c.available === true;
+  function strapAvailable(){ return !st.color || colorOk(st.color); }
+  function showStrapMain(src, available){
+    const wrap = document.getElementById('pdMainImgWrap');
+    wrap.innerHTML = availabilityHtml({available}) + `<img src="${src}" alt="${p.name.en}" style="${available?'':'opacity:.35;'}">`;
+  }
+  function updatePrice(){
+    document.getElementById('pdPrice').textContent = st.qty > 1
+      ? `${fmtPrice(p.price * st.qty)}  (${st.qty} × ${fmtPrice(p.price)})` : fmtPrice(p.price);
+  }
+  function renderStrap(){
+    const box = document.getElementById('strapOpts');
+    if(!box) return;
+    const colorTxt = st.color ? (colorOk(st.color) ? st.color.he : `${st.color.he}, <span class="na">לא זמין</span>`) : 'לא נבחר';
+    box.innerHTML = `
+      <div class="st-row">
+        <div class="st-label"><b>צבע:</b> <span>${colorTxt}</span></div>
+        <div class="st-swatches">${p.colors.map(c => `
+          <button type="button" class="st-sw ${st.color&&st.color.id===c.id?'active':''} ${colorOk(c)?'':'na'}" title="${c.he}${colorOk(c)?'':', לא זמין'}" aria-label="${c.he}" onclick="pickStrapColor('${c.id}')"><i style="background:${c.hex}"></i></button>`).join('')}
+        </div>
+      </div>
+      <div class="st-row">
+        <div class="st-label"><b>אורך:</b> <span>${st.length ? st.length.he : 'לא נבחר'}</span></div>
+        <div class="st-chips">${p.lengths.map(l => `<button type="button" class="st-chip ${st.length&&st.length.id===l.id?'active':''}" onclick="pickStrapLength('${l.id}')">${l.he}</button>`).join('')}</div>
+      </div>
+      <div class="st-row">
+        <div class="st-label"><b>מידה:</b> <span>${st.size ? st.size + ' מ״מ' : 'לא נבחרה'}</span></div>
+        <div class="st-chips">${p.sizes.map(n => `<button type="button" class="st-chip ${st.size===n?'active':''}" onclick="pickStrapSize(${n})">${n}mm</button>`).join('')}</div>
+      </div>
+      <div class="st-row">
+        <div class="st-label"><b>כמות:</b></div>
+        <div class="st-qty"><button type="button" aria-label="פחות" onclick="changeStrapQty(-1)">–</button><span>${st.qty}</span><button type="button" aria-label="עוד" onclick="changeStrapQty(1)">+</button></div>
+      </div>
+      ${st.color && !st.color.imgs.length && colorOk(st.color) ? '<div class="st-note">התמונה להמחשה בלבד, תמונה בצבע זה תתעדכן בקרוב.</div>' : ''}
+      <div class="st-warn" id="stWarn"></div>`;
+    updatePrice();
+  }
+  window.pickStrapColor = function(id){
+    st.color = p.colors.find(c => c.id === id);
+    if(st.color.imgs.length){
+      catalogImgs = st.color.imgs;
+      showStrapMain(catalogImgs[0], true);
+      renderThumbs();
+    } else {
+      const cur = document.querySelector('#pdMainImgWrap img');
+      showStrapMain(cur ? cur.getAttribute('src') : p.img, colorOk(st.color));
+    }
+    renderStrap();
+  };
+  window.pickStrapLength = function(id){ st.length = p.lengths.find(l => l.id === id); renderStrap(); };
+  window.pickStrapSize = function(n){ st.size = n; renderStrap(); };
+  window.changeStrapQty = function(d){ st.qty = Math.max(1, Math.min(20, st.qty + d)); renderStrap(); };
+  window.strapBuy = function(){
+    const missing = [];
+    if(!st.color) missing.push('צבע');
+    if(!st.length) missing.push('אורך');
+    if(!st.size) missing.push('מידה');
+    const warn = document.getElementById('stWarn');
+    if(missing.length){ warn.textContent = 'יש לבחור: ' + missing.join(', '); return; }
+    if(!strapAvailable()){ warn.textContent = 'הצבע שנבחר לא זמין כרגע, יש לבחור צבע אחר.'; return; }
+    warn.textContent = '';
+    buyNow(p.id, { color: st.color.id, length: st.length.id, size: st.size, qty: st.qty });
+  };
+  if(p.strap) renderStrap();
+
+  // ===== Box colour option (leather watch box) =====
+  let boxColor = null;
+  function renderBox(){
+    const box = document.getElementById('boxOpts');
+    if(!box) return;
+    box.innerHTML = `
+      <div class="st-row">
+        <div class="st-label"><b>צבע:</b> <span>${boxColor ? boxColor.he : 'לא נבחר'}</span></div>
+        <div class="st-swatches">${p.boxColors.map(c => `<button type="button" class="st-sw ${boxColor&&boxColor.id===c.id?'active':''}" title="${c.he}" aria-label="${c.he}" onclick="pickBoxColor('${c.id}')"><i style="background:${c.hex};"></i></button>`).join('')}</div>
+      </div>
+      <div class="st-warn" id="stWarn"></div>`;
+  }
+  window.pickBoxColor = function(id){ boxColor = p.boxColors.find(c => c.id === id); renderBox(); };
+  window.boxBuy = function(){
+    if(!boxColor){ document.getElementById('stWarn').textContent = 'יש לבחור צבע'; return; }
+    buyNow(p.id, { color: boxColor.id });
+  };
+  if(p.boxColors) renderBox();
+</script>
+<script>window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.src='https://negishot.co.il/cdn/widget.php?code=NGS_F5225CBBB994';s.async=true;document.body.appendChild(s);},300);});</script>
+<!-- Vercel Speed Insights -->
+<script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+<script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 </html>
