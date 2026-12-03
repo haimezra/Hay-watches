@@ -81,7 +81,7 @@
   .logo-img-footer{ width:190px !important; max-width:60% !important; height:auto !important; }
 </style>
 <link rel="stylesheet" href="boutique-theme.css?v=202610181200">
-<link rel="stylesheet" href="premium.css?v=202612022330">
+<link rel="stylesheet" href="premium.css?v=202612031600">
 </head>
 <body>
 
@@ -102,10 +102,20 @@
     <a class="logo" dir="ltr" href="index.html">HAY <span>WATCHES</span></a>
     <nav class="mainnav">
       <a href="index.html">בית</a>
-      <a href="index.html#catalog">קטלוג</a>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-toggle" aria-haspopup="true" aria-expanded="false">שעונים <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="nav-dd-menu"><div class="nav-dd-panel" role="menu">
+          <a href="index.html#catalog">כל השעונים</a>
+          <a href="category.html?cat=men">שעוני גברים</a>
+          <a href="category.html?cat=women">שעוני נשים</a>
+          <a href="kids.html">שעוני ילדים ונוער</a>
+          <span class="nav-dd-sep" role="separator"></span>
+          <a href="category.html?cat=new">שעונים חדשים</a>
+          <a href="category.html?cat=used">שעוני יד שנייה</a>
+        </div></div>
+      </div>
       <a href="category.html?cat=accessories">אביזרים</a>
       <a href="gifts.html">מתנות</a>
-      <a href="kids.html">שעוני ילדים ונוער</a>
       <a href="index.html#magazine">מגזין</a>
       <a href="about.html">אודות</a>
       <a href="contact.html">צור קשר</a>
@@ -121,10 +131,19 @@
   </div>
   <nav class="mobile-nav" id="mobileNav">
     <a href="index.html" onclick="toggleMobileMenu()">בית</a>
-    <a href="index.html#catalog" onclick="toggleMobileMenu()">קטלוג</a>
+    <div class="mn-group">
+      <button type="button" class="mn-group-btn" aria-expanded="false">שעונים <span class="caret" aria-hidden="true">&#9662;</span></button>
+      <div class="mn-sub">
+        <a href="index.html#catalog" onclick="toggleMobileMenu()">כל השעונים</a>
+        <a href="category.html?cat=men" onclick="toggleMobileMenu()">שעוני גברים</a>
+        <a href="category.html?cat=women" onclick="toggleMobileMenu()">שעוני נשים</a>
+        <a href="kids.html" onclick="toggleMobileMenu()">שעוני ילדים ונוער</a>
+        <a href="category.html?cat=new" onclick="toggleMobileMenu()">שעונים חדשים</a>
+        <a href="category.html?cat=used" onclick="toggleMobileMenu()">שעוני יד שנייה</a>
+      </div>
+    </div>
     <a href="category.html?cat=accessories" onclick="toggleMobileMenu()">אביזרים</a>
     <a href="gifts.html" onclick="toggleMobileMenu()">מתנות</a>
-    <a href="kids.html" onclick="toggleMobileMenu()">שעוני ילדים ונוער</a>
     <a href="index.html#magazine" onclick="toggleMobileMenu()">מגזין</a>
     <a href="about.html" onclick="toggleMobileMenu()">אודות</a>
     <a href="contact.html" onclick="toggleMobileMenu()">צור קשר</a>
@@ -191,7 +210,7 @@
   </div>
 </footer>
 
-<script src="main.js?v=202612021800"></script>
+<script src="main.js?v=202612031700"></script>
 <script>window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.src='https://negishot.co.il/cdn/widget.php?code=NGS_F5225CBBB994';s.async=true;document.body.appendChild(s);},300);});</script>
 <!-- Vercel Speed Insights -->
 <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>

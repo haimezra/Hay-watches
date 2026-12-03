@@ -312,3 +312,26 @@ document.querySelectorAll('form.newsletter').forEach(function(form){
     else window.addEventListener('load', function(){ setTimeout(start, 200); });
   }catch(e){}
 })();
+
+// ===== Watches dropdown (desktop) and group (mobile menu) =====
+(function(){
+  function closeAll(except){
+    document.querySelectorAll('.nav-dd.open').forEach(function(d){ if(d!==except){ d.classList.remove('open'); var b=d.querySelector('.nav-dd-toggle'); if(b) b.setAttribute('aria-expanded','false'); } });
+  }
+  document.addEventListener('click', function(e){
+    var tog = e.target.closest && e.target.closest('.nav-dd-toggle');
+    if(tog){
+      var dd = tog.parentElement, open = !dd.classList.contains('open');
+      closeAll(dd); dd.classList.toggle('open', open); tog.setAttribute('aria-expanded', open ? 'true' : 'false');
+      return;
+    }
+    var gbtn = e.target.closest && e.target.closest('.mn-group-btn');
+    if(gbtn){
+      var g = gbtn.parentElement, o = !g.classList.contains('open');
+      g.classList.toggle('open', o); gbtn.setAttribute('aria-expanded', o ? 'true' : 'false');
+      return;
+    }
+    if(!(e.target.closest && e.target.closest('.nav-dd'))) closeAll(null);
+  });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') { closeAll(null); if(document.activeElement && document.activeElement.closest('.nav-dd')) document.activeElement.blur(); } });
+})();

@@ -7,7 +7,9 @@ const CATEGORIES = {
   women:       { he:"שעוני נשים",         en:"Women's Watches",     img:"images/categories/women.webp" },
   straps:      { he:"רצועות פרימיום",      en:"Premium Straps",      img:"images/categories/straps.webp" },
   accessories: { he:"אביזרים וקופסאות",    en:"Accessories & Boxes", img:"images/categories/accessories-box.jpg" },
-  kids:        { he:"שעוני ילדים ונוער",   en:"Kids & Teens Watches" }
+  kids:        { he:"שעוני ילדים ונוער",   en:"Kids & Teens Watches" },
+  new:         { he:"שעונים חדשים",        en:"New Watches" },          // view only: all new watches (men, women, kids)
+  used:        { he:"שעוני יד שנייה",       en:"Pre-Owned Watches" }     // view only: all pre-owned watches
 };
 
 // ===== Kids & Teens watches: how to add a product =====

@@ -439,3 +439,27 @@ html body .guide-wrap .g-item h2:not(.gb-h2){
 html body .mobile-nav .mn-legal{ display:flex; flex-wrap:wrap; gap:6px 18px; padding:16px 24px 20px; border-top:1px solid var(--line); }
 html body .mobile-nav .mn-legal a{ display:inline-block !important; padding:6px 0 !important; border-bottom:0 !important; font-size:.8rem !important; color:var(--mute) !important; opacity:.85; }
 html body .mobile-nav .mn-legal a:hover, html body .mobile-nav .mn-legal a:active{ color:var(--purple) !important; background:transparent !important; opacity:1; }
+
+/* ===== Watches dropdown (desktop) ===== */
+.nav-dd{ position:relative; display:flex; align-items:center; }
+html body nav.mainnav .nav-dd-toggle{ background:none; border:0; border-bottom:1px solid transparent; padding:4px 0; margin:0; font:inherit; font-size:.9rem; letter-spacing:.04em; color:var(--pearl-dim); cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+html body nav.mainnav .nav-dd-toggle:hover, html body nav.mainnav .nav-dd.open .nav-dd-toggle{ color:#fff; }
+.caret{ font-size:.7em; transition:transform .2s; display:inline-block; }
+.nav-dd.open .caret, .nav-dd:hover .caret{ transform:rotate(180deg); }
+.nav-dd-menu{ position:absolute; top:100%; inset-inline-start:-22px; padding-top:14px; display:none; z-index:60; }
+.nav-dd:hover .nav-dd-menu, .nav-dd.open .nav-dd-menu, .nav-dd:focus-within .nav-dd-menu{ display:block; }
+.nav-dd-panel{ min-width:240px; padding:8px 0; background:rgba(16,12,26,.97); border:1px solid rgba(155,110,243,.3); border-radius:4px; box-shadow:0 18px 40px rgba(0,0,0,.5); }
+html body nav.mainnav .nav-dd-panel a{ display:block; padding:11px 22px; font-size:.92rem !important; letter-spacing:.02em !important; color:var(--pearl) !important; opacity:1; border:0; white-space:nowrap; }
+html body nav.mainnav .nav-dd-panel a:hover{ background:rgba(155,110,243,.14); color:#fff !important; }
+html body nav.mainnav .nav-dd-panel a::after{ display:none !important; }
+.nav-dd-sep{ display:block; height:1px; background:rgba(255,255,255,.1); margin:6px 0; }
+
+/* ===== Watches group (mobile menu) ===== */
+html body .mobile-nav{ max-height:calc(100vh - 110px); overflow-y:auto; }
+html body .mobile-nav .mn-group-btn{ display:flex; width:100%; align-items:center; justify-content:space-between; background:none; border:0; border-bottom:1px solid var(--line); padding:16px 22px; margin:0; font:inherit; font-size:.95rem; color:var(--pearl); cursor:pointer; text-align:start; }
+html body .mobile-nav .mn-group-btn:active, html body .mobile-nav .mn-group.open .mn-group-btn{ color:var(--purple); }
+html body .mobile-nav .mn-group.open .caret{ transform:rotate(180deg); }
+html body .mobile-nav .mn-sub{ display:none; background:rgba(155,110,243,.06); border-bottom:1px solid var(--line); }
+html body .mobile-nav .mn-group.open .mn-sub{ display:block; }
+html body .mobile-nav .mn-sub a{ padding:13px 22px 13px 22px !important; padding-inline-start:38px !important; font-size:.9rem !important; color:var(--mute); border-bottom:1px solid rgba(255,255,255,.05) !important; }
+html body .mobile-nav .mn-sub a:last-child{ border-bottom:0 !important; }

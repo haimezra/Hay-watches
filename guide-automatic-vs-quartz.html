@@ -116,7 +116,7 @@
   .logo-img-footer{ width:190px !important; max-width:60% !important; height:auto !important; }
 </style>
 <link rel="stylesheet" href="boutique-theme.css?v=202610181200">
-<link rel="stylesheet" href="premium.css?v=202612022330">
+<link rel="stylesheet" href="premium.css?v=202612031600">
 <link rel="stylesheet" href="guide-polish.css?v=20261024">
 </head>
 <body>
@@ -137,10 +137,20 @@
     <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="menu" onclick="toggleMobileMenu()">☰</button>
     <nav class="mainnav">
       <a href="index.html"><span class="he-txt">בית</span><span class="en-txt">Home</span></a>
-      <a href="index.html#catalog"><span class="he-txt">קטלוג</span><span class="en-txt">Catalog</span></a>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-toggle" aria-haspopup="true" aria-expanded="false"><span class="he-txt">שעונים</span><span class="en-txt">Watches</span> <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="nav-dd-menu"><div class="nav-dd-panel" role="menu">
+          <a href="index.html#catalog"><span class="he-txt">כל השעונים</span><span class="en-txt">All Watches</span></a>
+          <a href="category.html?cat=men"><span class="he-txt">שעוני גברים</span><span class="en-txt">Men's Watches</span></a>
+          <a href="category.html?cat=women"><span class="he-txt">שעוני נשים</span><span class="en-txt">Women's Watches</span></a>
+          <a href="kids.html"><span class="he-txt">שעוני ילדים ונוער</span><span class="en-txt">Kids &amp; Teens Watches</span></a>
+          <span class="nav-dd-sep" role="separator"></span>
+          <a href="category.html?cat=new"><span class="he-txt">שעונים חדשים</span><span class="en-txt">New Watches</span></a>
+          <a href="category.html?cat=used"><span class="he-txt">שעוני יד שנייה</span><span class="en-txt">Pre-Owned Watches</span></a>
+        </div></div>
+      </div>
       <a href="category.html?cat=accessories"><span class="he-txt">אביזרים</span><span class="en-txt">Accessories</span></a>
       <a href="gifts.html"><span class="he-txt">מתנות</span><span class="en-txt">Gifts</span></a>
-      <a href="kids.html"><span class="he-txt">שעוני ילדים ונוער</span><span class="en-txt">Kids &amp; Teens Watches</span></a>
       <a href="index.html#magazine" class="active"><span class="he-txt">מגזין</span><span class="en-txt">Magazine</span></a>
       <a href="about.html"><span class="he-txt">אודות</span><span class="en-txt">About</span></a>
       <a href="contact.html"><span class="he-txt">צור קשר</span><span class="en-txt">Contact</span></a>
@@ -156,10 +166,19 @@
   </div>
   <nav class="mobile-nav" id="mobileNav">
     <a href="index.html" onclick="toggleMobileMenu()"><span class="he-txt">בית</span><span class="en-txt">Home</span></a>
-    <a href="index.html#catalog" onclick="toggleMobileMenu()"><span class="he-txt">קטלוג</span><span class="en-txt">Catalog</span></a>
+    <div class="mn-group">
+      <button type="button" class="mn-group-btn" aria-expanded="false"><span class="he-txt">שעונים</span><span class="en-txt">Watches</span> <span class="caret" aria-hidden="true">&#9662;</span></button>
+      <div class="mn-sub">
+        <a href="index.html#catalog" onclick="toggleMobileMenu()"><span class="he-txt">כל השעונים</span><span class="en-txt">All Watches</span></a>
+        <a href="category.html?cat=men" onclick="toggleMobileMenu()"><span class="he-txt">שעוני גברים</span><span class="en-txt">Men's Watches</span></a>
+        <a href="category.html?cat=women" onclick="toggleMobileMenu()"><span class="he-txt">שעוני נשים</span><span class="en-txt">Women's Watches</span></a>
+        <a href="kids.html" onclick="toggleMobileMenu()"><span class="he-txt">שעוני ילדים ונוער</span><span class="en-txt">Kids &amp; Teens Watches</span></a>
+        <a href="category.html?cat=new" onclick="toggleMobileMenu()"><span class="he-txt">שעונים חדשים</span><span class="en-txt">New Watches</span></a>
+        <a href="category.html?cat=used" onclick="toggleMobileMenu()"><span class="he-txt">שעוני יד שנייה</span><span class="en-txt">Pre-Owned Watches</span></a>
+      </div>
+    </div>
     <a href="category.html?cat=accessories" onclick="toggleMobileMenu()"><span class="he-txt">אביזרים</span><span class="en-txt">Accessories</span></a>
     <a href="gifts.html" onclick="toggleMobileMenu()"><span class="he-txt">מתנות</span><span class="en-txt">Gifts</span></a>
-    <a href="kids.html" onclick="toggleMobileMenu()"><span class="he-txt">שעוני ילדים ונוער</span><span class="en-txt">Kids &amp; Teens Watches</span></a>
     <a href="index.html#magazine" onclick="toggleMobileMenu()"><span class="he-txt">מגזין</span><span class="en-txt">Magazine</span></a>
     <a href="about.html" onclick="toggleMobileMenu()"><span class="he-txt">אודות</span><span class="en-txt">About</span></a>
     <a href="contact.html" onclick="toggleMobileMenu()"><span class="he-txt">צור קשר</span><span class="en-txt">Contact</span></a>
@@ -281,7 +300,7 @@
   </div>
 </footer>
 
-<script src="main.js?v=202612021800"></script>
+<script src="main.js?v=202612031700"></script>
 <script>window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.src='https://negishot.co.il/cdn/widget.php?code=NGS_F5225CBBB994';s.async=true;document.body.appendChild(s);},300);});</script>
 <!-- Vercel Speed Insights -->
 <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
