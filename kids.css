@@ -57,3 +57,9 @@
 .pd-kids-note a{ color:var(--kd-accent); text-decoration:underline; }
 
 @media (max-width:880px){ .kd-types{ grid-template-columns:1fr; } .kd-policy{ padding:26px 18px; } }
+
+/* photos on type cards */
+.kd-type{ padding-top:0; overflow:hidden; }
+.kd-photo{ display:block; width:calc(100% + 44px); max-width:none; margin:0 -22px 6px; height:auto; aspect-ratio:4/3; object-fit:cover; object-position:50% 50%; border-bottom:1px solid var(--line); }
+.kd-photo-ph{ display:flex; align-items:center; justify-content:center; background:rgba(155,110,243,.08); }
+.kd-photo-ph .kd-ico{ width:64px; height:64px; }
