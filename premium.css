@@ -434,3 +434,8 @@ html body .guide-wrap .g-item h2:not(.gb-h2){
   html body .mx-info{ padding:24px 28px !important; }
   html body .mx-info h4{ font-size:1.3rem !important; }
 }
+
+/* mobile menu: small legal links row */
+html body .mobile-nav .mn-legal{ display:flex; flex-wrap:wrap; gap:6px 18px; padding:16px 24px 20px; border-top:1px solid var(--line); }
+html body .mobile-nav .mn-legal a{ display:inline-block !important; padding:6px 0 !important; border-bottom:0 !important; font-size:.8rem !important; color:var(--mute) !important; opacity:.85; }
+html body .mobile-nav .mn-legal a:hover, html body .mobile-nav .mn-legal a:active{ color:var(--purple) !important; background:transparent !important; opacity:1; }
