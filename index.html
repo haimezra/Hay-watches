@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Assistant:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Assistant:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500&display=swap"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Assistant:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500&family=Mrs+Saint+Delafield&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&family=Assistant:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500&family=Mrs+Saint+Delafield&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css?v=202610101800">
 <style>
   /* =====================================================================
@@ -120,6 +120,9 @@
     font-family:'Heebo','Assistant',sans-serif !important; max-width:640px !important; line-height:1.35 !important; text-shadow:0 2px 18px rgba(0,0,0,.6); }
   .hero p .hc-main, .hero p .hc-sub{ display:block; text-wrap:balance; }
   .hero p .hc-main, .hero p .hc-sub{ font-weight:400 !important; font-size:clamp(1.45rem,6.6vw,2.2rem); letter-spacing:.015em; line-height:1.65; color:#fff; -webkit-text-fill-color:#fff; }
+  .hero-quote{ margin:-30px auto 30px; padding:0 12px; text-align:center; font-family:'Mrs Saint Delafield','Segoe Script','Brush Script MT',cursive; font-weight:400; line-height:1.35; background:linear-gradient(100deg,#8e939c 0%,#e9ecf1 28%,#a3a8b1 52%,#f4f6fa 76%,#8e939c 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; filter:drop-shadow(0 1px 8px rgba(0,0,0,.55)); }
+  .hero-quote blockquote{ margin:0; font-size:clamp(1.55rem,6.2vw,2rem); text-wrap:balance; }
+  .hero-quote figcaption{ margin-top:2px; font-size:clamp(1.25rem,5vw,1.6rem); opacity:.85; }
   .hero p .hc-sub{ margin-top:6px; font-size:clamp(1.05rem,4.3vw,1.35rem); line-height:1.7; }
   body.en-mode .hero p{ font-family:'Inter','Heebo',sans-serif !important; }
   /* move only the hero button further down (relative offset: nothing else shifts) */
@@ -627,6 +630,10 @@ html body #policy .wrap{ max-width:1000px !important; }
       <span class="he-txt"><span class="hc-main">שעונים שנבחרו בקפידה עם תשומת לב לכל פרט מהמנגנון ועד הרצועה</span><span class="hc-sub" lang="en" dir="ltr">Handpicked Watches Meticulously Crafted, From Movement to Strap</span></span>
       <span class="en-txt"><span class="hc-main">Watches carefully selected with attention to every detail from the movement to the strap</span><span class="hc-sub" lang="en" dir="ltr">Handpicked Watches Meticulously Crafted, From Movement to Strap</span></span>
     </p>
+    <figure class="hero-quote" lang="en" dir="ltr">
+      <blockquote>Time is what we want most, but what we use worst.</blockquote>
+      <figcaption>&mdash; Arnold Bennett</figcaption>
+    </figure>
     <a href="#catalog" class="btn solid"><span class="he-txt">SHOP NOW</span><span class="en-txt">SHOP NOW</span></a>
   </div>
 </section>
