@@ -197,7 +197,7 @@
   </div>
 </footer>
 
-<script src="data.js?v=202612031600"></script>
+<script src="data.js?v=202612040930"></script>
 <script src="main.js?v=202612031700"></script>
 <script>
   const pid = qs('id');
@@ -382,7 +382,13 @@
       </div>
       <div class="st-warn" id="stWarn"></div>`;
   }
-  window.pickBoxColor = function(id){ boxColor = p.boxColors.find(c => c.id === id); renderBox(); };
+  window.pickBoxColor = function(id){
+    boxColor = p.boxColors.find(c => c.id === id);
+    // when the colour has its own photo, show it in the gallery
+    const idx = boxColor.imgs && boxColor.imgs.length ? catalogImgs.indexOf(boxColor.imgs[0]) : -1;
+    if(idx >= 0) setMainCatalogPhoto(idx, document.querySelectorAll('#pdThumbs .pd-thumb')[idx]);
+    renderBox();
+  };
   window.boxBuy = function(){
     if(!boxColor){ document.getElementById('stWarn').textContent = 'יש לבחור צבע'; return; }
     buyNow(p.id, { color: boxColor.id });

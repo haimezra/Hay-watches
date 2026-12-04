@@ -305,7 +305,7 @@
   </div>
 </footer>
 
-<script src="data.js?v=202612031600"></script>
+<script src="data.js?v=202612040930"></script>
 <script src="main.js?v=202612031700"></script>
 <script>
   (function(){
@@ -333,7 +333,7 @@
         '</a>' +
         '<div class="prod-body" style="padding-top:0;">' +
           '<button class="add-cart"><span class="he-txt">הוסף לעגלה</span><span class="en-txt">Add to Cart</span></button>' +
-          '<button class="add-cart buy-now" style="margin-top:8px; background:var(--gold); color:#0D0D0D; border-color:var(--gold);" onclick="buyNow(\'' + p.id + '\')"><span class="he-txt">קנה עכשיו</span><span class="en-txt">Buy Now</span></button>' +
+          '<button class="add-cart buy-now" style="margin-top:8px; background:var(--gold); color:#0D0D0D; border-color:var(--gold);" onclick="' + (p.boxColors ? 'location.href=\'product.html?id=' + encodeURIComponent(p.id) + '\'' : 'buyNow(\'' + p.id + '\')') + '"><span class="he-txt">קנה עכשיו</span><span class="en-txt">Buy Now</span></button>' +
         '</div>' +
       '</div>';
     }

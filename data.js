@@ -176,7 +176,20 @@ const PRODUCTS = [
     dHe:"עיצוב קרבון אלגנטי · מנגנון שליפת כרטיסים בלחיצה · כיס לשטרות · קומפקטי · מתנה לכל מי שרוכש מוצר מהחנות · מק״ט HAY-1028", dEn:"Elegant carbon-fiber look · Push-button card ejector · Bill pocket · Compact · A gift with any purchase from the store · SKU HAY-1028" },
   { id:"acc-5", sku:"HAY-1029", cat:"accessories", name:{he:"מכוון שעון אוטומטי (Watch Winder)", en:"Automatic Watch Winder"}, price:300, cond:"new",
     img:"images/products/acc-5.webp?v=20261023",
-    dHe:"שומר על השעון האוטומטי שלכם תמיד מכוון ומוכן ללבישה · מארז עץ אלגנטי · כרית עור שחורה · 900 סיבובים ביום · סיבוב דו-כיווני · מסך תצוגה · מק״ט HAY-1029", dEn:"Keeps your automatic watch wound and ready to wear · Elegant wooden case · Black leather cushion · 900 turns per day · Bi-directional rotation · Display screen · SKU HAY-1029" }
+    dHe:"שומר על השעון האוטומטי שלכם תמיד מכוון ומוכן ללבישה · מארז עץ אלגנטי · כרית עור שחורה · 900 סיבובים ביום · סיבוב דו-כיווני · מסך תצוגה · מק״ט HAY-1029", dEn:"Keeps your automatic watch wound and ready to wear · Elegant wooden case · Black leather cushion · 900 turns per day · Bi-directional rotation · Display screen · SKU HAY-1029" },
+
+  // ---- Kids & Teens Watches ----
+  { id:"kids-1", sku:"HAY-2001", cat:"kids", kidType:"digital", gender:"unisex", brand:"", cond:"new",
+    name:{he:"שעון דיגיטלי רטרו לילדים ונוער", en:"Retro Digital Watch for Kids & Teens"}, price:60,
+    img:"images/products/kids-1-blue.webp", imgs:["images/products/kids-1-blue.webp","images/products/kids-1-red.webp","images/products/kids-1-black.webp","images/products/kids-1-purple.webp"],
+    boxColors:[
+      { id:"blue",   he:"כחול", en:"Blue",   hex:"#1f3fa8", imgs:["images/products/kids-1-blue.webp"] },
+      { id:"red",    he:"אדום", en:"Red",    hex:"#e5381f", imgs:["images/products/kids-1-red.webp"] },
+      { id:"black",  he:"שחור", en:"Black",  hex:"#1a1a1a", imgs:["images/products/kids-1-black.webp"] },
+      { id:"purple", he:"סגול", en:"Purple", hex:"#8f3fd1", imgs:["images/products/kids-1-purple.webp"] }
+    ],
+    dHe:"תצוגה דיגיטלית בסגנון רטרו · מארז פלסטיק מלבני בקוטר 38 מ״מ ועובי 10 מ״מ · רצועת גומי ברוחב 16 מ״מ ובאורך 21 ס״מ · תאורת LED אחורית · תצוגה זוהרת · תאריך אוטומטי ולוח שנה מלא · שעון עצר והתראה · עמיד למים · בחירה בין 4 צבעים · מק״ט HAY-2001",
+    dEn:"Retro-style digital display · Rectangular plastic case, 38mm diameter and 10mm thick · Rubber strap, 16mm wide and 21cm long · LED backlight · Luminous display · Automatic date and full calendar · Stopwatch and alarm · Water resistant · Available in 4 colors · SKU HAY-2001" }
 ];
 
 // ===== Gift boxes (packaging options for the gift builder, gifts.html). Prices are validated on the server. =====
