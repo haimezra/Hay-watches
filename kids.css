@@ -104,3 +104,32 @@
   .kd-row .kd-go{ display:none; }
   .kd-policy{ padding:22px 14px; }
 }
+
+/* ===== wider, airier layout ===== */
+#productsSection > .wrap{ max-width:1480px; }
+.kd-strip{ max-width:none; padding:18px 28px; font-size:1rem; }
+.kd-types{ border-radius:10px; }
+.kd-row{ gap:28px; padding:26px 34px; }
+.kd-thumb{ flex-basis:128px; width:128px; height:128px; border-radius:14px; }
+.kd-thumb-ico .kd-ico{ width:58px; height:58px; }
+.kd-row-top{ gap:8px 16px; margin-bottom:8px; }
+.kd-row-top h3{ font-size:1.4rem; }
+.kd-row-top .kd-age{ font-size:.86rem; padding:3px 14px; }
+.kd-row-body p{ font-size:1rem; margin-bottom:12px; }
+.kd-chips{ gap:8px; }
+.kd-chips li{ font-size:.86rem; padding:4px 14px; }
+.kd-row .kd-go{ font-size:1.7rem; }
+.kd-sec{ padding:48px 0 12px; }
+.kd-sec-lead{ max-width:none; }
+.kd-policy{ padding:40px 44px; margin-top:64px; }
+.kd-acc summary{ padding:20px 6px; font-size:1.12rem; }
+.kd-acc-body{ padding:0 6px 22px; }
+.kd-policy p, .kd-policy li{ max-width:980px; }
+@media (max-width:600px){
+  .kd-row{ gap:14px; padding:18px 14px; }
+  .kd-thumb{ flex-basis:84px; width:84px; height:84px; }
+  .kd-thumb-ico .kd-ico{ width:40px; height:40px; }
+  .kd-row-top h3{ font-size:1.15rem; }
+  .kd-policy{ padding:24px 16px; }
+  .kd-strip{ padding:14px 16px; }
+}
