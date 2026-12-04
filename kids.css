@@ -133,3 +133,17 @@
   .kd-policy{ padding:24px 16px; }
   .kd-strip{ padding:14px 16px; }
 }
+
+/* ===== photos on the left, full-width frames ===== */
+#productsSection > .wrap{ max-width:none; }
+html body #productsSection > .wrap{ padding-inline:24px !important; }
+.kd-row-body{ order:1; }
+.kd-row .kd-go{ order:2; margin-inline-start:auto; }
+.kd-thumb{ order:3; flex-basis:176px; width:176px; height:176px; border-radius:16px; }
+.kd-thumb-ico .kd-ico{ width:76px; height:76px; }
+.kd-row{ padding:24px 36px; }
+@media (max-width:600px){
+  html body #productsSection > .wrap{ padding-inline:12px !important; }
+  .kd-thumb{ flex-basis:100px; width:100px; height:100px; }
+  .kd-row{ padding:16px 12px; }
+}
