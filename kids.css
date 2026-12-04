@@ -151,3 +151,11 @@ html body #productsSection > .wrap{ padding-inline:24px !important; }
 /* policy: no outer frame, only the red alert box keeps its border */
 html body .kd-policy{ border:0; background:transparent; border-radius:0; padding:8px 4px 0; margin-top:40px; }
 @media (max-width:600px){ html body .kd-policy{ padding:4px 0 0; margin-top:28px; } }
+
+/* gallery button on each category row */
+.kd-btn{ flex:0 0 auto; align-self:center; padding:10px 24px; border:1px solid var(--kd-accent); border-radius:999px; background:var(--kd-accent); color:#fff; font-size:.95rem; white-space:nowrap; transition:filter .2s; }
+.kd-row:hover .kd-btn, .kd-row:focus-visible .kd-btn{ filter:brightness(1.12); }
+@media (max-width:600px){
+  .kd-row{ flex-wrap:wrap; }
+  .kd-btn{ flex:1 0 100%; order:4; text-align:center; }
+}

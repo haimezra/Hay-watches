@@ -211,12 +211,26 @@
   </div>
 </footer>
 
-<script src="data.js?v=202612040930"></script>
+<script src="data.js?v=202612040945"></script>
 <script src="main.js?v=202612031700"></script>
 <script>
   const catKey = qs('cat') || 'men';
-  if(catKey === 'kids'){ location.replace('kids.html'); }
-  const meta = CATEGORIES[catKey] || CATEGORIES.men;
+  // Kids & Teens: each type (analog / digital / smart) is its own gallery: category.html?cat=kids&type=digital
+  const KIDS_TYPES = {
+    analog:  { he:'שעונים אנלוגיים',  en:'Kids & Teens Analog Watches',  age:'גילאי 5–9 בדרך כלל',
+               lead:'שעונים עם מחוגים שעוזרים לילדים ללמוד לקרוא שעון בצורה טבעית.',
+               leadEn:'Watches with hands that help children learn to read the time naturally.' },
+    digital: { he:'שעונים דיגיטליים', en:'Kids & Teens Digital Watches', age:'מגיל 8 ומעלה ובני נוער',
+               lead:'תצוגה ברורה לקריאה מהירה, ולרוב גם שעון מעורר, סטופר ותאורה, לפי הדגם.',
+               leadEn:'A clear display for quick reading, usually with alarm, stopwatch and backlight, depending on the model.' },
+    smart:   { he:'שעונים חכמים',     en:'Kids & Teens Smart Watches',   age:'מגיל 6 ומעלה',
+               lead:'שיחות, איתור מיקום ולחצן מצוקה, בהתאם ליכולות של כל דגם. שעון חכם דורש בדרך כלל כרטיס SIM ואפליקציית הורים, ופרטים נוספים מופיעים במדיניות השימוש ובעמוד כל דגם.',
+               leadEn:'Calls, location and an SOS button, depending on each model. A smart watch usually needs a SIM card and a parent app; more details are in the usage policy and on each model page.' }
+  };
+  const kidType = (catKey === 'kids') ? qs('type') : null;
+  const kt = kidType && KIDS_TYPES[kidType] ? KIDS_TYPES[kidType] : null;
+  if(catKey === 'kids' && !kt){ location.replace('kids.html'); }
+  const meta = kt ? { he:kt.he, en:kt.en } : (CATEGORIES[catKey] || CATEGORIES.men);
   const HERO_VIDEOS = {
     men: { src:'assets/men-tile.mp4', poster:'assets/men-tile-poster.jpg' }
   };
@@ -234,12 +248,23 @@
   document.title = `HAY Watches: ${meta.en}`;
   document.querySelectorAll('#catTitle .he-txt, #crumbName .he-txt').forEach(el=>el.textContent = meta.he);
   document.querySelectorAll('#catTitle .en-txt, #crumbName .en-txt').forEach(el=>el.textContent = meta.en);
+  if(kt){
+    // breadcrumb: Home / Kids & Teens Watches / <type>, plus the type's intro and the parents' notice
+    document.getElementById('crumbName').insertAdjacentHTML('beforebegin', '<a href="kids.html"><span class="he-txt">שעוני ילדים ונוער</span><span class="en-txt">Kids &amp; Teens Watches</span></a><span class="sep">/</span>');
+    document.querySelector('#catSubtitle .he-txt').textContent = kt.lead;
+    document.querySelector('#catSubtitle .en-txt').textContent = kt.leadEn;
+    document.getElementById('catNotice').innerHTML =
+      '<div style="border:1px solid rgba(155,110,243,.35);border-radius:6px;background:rgba(155,110,243,.06);padding:14px 20px;margin:0 0 22px;text-align:center;line-height:1.8;color:var(--pearl);font-size:.95rem;">' +
+      '<b style="color:#c9b3ff;font-weight:600;">לתשומת לב ההורים:</b> הרכישה באתר מיועדת להורים או לאפוטרופוסים בני 18 ומעלה. הגילאים המומלצים (' + kt.age + ') הם המלצה כללית בלבד. ' +
+      '<a href="kids.html#usage" style="text-decoration:underline;">למדיניות השימוש והבטיחות</a> · <a href="kids.html" style="text-decoration:underline;">לכל קטגוריות הילדים והנוער</a></div>';
+    document.getElementById('emptyMsg').innerHTML = '<span class="he-txt">דגמים חדשים בקטגוריה זו יתווספו בקרוב. מחפשים דגם מסוים? <a href="contact.html" style="text-decoration:underline;">צרו קשר</a> או <a href="https://wa.me/97229999119" target="_blank" rel="noopener" style="text-decoration:underline;">שלחו לנו הודעה בוואטסאפ</a>.</span><span class="en-txt">New models in this category are coming soon.</span>';
+  }
 
   // "new" / "used" are views across all watch categories (not accessories, straps or boxes)
   const isCondView = (catKey === 'new' || catKey === 'used');
   const items = isCondView
     ? PRODUCTS.filter(p => ['men','women','kids'].includes(p.cat) && (p.cond === 'used') === (catKey === 'used'))
-    : PRODUCTS.filter(p=>p.cat===catKey);
+    : PRODUCTS.filter(p=>p.cat===catKey && (!kt || p.kidType===kidType));
   const prodGrid = document.getElementById('prodGrid');
 
   if(catKey === 'women' || catKey === 'men'){
@@ -315,7 +340,7 @@
     if(items.length > 3){
       const bar = document.getElementById('catFilters');
       bar.style.display = '';
-      if(isCondView){ const chips = bar.querySelector('.cat-chips'); if(chips) chips.style.display = 'none'; }
+      if(isCondView || kt){ const chips = bar.querySelector('.cat-chips'); if(chips) chips.style.display = 'none'; }
       bar.querySelectorAll('.cat-chip').forEach(btn => btn.addEventListener('click', () => {
         bar.querySelectorAll('.cat-chip').forEach(b => b.classList.toggle('on', b === btn));
         fCond = btn.dataset.f; renderItems();
