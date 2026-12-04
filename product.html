@@ -197,7 +197,7 @@
   </div>
 </footer>
 
-<script src="data.js?v=202612040930"></script>
+<script src="data.js?v=202612041030"></script>
 <script src="main.js?v=202612031700"></script>
 <script>
   const pid = qs('id');
@@ -234,8 +234,8 @@
         <span class="en-txt">${p.dEn}. This piece meets our strict quality standards ${p.cond==='used' ? 'and comes with a card and a 6-month warranty on the movement, usually with a box (occasionally without one).' : 'and arrives boxed with its papers, as new.'}</span>`}
       </p>
       ${p.cat==='kids' ? `<div class="pd-kids-note">
-        <span class="he-txt"><b>שעון לילדים ונוער.</b> ההזמנה מיועדת להורים או לאפוטרופוסים בני 18 ומעלה. הגיל המומלץ הוא המלצה כללית בלבד, וההורה מחליט לפי בגרות הילד. מומלץ להשגיח על ילדים צעירים.${p.kidType==='smart' ? ' <b>שעון חכם:</b> יכולות כמו שיחות, מיקום ולחצן מצוקה משתנות בין הדגמים. השעון דורש בדרך כלל כרטיס SIM ותוכנית של חברת תקשורת בתשלום נפרד, וכן אפליקציית הורים. דיוק המיקום והזמינות תלויים בכיסוי הרשת ובסביבה. לחצן המצוקה אינו תחליף לפנייה לשירותי החירום או להשגחה. המידע על המיקום והשיחות מעובד על ידי היצרן והאפליקציה, ולא על ידי HAY Watches.' : ''} <a href="kids.html#usage">למדיניות השימוש המלאה</a></span>
-        <span class="en-txt"><b>A watch for kids and teens.</b> Orders are for parents or legal guardians aged 18 and over. The recommended age is general guidance only; parents decide according to the child's maturity, and young children should be supervised.${p.kidType==='smart' ? ' <b>Smart watch:</b> features such as calls, location and an SOS button vary by model. It usually needs a SIM card and a separately paid plan from a carrier, plus a parent app. Location accuracy and availability depend on network coverage and surroundings. The SOS button is not a substitute for contacting emergency services or for supervision. Location and call data is processed by the manufacturer and the app, not by HAY Watches.' : ''} <a href="kids.html#usage">Full usage policy (Hebrew)</a></span>
+        <span class="he-txt"><b>שעון לילדים ונוער.</b> ההזמנה מיועדת להורים או לאפוטרופוסים בני 18 ומעלה. הגיל המומלץ הוא המלצה כללית בלבד, וההורה מחליט לפי בגרות הילד. מומלץ להשגיח על ילדים צעירים.${p.kidType==='smart' && !p.basicLed ? ' <b>שעון חכם:</b> יכולות כמו שיחות, מיקום ולחצן מצוקה משתנות בין הדגמים. השעון דורש בדרך כלל כרטיס SIM ותוכנית של חברת תקשורת בתשלום נפרד, וכן אפליקציית הורים. דיוק המיקום והזמינות תלויים בכיסוי הרשת ובסביבה. לחצן המצוקה אינו תחליף לפנייה לשירותי החירום או להשגחה. המידע על המיקום והשיחות מעובד על ידי היצרן והאפליקציה, ולא על ידי HAY Watches.' : ''} <a href="kids.html#usage">למדיניות השימוש המלאה</a></span>
+        <span class="en-txt"><b>A watch for kids and teens.</b> Orders are for parents or legal guardians aged 18 and over. The recommended age is general guidance only; parents decide according to the child's maturity, and young children should be supervised.${p.kidType==='smart' && !p.basicLed ? ' <b>Smart watch:</b> features such as calls, location and an SOS button vary by model. It usually needs a SIM card and a separately paid plan from a carrier, plus a parent app. Location accuracy and availability depend on network coverage and surroundings. The SOS button is not a substitute for contacting emergency services or for supervision. Location and call data is processed by the manufacturer and the app, not by HAY Watches.' : ''} <a href="kids.html#usage">Full usage policy (Hebrew)</a></span>
       </div>` : ''}
       ${p.strap ? '<div id="strapOpts"></div>' : ''}
       ${p.boxColors ? '<div id="boxOpts"></div>' : ''}

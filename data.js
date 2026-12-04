@@ -189,7 +189,12 @@ const PRODUCTS = [
       { id:"purple", he:"סגול", en:"Purple", hex:"#8f3fd1", imgs:["images/products/kids-1-purple.webp"] }
     ],
     dHe:"תצוגה דיגיטלית בסגנון רטרו · מארז פלסטיק מלבני בקוטר 38 מ״מ ועובי 10 מ״מ · רצועת גומי ברוחב 16 מ״מ ובאורך 21 ס״מ · תאורת LED אחורית · תצוגה זוהרת · תאריך אוטומטי ולוח שנה מלא · שעון עצר והתראה · עמיד למים · בחירה בין 4 צבעים · מק״ט HAY-2001",
-    dEn:"Retro-style digital display · Rectangular plastic case, 38mm diameter and 10mm thick · Rubber strap, 16mm wide and 21cm long · LED backlight · Luminous display · Automatic date and full calendar · Stopwatch and alarm · Water resistant · Available in 4 colors · SKU HAY-2001" }
+    dEn:"Retro-style digital display · Rectangular plastic case, 38mm diameter and 10mm thick · Rubber strap, 16mm wide and 21cm long · LED backlight · Luminous display · Automatic date and full calendar · Stopwatch and alarm · Water resistant · Available in 4 colors · SKU HAY-2001" },
+  { id:"kids-2", sku:"HAY-2002", cat:"kids", kidType:"smart", basicLed:true, gender:"unisex", brand:"", cond:"new",
+    name:{he:"שעון LED ספורט לילדים ונוער (אסטרונאוט)", en:"Sport LED Watch for Kids & Teens (Astronaut)"}, price:60,
+    img:"images/products/kids-2-black.webp", imgs:["images/products/kids-2-black.webp"],
+    dHe:"שעון LED אלקטרוני לילדים ונוער · תצוגת LED גדולה ובהירה שמציגה את השעה גם בחושך · עיצוב מרובע נוח · רצועת סיליקון איכותית · עמיד למים, באבק ובנפילות · אורך 240 מ״מ, רוחב 40 מ״מ, גובה 34.5 מ״מ · סוללת כפתור CR2032 כלולה · שעון LED פשוט: ללא כרטיס SIM, שיחות, איתור מיקום (GPS) ולחצן מצוקה · מק״ט HAY-2002",
+    dEn:"Electronic LED watch for kids and teens · Large bright LED display that shows the time in the dark · Comfortable square design · Quality silicone strap · Water, dust and drop resistant · 240mm long, 40mm wide, 34.5mm high · CR2032 button cell included · A simple LED watch: no SIM card, calls, location tracking (GPS) or SOS button · SKU HAY-2002" }
 ];
 
 // ===== Gift boxes (packaging options for the gift builder, gifts.html). Prices are validated on the server. =====
