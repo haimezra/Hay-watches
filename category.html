@@ -211,7 +211,7 @@
   </div>
 </footer>
 
-<script src="data.js?v=202612040945"></script>
+<script src="data.js?v=202612041000"></script>
 <script src="main.js?v=202612031700"></script>
 <script>
   const catKey = qs('cat') || 'men';
@@ -328,13 +328,31 @@
             <button class="add-cart buy-now" style="margin-top:8px; background:var(--gold); color:#0D0D0D; border-color:var(--gold);" onclick="${p.cat==='kids' && p.boxColors ? `location.href='product.html?id=${encodeURIComponent(p.id)}'` : `buyNow('${p.id}')`}"><span class="he-txt">קנה עכשיו</span><span class="en-txt">Buy Now</span></button>
           </div>
         </div>`;
-    let fCond = 'all', fSort = 'def';
+    let fCond = 'all', fSort = 'def', fGender = 'all';
+    const EMPTY_HTML = document.getElementById('emptyMsg').innerHTML;
+    if(kt){
+      // boys / girls filter; "unisex" watches show under both
+      prodGrid.insertAdjacentHTML('beforebegin',
+        '<style>.kg-filter{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 14px;margin:0 0 6px}.kg-filter>span{color:var(--mute);font-size:.92rem}' +
+        '.kg-chip{appearance:none;background:transparent;border:1px solid var(--line);color:var(--pearl);font:inherit;font-size:.92rem;padding:8px 22px;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s}' +
+        '.kg-chip:hover{border-color:rgba(155,110,243,.6)}.kg-chip.on{background:#9B6EF3;border-color:#9B6EF3;color:#fff}.kg-note{text-align:center;color:var(--mute);font-size:.82rem;margin:0 0 22px}</style>' +
+        '<div class="kg-filter" role="group" aria-label="סינון לפי ילד או ילדה"><span>הצגת דגמים:</span>' +
+        '<button type="button" class="kg-chip on" data-g="all">הכל</button><button type="button" class="kg-chip" data-g="boys">לבנים</button><button type="button" class="kg-chip" data-g="girls">לבנות</button></div>' +
+        '<p class="kg-note">דגמים שמתאימים לכולם מופיעים גם בסינון לבנים וגם בסינון לבנות.</p>');
+      document.querySelectorAll('.kg-chip').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('.kg-chip').forEach(b => b.classList.toggle('on', b === btn));
+        fGender = btn.dataset.g; renderItems();
+      }));
+    }
     function renderItems(){
-      let list = items.filter(p => fCond==='all' || (fCond==='used') === (p.cond==='used'));
+      let list = items.filter(p => (fCond==='all' || (fCond==='used') === (p.cond==='used'))
+        && (!kt || fGender==='all' || !p.gender || p.gender==='unisex' || p.gender===fGender));
       if(fSort==='asc') list = list.slice().sort((x,y)=>x.price-y.price);
       if(fSort==='desc') list = list.slice().sort((x,y)=>y.price-x.price);
       prodGrid.innerHTML = list.map(cardHtml).join('');
-      document.getElementById('emptyMsg').style.display = list.length ? 'none' : 'block';
+      const em = document.getElementById('emptyMsg');
+      em.innerHTML = (kt && fGender!=='all') ? 'אין כרגע דגמים לפי הסינון שנבחר. אפשר לבחור &quot;הכל&quot; כדי לראות את כל הדגמים.' : EMPTY_HTML;
+      em.style.display = list.length ? 'none' : 'block';
     }
     renderItems();
     if(items.length > 3){
