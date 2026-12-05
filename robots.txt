@@ -3,3 +3,5 @@ Allow: /
 Disallow: /api/
 Disallow: /cart.html
 Disallow: /cart
+
+Sitemap: https://www.haywatches.co.il/sitemap.xml
