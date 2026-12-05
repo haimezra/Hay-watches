@@ -216,17 +216,17 @@ const ARTICLES = [
   { he:"איך לבחור את השעון הראשון שלך", en:"How to Choose Your First Watch",
     img:"images/guides/first-watch.jpg",
     video:"assets/showreel.mp4", poster:"assets/showreel-poster.jpg",
-    link:"guide-first-watch.html" },
+    link:"/guide-first-watch" },
   { he:"שעון אוטומטי מול קוורץ", en:"Automatic vs. Quartz",
     img:"images/guides/automatic-vs-quartz.jpg",
     video:"assets/automatic-vs-quartz.mp4", poster:"assets/automatic-vs-quartz-poster.jpg",
-    link:"guide-automatic-vs-quartz.html" },
+    link:"/guide-automatic-vs-quartz" },
   { he:"המדריך לשמירה על רצועות עור", en:"Caring for Leather Straps",
     img:"images/guides/strap-care.webp",
-    link:"guide-strap-care.html" },
+    link:"/guide-strap-care" },
   { he:"למה לא לענוד שעונים מזויפים", en:"Why You Shouldn't Wear Fake Watches",
     img:"https://images.unsplash.com/photo-1646724810360-abfa1bb76d6d?auto=format&fit=crop&w=900&q=70",
-    link:"guide-fake-watches.html" }
+    link:"/guide-fake-watches" }
 ];
 
 function fmtPrice(n){ return "₪" + Number(n).toLocaleString("en-US"); }
@@ -269,7 +269,7 @@ function confirmTerms(){
         '<h3 id="ctTitle" style="margin:0 0 10px;font-size:1.2rem;font-weight:500;">לפני התשלום</h3>' +
         '<label style="display:flex;align-items:flex-start;gap:10px;font-size:.95rem;cursor:pointer;">' +
           '<input type="checkbox" id="ctOk" style="flex:none;width:18px;height:18px;margin:4px 0 0;accent-color:#9b6ef3;cursor:pointer;">' +
-          '<span>קראתי ואני מסכים/ה ל<a href="terms.html" target="_blank" rel="noopener" style="color:#b99bff;text-decoration:underline;">תקנון האתר</a> ול<a href="privacy.html" target="_blank" rel="noopener" style="color:#b99bff;text-decoration:underline;">מדיניות הפרטיות</a>.</span>' +
+          '<span>קראתי ואני מסכים/ה ל<a href="/terms" target="_blank" rel="noopener" style="color:#b99bff;text-decoration:underline;">תקנון האתר</a> ול<a href="/privacy" target="_blank" rel="noopener" style="color:#b99bff;text-decoration:underline;">מדיניות הפרטיות</a>.</span>' +
         '</label>' +
         '<div style="display:flex;gap:10px;margin-top:20px;">' +
           '<button type="button" id="ctGo" disabled style="flex:1;padding:12px;border:1px solid #9b6ef3;background:#9b6ef3;color:#fff;border-radius:2px;font:inherit;cursor:not-allowed;opacity:.5;">המשך לתשלום</button>' +

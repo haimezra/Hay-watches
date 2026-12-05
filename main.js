@@ -3,9 +3,46 @@ document.documentElement.lang = 'he';
 document.documentElement.dir = 'rtl';
 try{ localStorage.removeItem('hay_lang'); }catch(e){}
 
+// Clean category addresses (see "rewrites" in vercel.json): /men, /women, /kids-digital ...
+const CLEAN_CATS = ['men','women','new','used','accessories','straps'];
 function qs(name){
-  return new URLSearchParams(window.location.search).get(name);
+  const v = new URLSearchParams(window.location.search).get(name);
+  if(v !== null) return v;
+  const slug = window.location.pathname.replace(/^\/|\/$/g, '');
+  const kid = /^kids-(analog|digital|smart)$/.exec(slug);
+  if(kid) return name === 'cat' ? 'kids' : (name === 'type' ? kid[1] : null);
+  return (name === 'cat' && CLEAN_CATS.indexOf(slug) !== -1) ? slug : null;
 }
+
+// Old category links (category?cat=men) show the clean address.
+(function(){
+  if(!/^\/category(\.html)?$/.test(location.pathname)) return;
+  const p = new URLSearchParams(location.search), c = p.get('cat') || 'men', t = p.get('type');
+  const slug = c === 'kids' ? (/^(analog|digital|smart)$/.test(t) ? 'kids-' + t : null) : (CLEAN_CATS.indexOf(c) !== -1 ? c : null);
+  if(!slug) return;
+  p.delete('cat'); p.delete('type');
+  const rest = p.toString();
+  history.replaceState(null, '', '/' + slug + (rest ? '?' + rest : '') + location.hash);
+})();
+
+// /magazine is the magazine section of the home page.
+(function(){
+  function show(smooth){
+    const el = document.getElementById('magazine');
+    if(el) el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto' });
+    return !!el;
+  }
+  if(location.pathname === '/magazine') window.addEventListener('load', function(){ show(false); });
+  document.addEventListener('click', function(e){
+    const a = e.target.closest && e.target.closest('a[href="/magazine"]');
+    if(!a || e.ctrlKey || e.metaKey || e.shiftKey || !document.getElementById('magazine')) return;
+    e.preventDefault();
+    if(location.pathname !== '/magazine') history.pushState(null, '', '/magazine');
+    document.title = 'מגזין | HAY Watches';
+    show(true);
+  });
+  if(location.pathname === '/magazine') document.title = 'מגזין | HAY Watches';
+})();
 
 // Product photos come only from the catalog (data.js). Visitors can NOT add photos.
 // Clear any photos that were stored locally by the old upload feature.
@@ -65,7 +102,7 @@ document.querySelectorAll('form.newsletter').forEach(function(form){
   const consent = document.createElement('label');
   consent.style.cssText = 'display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:.85rem;line-height:1.5;cursor:pointer;';
   consent.innerHTML = '<input type="checkbox" id="nlConsent" style="margin-top:3px;flex:none;width:16px;height:16px;accent-color:#9b6ef3;cursor:pointer;">' +
-    '<span>קראתי ואני מאשר/ת את <a href="privacy.html" target="_blank" rel="noopener" style="text-decoration:underline;">מדיניות הפרטיות</a> ומסכים/ה לקבל מ-HAY Watches דיוור פרסומי (פרסומות ועדכונים) למייל. ניתן להסיר את ההסכמה בכל עת.</span>';
+    '<span>קראתי ואני מאשר/ת את <a href="/privacy" target="_blank" rel="noopener" style="text-decoration:underline;">מדיניות הפרטיות</a> ומסכים/ה לקבל מ-HAY Watches דיוור פרסומי (פרסומות ועדכונים) למייל. ניתן להסיר את ההסכמה בכל עת.</span>';
   form.insertAdjacentElement('afterend', consent);
   const cb = consent.querySelector('input');
 

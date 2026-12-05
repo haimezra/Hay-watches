@@ -1,5 +1,5 @@
 {
-  "cleanUrls": false,
+  "cleanUrls": true,
   "functions": {
     "api/checkout.js": {
       "includeFiles": "data.js"
@@ -56,6 +56,48 @@
           "value": "public, max-age=86400, stale-while-revalidate=604800"
         }
       ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/men",
+      "destination": "/category?cat=men"
+    },
+    {
+      "source": "/women",
+      "destination": "/category?cat=women"
+    },
+    {
+      "source": "/new",
+      "destination": "/category?cat=new"
+    },
+    {
+      "source": "/used",
+      "destination": "/category?cat=used"
+    },
+    {
+      "source": "/accessories",
+      "destination": "/category?cat=accessories"
+    },
+    {
+      "source": "/straps",
+      "destination": "/category?cat=straps"
+    },
+    {
+      "source": "/kids-analog",
+      "destination": "/category?cat=kids&type=analog"
+    },
+    {
+      "source": "/kids-digital",
+      "destination": "/category?cat=kids&type=digital"
+    },
+    {
+      "source": "/kids-smart",
+      "destination": "/category?cat=kids&type=smart"
+    },
+    {
+      "source": "/magazine",
+      "destination": "/"
     }
   ]
 }
