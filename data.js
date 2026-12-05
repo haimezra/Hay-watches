@@ -83,6 +83,19 @@ const PRODUCTS = [
     dHe:"יד שנייה במצב כחדש · שיתוף הפעולה של אומגה וסווטש בהשראת החלל · על דיסק הירח מופיע סנופי, הקשור למשימות החלל מאז שנות ה-60 · תחת אור UV נחשף ציטוט נסתר מהקומיקס של סנופי לצד ירחים וכוכבים זוהרים · קוטר 42 מ״מ · עובי 13.25 מ״מ · מארז ביו-קרמי (שני שלישים קרמיקה ושליש חומר ממקור ביולוגי משמן קיק) בגימור מט-משי · מגיע עם קופסה וכרטיס · מק״ט HAY-1013",
     dEn:"Pre-owned, like new · The Omega × Swatch space-inspired collaboration · Snoopy lounges on the moon sub-dial, a nod to human spaceflight since the 1960s · Under UV light a hidden Snoopy comic quote appears, alongside glowing moons and stars · 42mm diameter · 13.25mm thick · Bioceramic case (two-thirds ceramic, one-third bio-sourced material from castor oil) with a silky matte finish · Comes with box and card · SKU HAY-1013" },
 
+  { id:"men-19", sku:"HAY-1030", cat:"men", brand:"Casio", name:{he:"Casio Vintage LA670WGA-1DF (זהב, לוח שחור)", en:"Casio Vintage LA670WGA-1DF (Gold, Black Dial)"}, price:189, cond:"new",
+    dHe:"שעון דיגיטלי בסגנון וינטג׳ · מידות 30.3×24.6 מ״מ · עובי 7.3 מ״מ · צמיד פלדת אל-חלד בגוון זהב עם סוגר מתכוונן (היקף 140 עד 185 מ״מ) · סטופר, טיימר, שעון מעורר ולוח שנה אוטומטי · סוללת CR1216 · מק״ט HAY-1030",
+    dEn:"Vintage-style digital watch · 30.3×24.6mm · 7.3mm thick · gold-tone stainless steel bracelet with adjustable clasp (fits 140–185mm) · Stopwatch, timer, alarm and auto calendar · CR1216 battery · SKU HAY-1030" },
+  { id:"men-20", sku:"HAY-1031", cat:"men", brand:"Casio", name:{he:"Casio Vintage LA670WGA-9DF (זהב)", en:"Casio Vintage LA670WGA-9DF (Gold)"}, price:189, cond:"new",
+    dHe:"שעון דיגיטלי בסגנון וינטג׳ · מידות 30.3×24.6 מ״מ · עובי 7.3 מ״מ · צמיד פלדת אל-חלד בגוון זהב עם סוגר מתכוונן (היקף 140 עד 185 מ״מ) · סטופר, טיימר, שעון מעורר ולוח שנה אוטומטי · סוללת CR1216 · מק״ט HAY-1031",
+    dEn:"Vintage-style digital watch · 30.3×24.6mm · 7.3mm thick · gold-tone stainless steel bracelet with adjustable clasp (fits 140–185mm) · Stopwatch, timer, alarm and auto calendar · CR1216 battery · SKU HAY-1031" },
+  { id:"men-21", sku:"HAY-1032", cat:"men", brand:"Casio", name:{he:"Casio Vintage LA670WA-1DF (כסוף, לוח שחור)", en:"Casio Vintage LA670WA-1DF (Silver, Black Dial)"}, price:189, cond:"new",
+    dHe:"שעון דיגיטלי בסגנון וינטג׳ · מידות 30.3×24.6 מ״מ · עובי 7.3 מ״מ · צמיד פלדת אל-חלד בגוון כסוף עם סוגר מתכוונן (היקף 140 עד 185 מ״מ) · סטופר, טיימר, שעון מעורר ולוח שנה אוטומטי · סוללת CR1216 · מק״ט HAY-1032",
+    dEn:"Vintage-style digital watch · 30.3×24.6mm · 7.3mm thick · silver-tone stainless steel bracelet with adjustable clasp (fits 140–185mm) · Stopwatch, timer, alarm and auto calendar · CR1216 battery · SKU HAY-1032" },
+  { id:"men-22", sku:"HAY-1033", cat:"men", brand:"Casio", name:{he:"Casio Vintage LA670WA-7DF (כסוף, לוח אפור)", en:"Casio Vintage LA670WA-7DF (Silver, Grey Dial)"}, price:189, cond:"new",
+    dHe:"שעון דיגיטלי בסגנון וינטג׳ · מידות 30.3×24.6 מ״מ · עובי 7.3 מ״מ · צמיד פלדת אל-חלד בגוון כסוף עם סוגר מתכוונן (היקף 140 עד 185 מ״מ) · סטופר, טיימר, שעון מעורר ולוח שנה אוטומטי · סוללת CR1216 · מק״ט HAY-1033",
+    dEn:"Vintage-style digital watch · 30.3×24.6mm · 7.3mm thick · silver-tone stainless steel bracelet with adjustable clasp (fits 140–185mm) · Stopwatch, timer, alarm and auto calendar · CR1216 battery · SKU HAY-1033" },
+
   // ---- Women's Watches ----
   { id:"women-1", sku:"HAY-1014", cat:"women", brand:"Tissot", name:{he:"Tissot בליסימה סמול ליידי", en:"Tissot Bellissima Small Lady"}, price:1200, cond:"used",
     img:"images/products/women-1-2.webp?v=20261025",
