@@ -86,6 +86,10 @@ const PRODUCTS = [
     img:"images/products/women-12-1.webp?v=20261205", imgs:["images/products/women-12-1.webp?v=20261205","images/products/women-12-2.webp?v=20261205"],
     dHe:"שעון דיגיטלי בסגנון וינטג׳ · יוניסקס, מתאים לגברים ולנשים · מידות 30.3×24.6 מ״מ · עובי 7.3 מ״מ · צמיד פלדת אל-חלד בגוון כסוף עם סוגר מתכוונן (היקף 140 עד 185 מ״מ) · סטופר, טיימר, שעון מעורר ולוח שנה אוטומטי · סוללת CR1216 · אחריות לשנתיים מטעם HAY Watches (לא אחריות יבואן רשמי) · דגם LA670WA-1DF · מק״ט HAY-1032",
     dEn:"Vintage-style digital watch · Unisex, suits men and women · 30.3×24.6mm · 7.3mm thick · silver-tone stainless steel bracelet with adjustable clasp (fits 140–185mm) · Stopwatch, timer, alarm and auto calendar · CR1216 battery · 2-year warranty by HAY Watches (not an official importer warranty) · Model LA670WA-1DF · SKU HAY-1032" },
+  { id:"men-20", sku:"HAY-1034", sellerWarranty:true, cat:"men", brand:"Casio", name:{he:"Casio Classic (שחור)", en:"Casio Classic (Black)"}, price:80, cond:"new",
+    img:"images/products/men-20-1.webp?v=20261206", imgs:["images/products/men-20-1.webp?v=20261206"],
+    dHe:"שעון דיגיטלי קלאסי · רצועת שרף שחורה · סטופר מאית שנייה · טיימר · תאורת LED · שעון מעורר · עמיד במים 30 מטר · חיי סוללה כ-7 שנים · אחריות לשנתיים מטעם HAY Watches (לא אחריות יבואן רשמי) · דגם F-91W-1 · מק״ט HAY-1034",
+    dEn:"Classic digital watch · Black resin strap · 1/100-second stopwatch · Timer · LED light · Alarm · Water resistant to 30m · Battery life about 7 years · 2-year warranty by HAY Watches (not an official importer warranty) · Model F-91W-1 · SKU HAY-1034" },
 
   // ---- Women's Watches ----
   { id:"women-1", sku:"HAY-1014", cat:"women", brand:"Tissot", name:{he:"Tissot בליסימה סמול ליידי", en:"Tissot Bellissima Small Lady"}, price:1200, cond:"used",
