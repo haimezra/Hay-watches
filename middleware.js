@@ -61,7 +61,18 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SITE_OFFLINE = false;
 const OFFLINE_HTML = '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>404</title><style>html,body{height:100%;margin:0}body{background:#0A0A10;color:#EDEAF2;font-family:Heebo,Arial,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}h1{font-size:clamp(3rem,12vw,6rem);margin:0 0 8px;font-weight:500;letter-spacing:.05em}p{color:#9A97A6;font-size:1.15rem;margin:0}</style></head><body><main><h1>404</h1><p>האתר לא פעיל</p><p dir="ltr" style="margin-top:10px;font-size:.95rem">Site not active</p></main></body></html>';
 
+// MAINTENANCE MODE ("האתר בשיפוצים"): set to true and deploy to close the site behind a maintenance page; set to false and deploy to reopen.
+// Answers 503 + Retry-After (a temporary stop) so search engines keep the site in their index. Orders/APIs are stopped too.
+const SITE_MAINTENANCE = true;
+const MAINTENANCE_OPEN = new Set(['/assets/logo.png', '/favicon-32.png', '/apple-touch-icon.png', '/icon-512.png', '/robots.txt']);
+const MAINTENANCE_HTML = '<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0A0A10"><title>האתר בשיפוצים | HAY Watches</title><link rel="icon" type="image/png" href="/favicon-32.png"><style>html,body{height:100%;margin:0}body{background:radial-gradient(ellipse at 50% 0%,#241a3d 0%,#0A0A10 60%);color:#EDEAF2;font-family:Heebo,Assistant,Arial,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}main{max-width:520px}img{width:190px;max-width:60%;height:auto;margin:0 auto 34px;display:block}h1{font-size:clamp(2rem,7vw,3rem);margin:0 0 14px;font-weight:500}p{color:#B9B5C6;font-size:1.1rem;line-height:1.8;margin:0 0 6px}.c{margin-top:34px;padding-top:26px;border-top:1px solid #2E2A3D;font-size:1rem}.c a{color:#C9B3FF;text-decoration:none}.c p{font-size:1rem}</style></head><body><main><img src="/assets/logo.png" alt="HAY Watches"><h1>האתר בשיפוצים</h1><p>אנחנו משדרגים את האתר ונחזור בקרוב.</p><p>תודה על הסבלנות.</p><div class="c"><p>לשאלות ולהזמנות: <a href="tel:089944449">08-9944449</a> · <a href="https://wa.me/97289944449">וואטסאפ</a></p><p><a href="mailto:info@haywatches.co.il">info@haywatches.co.il</a></p><p>הרצל 49, אופקים</p></div></main></body></html>';
+
 export default async function middleware(request) {
+  if (SITE_MAINTENANCE) {
+    const p = new URL(request.url).pathname;
+    if (MAINTENANCE_OPEN.has(p) && (request.method === 'GET' || request.method === 'HEAD')) return next();
+    return new Response(MAINTENANCE_HTML, { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Retry-After': '3600' } });
+  }
   if (SITE_OFFLINE) return new Response(OFFLINE_HTML, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } });
   const password = process.env.SITE_PASSWORD;
   if (!password) return next(); // gate is OFF until SITE_PASSWORD is set
