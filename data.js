@@ -313,7 +313,7 @@ function confirmTerms(){
 // הלקוח שולח לשרת רק מזהה מוצר ואפשרויות. המחיר, שם המוצר וחתימת התשלום נקבעים בשרת (api/checkout.js),
 // כך שאי אפשר לשנות מחיר מהדפדפן.
 let _buying = false;
-const WHATSAPP_NUMBER = "97229999119";
+const WHATSAPP_NUMBER = "97289944449";
 
 function whatsappOrder(productId, opts){
   const p = PRODUCTS.find(x => x.id === productId);
