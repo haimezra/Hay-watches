@@ -1,0 +1,176 @@
+/* ============================================================
+   HAY WATCHES — Finish layer (loads after premium.css)
+   Direction: dark, airy and delicate. Brand violet #9B6EF3 stays
+   the single accent. Thinner type, hairline structure, quieter
+   buttons, softer depth, calmer strips and footer.
+   ============================================================ */
+
+:root{
+  --v-mist:#DDD2FB;
+  --hair:rgba(255,255,255,.06);
+  --hair-strong:rgba(255,255,255,.11);
+  --v-line:rgba(155,110,243,.30);
+  --v-glow:rgba(155,110,243,.16);
+  --r-card:14px;
+  --r-btn:4px;
+  --ease-soft:cubic-bezier(.25,.7,.25,1);
+  --shadow-1:0 1px 0 rgba(255,255,255,.03) inset, 0 18px 40px -26px rgba(0,0,0,.75);
+  --shadow-2:0 1px 0 rgba(255,255,255,.04) inset, 0 30px 60px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(155,110,243,.16);
+}
+
+html{ scroll-behavior:smooth; }
+html body{ line-height:1.9; }
+html body p{ line-height:1.95; }
+
+/* ---------- typography: lighter, more air ---------- */
+html body h1{ font-weight:300 !important; letter-spacing:.01em !important; }
+html body h2:not(.gb-h2), html body h2.gb-h2{
+  font-weight:300 !important; letter-spacing:.02em !important;
+  text-shadow:none !important;
+}
+html body h3{ font-weight:400 !important; }
+html body .prod-body h4, html body .mx-info h4, html body .mag-body h4{ font-weight:400 !important; letter-spacing:.01em; }
+html body .section-head p{ font-size:1rem; max-width:52ch; margin-inline:auto; }
+html body .section-head h2::after{ width:36px; margin-top:26px; opacity:.8; }
+
+/* ---------- header: calmer brushed-violet ---------- */
+html body header{
+  background:
+    linear-gradient(180deg, rgba(10,10,16,.52), rgba(10,10,16,.78)),
+    url('assets/bg-violet-metal.webp') 75% 85%/cover no-repeat,
+    var(--ink-2, #0d0c14) !important;
+}
+html body .mainnav a{ font-weight:300; letter-spacing:.05em !important; transition:color .35s var(--ease-soft); }
+html body .mainnav a:hover, html body .mainnav a.active{ color:var(--v-mist) !important; }
+html body .topbar{ font-weight:300; letter-spacing:.03em; }
+
+/* ---------- buttons: thin, quiet, still unmistakably violet ---------- */
+html body .btn.solid,
+html body .add-cart.buy-now,
+html body .newsletter button,
+html body .cat-newsletter button,
+html body .cart-hero a.btn{
+  background:linear-gradient(180deg, #A07BF4, #8B61EA) !important;
+  border:1px solid rgba(199,179,250,.55) !important;
+  border-radius:var(--r-btn) !important;
+  color:#fff !important;
+  font-weight:400 !important;
+  letter-spacing:.06em;
+  box-shadow:0 10px 26px -16px rgba(124,77,255,.55) !important;
+  transition:background .4s var(--ease-soft), box-shadow .4s var(--ease-soft), border-color .4s var(--ease-soft), transform .4s var(--ease-soft) !important;
+}
+html body .btn.solid:hover,
+html body .add-cart.buy-now:hover,
+html body .newsletter button:hover,
+html body .cat-newsletter button:hover,
+html body .cart-hero a.btn:hover{
+  background:linear-gradient(180deg, #AE8DF6, #9468EE) !important;
+  border-color:rgba(221,210,251,.75) !important;
+  box-shadow:0 0 0 4px var(--v-glow), 0 14px 30px -16px rgba(124,77,255,.6) !important;
+  transform:translateY(-1px);
+}
+html body .add-cart{
+  background:transparent !important;
+  border:1px solid var(--hair-strong) !important;
+  border-radius:var(--r-btn) !important;
+  color:var(--pearl-dim) !important;
+  font-weight:300 !important; letter-spacing:.05em;
+}
+html body .add-cart:hover{ border-color:var(--v-line) !important; background:rgba(155,110,243,.07) !important; color:#fff !important; }
+
+/* ---------- cards: softer corners, quieter depth ---------- */
+html body .prod-card, html body .mag-card, html body .style-card, html body .cat,
+html body .mx-row, html body .art-dialog, html body .pd-policy{
+  border-radius:var(--r-card) !important;
+  border-color:var(--hair) !important;
+  box-shadow:var(--shadow-1);
+  transition:transform .7s var(--ease-soft), box-shadow .7s var(--ease-soft), border-color .7s var(--ease-soft) !important;
+}
+html body .prod-card:hover, html body .mag-card:hover, html body .style-card:hover,
+html body .cat:hover, html body .mx-row:hover{ transform:translateY(-3px); }
+html body .prod-img{ border-bottom-color:var(--hair) !important; }
+html body .prod-body{ padding-block:6px; }
+html body .prod-price{ font-weight:400 !important; color:var(--v-mist) !important; letter-spacing:.02em; }
+html body .badge, html body .badge.used, html body .avail-badge{ border-radius:999px !important; font-weight:300; letter-spacing:.04em; }
+
+/* ---------- strips: one quiet band instead of three heavy rows ---------- */
+html body .fb-strip{
+  background:transparent !important;
+  border:0 !important;
+  padding-block:26px !important;
+}
+html body .fb-strip.social-strip{ padding-block:34px 10px !important; }
+html body .fb-strip.value-strip{ padding-block:6px 40px !important; }
+html body .fb-follow, html body .value-check{ opacity:.78; font-weight:300; letter-spacing:.04em; transition:opacity .35s var(--ease-soft), color .35s var(--ease-soft); }
+html body .fb-follow:hover, html body .value-check:hover{ opacity:1; color:var(--v-mist) !important; }
+html body .social-sep{ opacity:.35; }
+
+/* ---------- checkboxes: custom, violet, delicate ---------- */
+html body input[type=checkbox]{
+  -webkit-appearance:none; appearance:none;
+  display:inline-grid; place-content:center;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(199,179,250,.45);
+  border-radius:5px;
+  transition:background .25s var(--ease-soft), border-color .25s var(--ease-soft), box-shadow .25s var(--ease-soft);
+}
+html body input[type=checkbox]:hover{ border-color:var(--v-400); }
+html body input[type=checkbox]:checked{
+  background:#8B61EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center/11px no-repeat;
+  border-color:var(--v-300);
+}
+html body input[type=checkbox]:focus-visible{ outline:2px solid var(--v-400) !important; outline-offset:3px !important; }
+
+/* ---------- footer: consistent, muted, readable ---------- */
+html body footer h5{ font-weight:400 !important; letter-spacing:.06em; color:var(--v-mist) !important; margin-bottom:18px; }
+html body footer p{ color:var(--mute); }
+html body footer ul a,
+html body footer .foot-contact a,
+html body footer .foot-bottom a,
+html body footer .email-em{
+  color:var(--pearl-dim) !important; font-weight:300 !important; text-decoration:none !important;
+}
+html body footer ul a:hover, html body footer .foot-contact a:hover,
+html body footer .foot-bottom a:hover, html body footer .email-em:hover{ color:var(--v-300) !important; }
+html body footer .foot-contact span{ color:var(--pearl-dim); font-weight:300; }
+html body footer .foot-col label{
+  font-size:.78rem !important; line-height:1.75 !important; color:var(--mute) !important; font-weight:300;
+}
+html body footer .foot-col label a{ color:var(--v-300) !important; text-decoration:underline !important; text-underline-offset:3px; }
+html body footer .newsletter{ border-bottom:1px solid var(--hair-strong); padding-bottom:4px; gap:12px; }
+html body footer .newsletter input{ border-bottom:0 !important; }
+html body footer .newsletter button{ padding:9px 22px !important; }
+html body footer .newsletter button:disabled{ background:rgba(155,110,243,.18) !important; border-color:var(--hair-strong) !important; box-shadow:none !important; color:var(--mute) !important; transform:none; }
+html body .foot-bottom{ color:var(--mute); font-weight:300; letter-spacing:.02em; }
+
+/* ---------- category-page sign-up (men / women) ---------- */
+html body .cat-newsletter{ border-color:var(--hair-strong) !important; border-radius:var(--r-btn); overflow:hidden; }
+html body .cat-newsletter-consent{ color:var(--mute) !important; font-weight:300; }
+html body .cat-newsletter-consent a{ color:var(--v-300); }
+html body .cat-newsletter-msg{ color:var(--v-mist) !important; }
+
+/* ---------- legal pages: comfortable reading column ---------- */
+html body .lg-wrap{ max-width:760px; }
+html body .lg-wrap p, html body .lg-wrap li{ font-weight:300; line-height:2; }
+html body .lg-sec h2{ font-weight:400 !important; }
+html body .lg-toc{ border-radius:var(--r-card); border-color:var(--hair) !important; }
+
+/* ---------- motion: respect the visitor ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  html body *, html body *::before, html body *::after{ transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+}
+
+@media (max-width:880px){
+  :root{ --r-card:12px; }
+  html body .fb-strip.social-strip{ padding-block:26px 6px !important; }
+  html body .fb-strip.value-strip{ padding-block:4px 28px !important; }
+}
+
+/* ---------- footer: beat the legacy blue email link and unify contact lines ---------- */
+html body footer .foot-bottom .email-em,
+html body footer .foot-bottom a{
+  color:var(--pearl-dim) !important; text-decoration:none !important; font-weight:300 !important;
+}
+html body footer .foot-bottom .email-em:hover, html body footer .foot-bottom a:hover{ color:var(--v-300) !important; }
+html body footer .foot-contact, html body footer .foot-contact a, html body footer .foot-contact span{ font-size:.92rem !important; }
