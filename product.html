@@ -40,6 +40,13 @@
   .st-label span{ color:var(--mute); }
   .st-label span.na{ color:#e07a6a; }
   .st-swatches{ display:flex; flex-wrap:wrap; gap:10px; }
+  .st-watchsw{ gap:12px; }
+  html body .st-sw.st-sw-watch{ width:84px; height:auto; border-radius:14px; padding:6px 6px 8px; display:flex; flex-direction:column; align-items:center; gap:6px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.12); }
+  html body .st-sw.st-sw-watch img{ width:64px; height:64px; object-fit:cover; border-radius:10px; background:#fff; }
+  html body .st-sw.st-sw-watch span{ font-size:.72rem; color:#cfc8e6; line-height:1.2; text-align:center; }
+  html body .st-sw.st-sw-watch.active{ border-color:#a78bfa; box-shadow:0 0 0 2px rgba(167,139,250,.35); }
+  .pd-cnav{ position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:rgba(14,11,24,.6); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer; backdrop-filter:blur(6px); z-index:3; }
+  .pd-cnav-prev{ right:10px; } .pd-cnav-next{ left:10px; }
   .st-sw{ position:relative; width:44px; height:44px; padding:4px; border-radius:50%; border:1px solid var(--line); background:transparent; cursor:pointer; }
   .st-sw i{ display:block; width:100%; height:100%; border-radius:50%; }
   .st-sw.active{ border-color:var(--gold-light); box-shadow:0 0 0 1px var(--gold-light); }
@@ -376,13 +383,27 @@
 
   // ===== Box colour option (leather watch box) =====
   let boxColor = null;
+  // Kids watches: colours are shown as the watch itself (photo), and arrows / swipe on the main photo flip between colours.
+  const watchSw = !!(p.boxColors && p.cat==='kids' && p.boxColors.length>1 && p.boxColors.every(c=>c.imgs && c.imgs.length));
+  const thumbOf = src => src.replace(/\.webp$/, '-sm.webp');
+  function stepColor(dir){
+    const list = p.boxColors, i = boxColor ? list.findIndex(c=>c.id===boxColor.id) : 0;
+    pickBoxColor(list[(i + dir + list.length) % list.length].id);
+  }
+  function addColorNav(){
+    if(!watchSw) return;
+    const wrap = document.getElementById('pdMainImgWrap');
+    if(!wrap || wrap.querySelector('.pd-cnav')) return;
+    wrap.insertAdjacentHTML('beforeend', '<button type="button" class="pd-cnav pd-cnav-prev" aria-label="צבע קודם" onclick="stepColor(-1)">&#8250;</button><button type="button" class="pd-cnav pd-cnav-next" aria-label="צבע הבא" onclick="stepColor(1)">&#8249;</button>');
+  }
+  window.stepColor = stepColor;
   function renderBox(){
     const box = document.getElementById('boxOpts');
     if(!box) return;
     box.innerHTML = `
       <div class="st-row">
         <div class="st-label"><b>צבע:</b> <span>${boxColor ? boxColor.he : 'לא נבחר'}</span></div>
-        <div class="st-swatches">${p.boxColors.map(c => `<button type="button" class="st-sw ${boxColor&&boxColor.id===c.id?'active':''}" title="${c.he}" aria-label="${c.he}" onclick="pickBoxColor('${c.id}')"><i style="background:${c.hex};"></i></button>`).join('')}</div>
+        <div class="st-swatches ${watchSw?'st-watchsw':''}">${p.boxColors.map(c => `<button type="button" class="st-sw ${watchSw?'st-sw-watch':''} ${boxColor&&boxColor.id===c.id?'active':''}" title="${c.he}" aria-label="${c.he}" onclick="pickBoxColor('${c.id}')">${watchSw ? `<img src="${thumbOf(c.imgs[0])}" alt="${c.he}" draggable="false"><span>${c.he}</span>` : `<i style="background:${c.hex};"></i>`}</button>`).join('')}</div>
       </div>
       <div class="st-warn" id="stWarn"></div>`;
   }
@@ -392,12 +413,20 @@
     const idx = boxColor.imgs && boxColor.imgs.length ? catalogImgs.indexOf(boxColor.imgs[0]) : -1;
     if(idx >= 0) setMainCatalogPhoto(idx, document.querySelectorAll('#pdThumbs .pd-thumb')[idx]);
     renderBox();
+    addColorNav();
   };
   window.boxBuy = function(){
     if(!boxColor){ document.getElementById('stWarn').textContent = 'יש לבחור צבע'; return; }
     buyNow(p.id, { color: boxColor.id });
   };
   if(p.boxColors) renderBox();
+  if(watchSw){
+    addColorNav();
+    // swipe on the main photo
+    const mw = document.getElementById('pdMainImgWrap'); let x0=null;
+    mw.addEventListener('touchstart', e=>{ x0 = e.touches[0].clientX; }, {passive:true});
+    mw.addEventListener('touchend', e=>{ if(x0===null) return; const dx = e.changedTouches[0].clientX - x0; x0=null; if(Math.abs(dx)>40) stepColor(dx<0?1:-1); }, {passive:true});
+  }
 </script>
 <script>window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.src='https://negishot.co.il/cdn/widget.php?code=NGS_F5225CBBB994';s.async=true;document.body.appendChild(s);},300);});</script>
 <!-- Vercel Speed Insights -->
