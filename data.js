@@ -223,7 +223,17 @@ const PRODUCTS = [
       { id:"gold", he:"שחור וזהב",    en:"Black & Gold", hex:"#c9a44c", imgs:["images/products/kids-3-gold.webp"] }
     ],
     dHe:"שעון דיגיטלי ספורטיבי לילדים ונוער · תצוגה דיגיטלית גדולה עם תאורת LED אחורית · תאריך, פורמט 12/24 שעות, שעון מעורר ושעון עצר · רצועת PU רכה ונוחה, עמידה בפני זעזועים ושחיקה · זכוכית שקופה עמידה בפני שחיקה · עמיד במים 5ATM (50 מטר) לפי נתוני היצרן: מתאים לשטיפת ידיים, גשם והתזות, ולא מתאים לסאונה ולצלילה · בחירה בין 2 צבעים: הסוואה כחולה ושחור וזהב · שעון דיגיטלי פשוט: ללא כרטיס SIM, שיחות, איתור מיקום (GPS) ולחצן מצוקה · מק״ט HAY-2003",
-    dEn:"Sporty digital watch for kids and teens · Large digital display with LED backlight · Date, 12/24-hour format, alarm and stopwatch · Soft, comfortable PU strap, shock and wear resistant · Scratch-resistant clear glass · Water resistant 5ATM (50 meters) per manufacturer data: suitable for hand-washing, rain and splashes, not for sauna or diving · Available in 2 colors: Blue Camo and Black & Gold · A simple digital watch: no SIM card, calls, location tracking (GPS) or SOS button · SKU HAY-2003" }
+    dEn:"Sporty digital watch for kids and teens · Large digital display with LED backlight · Date, 12/24-hour format, alarm and stopwatch · Soft, comfortable PU strap, shock and wear resistant · Scratch-resistant clear glass · Water resistant 5ATM (50 meters) per manufacturer data: suitable for hand-washing, rain and splashes, not for sauna or diving · Available in 2 colors: Blue Camo and Black & Gold · A simple digital watch: no SIM card, calls, location tracking (GPS) or SOS button · SKU HAY-2003" },
+  { id:"kids-4", sku:"HAY-2004", cat:"kids", kidType:"smart", basicLed:true, gender:"unisex", brand:"", cond:"new",
+    name:{he:"שעון דיגיטלי ספורט לילדים, נגד מים", en:"Water-Resistant Digital Sports Watch for Kids"}, price:120,
+    img:"images/products/kids-4-camo.webp", imgs:["images/products/kids-4-camo.webp","images/products/kids-4-spec.webp","images/products/kids-4-back.webp","images/products/kids-4-red.webp","images/products/kids-4-green.webp"],
+    boxColors:[
+      { id:"camo",  he:"הסוואה כחולה", en:"Blue Camo", hex:"#3f78c7", imgs:["images/products/kids-4-camo.webp","images/products/kids-4-spec.webp","images/products/kids-4-back.webp"] },
+      { id:"red",   he:"שחור ואדום",   en:"Black & Red",   hex:"#d42a2a", imgs:["images/products/kids-4-red.webp"] },
+      { id:"green", he:"שחור וירוק",   en:"Black & Green", hex:"#2fb34a", imgs:["images/products/kids-4-green.webp"] }
+    ],
+    dHe:"שעון דיגיטלי ספורטיבי לילדים · תצוגה דיגיטלית גדולה עם תאורת LED אחורית · תאריך ויום, פורמט 12/24 שעות, שעון מעורר ושעון עצר · רצועת PU רכה ונוחה, בקוטר 43 מ״מ ומשקל 42 גרם · בחירה בין 3 צבעים: הסוואה כחולה, שחור ואדום ושחור וירוק · שעון דיגיטלי פשוט: ללא כרטיס SIM, שיחות, איתור מיקום (GPS) ולחצן מצוקה · מק״ט HAY-2004<br><b style=\'font-weight:700;font-size:1.05em;color:#fff\'>נגד מים</b><br>עמיד במים 5ATM (50 מטר) לפי נתוני היצרן: מתאים לשטיפת ידיים, גשם והתזות, ולא מתאים לסאונה ולצלילה",
+    dEn:"Sporty digital watch for kids · Large digital display with LED backlight · Date and weekday, 12/24-hour format, alarm and stopwatch · Soft PU strap, 43 mm case, 42 g · Available in 3 colors: Blue Camo, Black & Red and Black & Green · A simple digital watch: no SIM card, calls, location tracking (GPS) or SOS button · SKU HAY-2004<br><b style=\'font-weight:700;font-size:1.05em;color:#fff\'>Water resistant</b><br>5ATM (50 meters) per manufacturer data: suitable for hand-washing, rain and splashes, not for sauna or diving" }
 ];
 
 // ===== Gift boxes (packaging options for the gift builder, gifts.html). Prices are validated on the server. =====
