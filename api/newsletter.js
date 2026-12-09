@@ -23,13 +23,18 @@ module.exports = async (req, res) => {
   const email = String(body.email || '').trim().slice(0, 160);
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ ok: false, error: 'bad_email' });
 
+  // Communications Law s.30A: no marketing sign-up without explicit prior consent.
+  if (body.consent !== true) return res.status(400).json({ ok: false, error: 'consent_required' });
+  const when = new Date().toISOString();
+
   const key = process.env.RESEND_API_KEY;
   if (!key) return res.status(500).json({ ok: false, error: 'not_configured' });
 
   const html = `<div dir="rtl" style="font-family:Arial,sans-serif;line-height:1.7">
     <h2>הרשמה חדשה לניוזלטר VIP</h2>
-    <p><b>אימייל:</b> ${esc(email)}</p></div>`;
-  const text = `הרשמה חדשה לניוזלטר VIP\nאימייל: ${email}`;
+    <p><b>אימייל:</b> ${esc(email)}</p>
+    <p><b>הסכמה מפורשת לדיוור פרסומי:</b> כן (${esc(when)})</p></div>`;
+  const text = `הרשמה חדשה לניוזלטר VIP\nאימייל: ${email}\nהסכמה מפורשת לדיוור פרסומי: כן (${when})`;
 
   try {
     const r = await fetch('https://api.resend.com/emails', {

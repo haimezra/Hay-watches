@@ -98,11 +98,12 @@ document.querySelectorAll('form.newsletter').forEach(function(form){
   const input = form.querySelector('input[type="email"]');
   const btn = form.querySelector('button[type="submit"]');
 
-  // Privacy-policy consent checkbox (required before sending)
+  // Explicit marketing opt-in (Communications Law s.30A): unchecked by default, required before sending.
+  const CONSENT_TEXT = 'אני מסכים/ה לקבל מ-HAY Watches הודעות דיוור פרסומיות (פרסומות, עדכונים והצעות) לכתובת האימייל שמסרתי. ידוע לי שאוכל להסיר את עצמי מרשימת הדיוור בכל עת, בלחיצה על קישור ההסרה בהודעה או בפנייה ל-info@haywatches.co.il.';
   const consent = document.createElement('label');
   consent.style.cssText = 'display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:.85rem;line-height:1.5;cursor:pointer;';
   consent.innerHTML = '<input type="checkbox" id="nlConsent" style="margin-top:3px;flex:none;width:16px;height:16px;accent-color:#9b6ef3;cursor:pointer;">' +
-    '<span>קראתי ואני מאשר/ת את <a href="/privacy" target="_blank" rel="noopener" style="text-decoration:underline;">מדיניות הפרטיות</a> ומסכים/ה לקבל מ-HAY Watches דיוור פרסומי (פרסומות ועדכונים) למייל. ניתן להסיר את ההסכמה בכל עת.</span>';
+    '<span>' + CONSENT_TEXT + ' למידע על השימוש בפרטיכם: <a href="/privacy#marketing" target="_blank" rel="noopener" style="text-decoration:underline;">מדיניות הפרטיות</a>.</span>';
   form.insertAdjacentElement('afterend', consent);
   const cb = consent.querySelector('input');
 
@@ -131,7 +132,7 @@ document.querySelectorAll('form.newsletter').forEach(function(form){
     if(!cb.checked){
       note.dataset.kind = 'consent';
       note.style.color = '#e07a7a';
-      note.textContent = 'כדי להירשם יש לאשר את מדיניות הפרטיות.';
+      note.textContent = 'כדי להירשם יש לסמן את תיבת ההסכמה לקבלת דיוור פרסומי.';
       return;
     }
     sending = true; sync();
@@ -151,7 +152,11 @@ document.querySelectorAll('form.newsletter').forEach(function(form){
           from_name: 'HAY Watches',
           name: 'מנוי ניוזלטר',
           email: email,
-          message: 'הרשמה חדשה לניוזלטר VIP\nאימייל: ' + email + '\nאישור מדיניות פרטיות: כן'
+          message: 'הרשמה חדשה לניוזלטר VIP\nאימייל: ' + email +
+            '\nהסכמה מפורשת לקבלת דיוור פרסומי: כן' +
+            '\nמועד ההסכמה: ' + new Date().toISOString() + ' (שעון ישראל: ' + new Date().toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' }) + ')' +
+            '\nעמוד ההרשמה: ' + location.href +
+            '\nנוסח ההסכמה שהוצג: ' + CONSENT_TEXT
         })
       });
       let j = null;

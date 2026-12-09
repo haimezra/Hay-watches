@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
+<!-- Start cookieyes banner --> <script id="cookieyes" async type="text/javascript" src="https://cdn-cookieyes.com/client_data/b5c79bfc042da7ab64dac9b5111770f7/script.js"></script> <!-- End cookieyes banner -->
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KND2RTV1CR"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  // Consent Mode: analytics/ads storage stays denied until the visitor accepts in the cookie banner.
+  gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', analytics_storage:'denied', wait_for_update:500});
   gtag('js', new Date());
   gtag('config', 'G-KND2RTV1CR');
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Start cookieyes banner --> <script id="cookieyes" async type="text/javascript" src="https://cdn-cookieyes.com/client_data/b5c79bfc042da7ab64dac9b5111770f7/script.js"></script> <!-- End cookieyes banner -->
 <title>קולקציית שעונים | HAY Watches</title>
 <meta name="description" content="עיינו בקולקציית השעונים, הרצועות והאביזרים של HAY Watches. שעונים חדשים ומשומשים שנבדקו ואומתו.">
 <meta name="theme-color" content="#0A0A10">
@@ -48,6 +50,9 @@
   .cat-newsletter input:focus{ outline:none; }
   .cat-newsletter button{ background:var(--gold); border:none; padding:0 18px; color:#0D0D0D; font-size:.8rem; cursor:pointer; letter-spacing:.03em; white-space:nowrap; }
   .cat-newsletter-msg{ text-align:center; color:var(--gold-light); font-size:.85rem; margin:0 0 24px; display:none; }
+  .cat-newsletter-consent{ display:flex; align-items:flex-start; justify-content:center; gap:8px; max-width:520px; margin:-12px auto 16px; font-size:.8rem; line-height:1.6; text-align:right; cursor:pointer; color:var(--pearl); }
+  .cat-newsletter-consent input{ flex:none; width:16px; height:16px; margin-top:3px; accent-color:var(--gold); cursor:pointer; }
+  .cat-newsletter-consent a{ text-decoration:underline; }
   .cat-breadcrumb{ position:relative; z-index:2; padding:14px 0 0 !important; text-align:start; }
 </style>
 <link rel="stylesheet" href="boutique-theme.css?v=202610181200">
@@ -279,23 +284,44 @@
           <input type="email" id="catNewsletterEmail" placeholder="האימייל שלך" required>
           <button type="submit"><span class="he-txt">הרשמה</span><span class="en-txt">Join</span></button>
         </form>
+        <label class="cat-newsletter-consent" for="catNewsletterConsent">
+          <input type="checkbox" id="catNewsletterConsent" form="catNewsletterForm">
+          <span id="catNewsletterConsentText"></span>
+        </label>
         <p class="cat-newsletter-msg" id="catNewsletterMsg">נרשמת בהצלחה, תודה!</p>
       </div>`;
+    // Explicit marketing opt-in (Communications Law s.30A): unchecked by default and required before sending.
+    const CAT_CONSENT_TEXT = 'אני מסכים/ה לקבל מ-HAY Watches הודעות דיוור פרסומיות (פרסומות, עדכונים והצעות) לכתובת האימייל שמסרתי. ידוע לי שאוכל להסיר את עצמי מרשימת הדיוור בכל עת, בלחיצה על קישור ההסרה בהודעה או בפנייה ל-info@haywatches.co.il.';
+    document.getElementById('catNewsletterConsentText').innerHTML = CAT_CONSENT_TEXT + ' <a href="/privacy#marketing" target="_blank" rel="noopener">מדיניות הפרטיות</a>.';
     document.getElementById('catNewsletterForm').addEventListener('submit', async function(e){
       e.preventDefault();
       const form = this, msg = document.getElementById('catNewsletterMsg');
       const email = document.getElementById('catNewsletterEmail').value.trim();
       const btn = form.querySelector('button');
+      if(!document.getElementById('catNewsletterConsent').checked){
+        msg.textContent = 'כדי להירשם יש לסמן את תיבת ההסכמה לקבלת דיוור פרסומי.';
+        msg.style.display = 'block';
+        return;
+      }
       btn.disabled = true;
       try{
         const r = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: 'הרשמה לניוזלטר (' + (catKey === 'men' ? 'שעוני גברים' : 'שעוני נשים') + ')', email: email, message: 'בקשה להרשמה לעדכוני מלאי: ' + email })
+          body: JSON.stringify({
+            name: 'הרשמה לניוזלטר (' + (catKey === 'men' ? 'שעוני גברים' : 'שעוני נשים') + ')',
+            email: email,
+            message: 'בקשה להרשמה לעדכוני מלאי: ' + email +
+              '\nהסכמה מפורשת לקבלת דיוור פרסומי: כן' +
+              '\nמועד ההסכמה: ' + new Date().toISOString() + ' (שעון ישראל: ' + new Date().toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' }) + ')' +
+              '\nעמוד ההרשמה: ' + location.href +
+              '\nנוסח ההסכמה שהוצג: ' + CAT_CONSENT_TEXT
+          })
         });
         const d = await r.json().catch(() => ({}));
         if(!r.ok || !d.ok) throw new Error('fail');
         form.style.display = 'none';
+        document.querySelector('.cat-newsletter-consent').style.display = 'none';
         msg.textContent = 'נרשמת בהצלחה, תודה!';
       }catch(err){
         btn.disabled = false;
