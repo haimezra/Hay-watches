@@ -174,3 +174,108 @@ html body footer .foot-bottom a{
 }
 html body footer .foot-bottom .email-em:hover, html body footer .foot-bottom a:hover{ color:var(--v-300) !important; }
 html body footer .foot-contact, html body footer .foot-contact a, html body footer .foot-contact span{ font-size:.92rem !important; }
+
+/* ============================================================
+   BOLD PASS — the visible part
+   Hero with a clear focal point, glass header, tall category
+   tiles, calm product cards, violet aura behind key sections.
+   ============================================================ */
+
+/* ---------- header: clear violet-tinted glass, no heavy texture ---------- */
+html body header{
+  background:linear-gradient(180deg, rgba(14,11,24,.72), rgba(14,11,24,.46)) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.25) !important; backdrop-filter:blur(18px) saturate(1.25) !important;
+  border-bottom:1px solid rgba(155,110,243,.16) !important;
+  box-shadow:none !important;
+}
+html body header::after{ content:""; position:absolute; inset:auto 0 -1px 0; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(167,135,245,.55), transparent); pointer-events:none; }
+html body .mainnav a{ position:relative; padding-block:6px; }
+html body .mainnav a::after{ content:""; position:absolute; inset:auto 0 0 0; height:1px; background:var(--v-300);
+  transform:scaleX(0); transform-origin:center; transition:transform .5s var(--ease-soft); }
+html body .mainnav a:hover::after, html body .mainnav a.active::after{ transform:scaleX(1); }
+
+/* ---------- hero: one idea, readable, CTA above the fold ---------- */
+html body .hero{
+  min-height:calc(100svh - 58px) !important;
+  display:flex !important; flex-direction:column; align-items:center; justify-content:center;
+  padding-block:72px 96px !important;
+}
+html body .hero-video-overlay{
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 45%, rgba(10,8,18,.18), rgba(10,8,18,.78) 100%),
+    linear-gradient(180deg, rgba(10,8,18,.35) 0%, rgba(10,8,18,.10) 40%, #0A0A10 100%) !important;
+}
+html body .hero-logo-main{ width:clamp(150px,16vw,210px) !important; height:auto; margin:0 auto 38px !important; position:relative !important; top:auto !important; opacity:.95; }
+html body .hero .hero-inner{ max-width:min(760px,88vw) !important; display:flex; flex-direction:column; align-items:center; gap:34px; }
+html body .hero .hero-inner > p{
+  animation:hayFadeIn 1.4s var(--ease) .45s both !important;
+  background:none !important; -webkit-background-clip:border-box !important; background-clip:border-box !important;
+  -webkit-text-fill-color:currentColor !important; color:#F4F0FD !important;
+  max-width:none !important; margin:0 !important;
+}
+html body .hero .hc-main{ display:block; font-size:clamp(1.7rem,3.6vw,2.9rem) !important; font-weight:200 !important; line-height:1.5 !important; letter-spacing:.01em; text-wrap:balance; }
+html body .hero .hc-sub{ display:block; margin-top:18px; font-size:clamp(.9rem,1.2vw,1.05rem) !important; font-weight:300 !important; letter-spacing:.14em; color:#BDB2DA !important; }
+html body .hero .hc-quote{ display:block; margin-top:34px; padding-top:24px; border-top:1px solid rgba(199,179,250,.25); font-size:clamp(.95rem,1.3vw,1.1rem) !important; font-style:italic; font-weight:300 !important; color:#A89CC9 !important; line-height:1.7 !important; }
+html body .hero .btn.solid{ padding:15px 44px !important; font-size:.95rem !important; }
+
+/* ---------- section headings: larger, lighter, centered rhythm ---------- */
+html body .section-head{ margin-bottom:72px !important; }
+html body .section-head h2{ font-size:clamp(2rem,3.8vw,3.1rem) !important; font-weight:200 !important; letter-spacing:.015em !important; }
+
+/* ---------- violet aura behind key sections (depth without clutter) ---------- */
+html body #featured, html body #gifts, html body #magazine, html body #sellwatch{
+  background-image:radial-gradient(60% 42% at 50% 0%, rgba(124,77,255,.13), transparent 72%) !important;
+  background-repeat:no-repeat;
+}
+html body #style, html body #faq{
+  background-image:radial-gradient(50% 40% at 85% 100%, rgba(124,77,255,.10), transparent 70%) !important;
+  background-repeat:no-repeat;
+}
+
+/* ---------- category tiles: tall, borderless, violet on hover ---------- */
+html body .cat-grid{ max-width:1280px !important; }
+html body .cat{
+  aspect-ratio:3 / 4.2 !important; border:0 !important; border-radius:22px !important; overflow:hidden;
+  box-shadow:0 30px 60px -38px rgba(0,0,0,.9) !important;
+}
+html body .cat::after{ content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  background:linear-gradient(180deg, transparent 45%, rgba(12,9,22,.88) 100%); }
+html body .cat h3{ position:relative; z-index:2; font-size:1.25rem !important; font-weight:300 !important; letter-spacing:.04em; padding-bottom:16px; }
+html body .cat h3::after{ content:""; display:block; width:28px; height:1px; margin-top:14px; background:var(--v-300);
+  transition:width .6s var(--ease-soft); }
+html body .cat:hover h3::after{ width:84px; }
+html body .cat:hover{ transform:translateY(-6px);
+  box-shadow:0 0 0 1px rgba(167,135,245,.55), 0 40px 80px -36px rgba(124,77,255,.6) !important; }
+
+/* ---------- product cards: borderless, centered, glowing stage ---------- */
+html body .prod-card{ background:transparent !important; border:0 !important; box-shadow:none !important; }
+html body .prod-card:hover{ transform:translateY(-5px); box-shadow:none !important; }
+html body .prod-img{
+  border:0 !important; border-radius:20px !important; overflow:hidden;
+  background:radial-gradient(circle at 50% 38%, rgba(124,77,255,.24), rgba(22,18,34,.96) 68%) !important;
+  box-shadow:0 0 0 1px rgba(255,255,255,.05);
+  transition:box-shadow .6s var(--ease-soft);
+}
+html body .prod-card:hover .prod-img{ box-shadow:0 0 0 1px rgba(167,135,245,.5), 0 36px 70px -38px rgba(124,77,255,.65); }
+html body .prod-body{ text-align:center !important; padding:22px 6px 0 !important; }
+html body .prod-body h4{ font-size:1.05rem !important; font-weight:300 !important; line-height:1.6; }
+html body .prod-price{ display:block; margin-top:8px; font-size:1.05rem !important; }
+
+@media (max-width:880px){
+  html body .hero{ padding-block:48px 72px !important; }
+  html body .hero .hero-inner{ gap:26px; }
+  html body .section-head{ margin-bottom:48px !important; }
+  html body .cat{ aspect-ratio:3 / 4 !important; border-radius:18px !important; }
+}
+
+/* ---------- bold pass: fit the hero CTA above the fold, round the video tile ---------- */
+html body .hero{ padding-block:36px 48px !important; }
+html body .hero-logo-main{ margin-bottom:22px !important; width:clamp(130px,13vw,180px) !important; }
+html body .hero .hero-inner{ gap:26px; }
+html body .hero .hc-sub{ margin-top:12px; }
+html body .hero .hc-quote{ margin-top:20px; padding-top:16px; font-size:clamp(.88rem,1.1vw,1rem) !important; }
+html body .hero .hc-quote br{ display:none; }
+html body .cat{ isolation:isolate; }
+html body .cat .cat-bg-video, html body .cat img{ border-radius:inherit; }
+html body .hero .hero-inner > .btn.solid, html body .hero .btn.solid{ margin-top:8px !important; }
