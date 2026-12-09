@@ -199,6 +199,14 @@ const PRODUCTS = [
     dHe:"שומר על השעון האוטומטי שלכם תמיד מכוון ומוכן ללבישה · מארז עץ אלגנטי · כרית עור שחורה · 900 סיבובים ביום · סיבוב דו-כיווני · מסך תצוגה · מק״ט HAY-1029", dEn:"Keeps your automatic watch wound and ready to wear · Elegant wooden case · Black leather cushion · 900 turns per day · Bi-directional rotation · Display screen · SKU HAY-1029" },
 
   // ---- Kids & Teens Watches ----
+  { id:"women-14", sku:"HAY-1035", cat:"women", brand:"Fossil", name:{he:"Fossil Harlow קוורץ 27 מ״מ", en:"Fossil Harlow Quartz 27mm"}, price:900, cond:"new", available:true,
+    img:"images/products/women-14-twotone.webp", imgs:["images/products/women-14-twotone.webp","images/products/women-14-wrist.webp","images/products/women-14-gold.webp"],
+    boxColors:[
+      { id:"twotone", he:"שני גוונים, לוח שנהב", en:"Two-Tone, Ivory Dial", hex:"#d8c27a", imgs:["images/products/women-14-twotone.webp","images/products/women-14-wrist.webp"] },
+      { id:"gold",    he:"זהב, לוח שחור",        en:"Gold, Black Dial",     hex:"#b8923a", imgs:["images/products/women-14-gold.webp"] }
+    ],
+    dHe:"חדש · דגם Harlow לנשים · קוטר 27 מ״מ ורוחב רצועה 16 מ״מ · מארז מתומן מפלדת אל-חלד · לוח בעיטור שיבולת (הרינגבון) עם ספרות רומיות · קריסטל מינרלי עמיד בפני שריטות · תנועת קוורץ מדויקת עם תצוגה אנלוגית בעלת 3 ידיים · צמיד פלדת אל-חלד עם סגירת לחצן דחיפה ואבזם בטיחות מתקפל · ניתן להסיר חוליות להתאמה אישית · בחירה בין 2 צבעים: שני גוונים (כסף וזהב) עם לוח שנהב, וזהב עם לוח שחור · עמיד בפני התזות מים בלבד (3ATM, עד 30 מטר): לא לשחייה ולא למקלחת · מק״ט HAY-1035",
+    dEn:"Brand new · Fossil Harlow women's watch · 27mm case, 16mm band width · Octagonal stainless steel case · Herringbone-textured dial with Roman numerals · Scratch-resistant mineral crystal · Precise quartz movement, 3-hand analog display · Stainless steel bracelet with push-button fold-over safety clasp · Links can be removed for a custom fit · Available in 2 colors: Two-Tone (silver and gold) with ivory dial, and Gold with black dial · Splash resistant only (3ATM, 30 meters): not for swimming or showering · SKU HAY-1035" },
   { id:"kids-1", sku:"HAY-2001", cat:"kids", kidType:"digital", gender:"unisex", brand:"", cond:"new",
     name:{he:"שעון דיגיטלי רטרו לילדים ונוער", en:"Retro Digital Watch for Kids & Teens"}, price:60,
     img:"images/products/kids-1-blue.webp", imgs:["images/products/kids-1-blue.webp","images/products/kids-1-red.webp","images/products/kids-1-black.webp","images/products/kids-1-purple.webp"],

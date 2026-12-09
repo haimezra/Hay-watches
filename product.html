@@ -384,7 +384,7 @@
   // ===== Box colour option (leather watch box) =====
   let boxColor = null;
   // Kids watches: colours are shown as the watch itself (photo), and arrows / swipe on the main photo flip between colours.
-  const watchSw = !!(p.boxColors && p.cat==='kids' && p.boxColors.length>1 && p.boxColors.every(c=>c.imgs && c.imgs.length));
+  const watchSw = !!(p.boxColors && p.boxColors.length>1 && p.boxColors.every(c=>c.imgs && c.imgs.length));
   const thumbOf = src => src.replace(/\.webp$/, '-sm.webp');
   function stepColor(dir){
     const list = p.boxColors, i = boxColor ? list.findIndex(c=>c.id===boxColor.id) : 0;
