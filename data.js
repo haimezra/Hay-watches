@@ -91,6 +91,19 @@ const PRODUCTS = [
     dHe:"שעון דיגיטלי קלאסי · רצועת שרף שחורה · סטופר מאית שנייה · טיימר · תאורת LED · שעון מעורר · עמיד במים 30 מטר · חיי סוללה כ-7 שנים · אחריות לשנתיים מטעם HAY Watches (לא אחריות יבואן רשמי) · דגם F-91W-1 · מק״ט HAY-1034",
     dEn:"Classic digital watch · Black resin strap · 1/100-second stopwatch · Timer · LED light · Alarm · Water resistant to 30m · Battery life about 7 years · 2-year warranty by HAY Watches (not an official importer warranty) · Model F-91W-1 · SKU HAY-1034" },
 
+  { id:"men-21", sku:"HAY-1036", cat:"men", brand:"Seiko", name:{he:"Seiko קלאסי דו-גווני, לוח שחור", en:"Seiko Classic Two-Tone, Black Dial"}, price:700, cond:"new", available:true,
+    img:"images/products/men-21-front.webp?v=20261210", imgs:["images/products/men-21-front.webp?v=20261210","images/products/men-21-back.webp?v=20261210","images/products/men-21-side.webp?v=20261210"],
+    dHe:"חדש · שעון Seiko קלאסי לגברים · תנועת קוורץ Seiko קליבר 6N43 · מארז פלדת אל-חלד בשני גוונים (כסף וזהב), קוטר 39.6 מ״מ ועובי 8.8 מ״מ · לוח שחור עם מחוגים ומדדים בגוון זהב · חלון יום ותאריך · רצועת עור חומה בהטבעת דמוי תנין · עמיד במים עד 100 מטר (10 בר) · מק״ט HAY-1036",
+    dEn:"Brand new · Classic Seiko men's watch · Seiko caliber 6N43 quartz movement · Two-tone stainless steel case (silver and gold tone), 39.6mm wide and 8.8mm thick · Black dial with gold-tone hands and indexes · Day and date window · Brown croc-embossed leather strap · Water resistant to 100m (10 bar) · SKU HAY-1036" },
+  { id:"men-22", sku:"HAY-1037", cat:"men", brand:"Roberto Marino", name:{he:"Roberto Marino מלבני זהב, לוח לבן", en:"Roberto Marino Rectangular Gold, White Dial"}, price:650, cond:"new", available:true,
+    img:"images/products/men-22-front.webp?v=20261210", imgs:["images/products/men-22-front.webp?v=20261210"],
+    dHe:"חדש · שעון Roberto Marino לגברים, דגם RM2702 · מארז מלבני מפלדת אל-חלד בציפוי זהב · לוח לבן עם ספרות רומיות שחורות ומחוגים בגוון זהב · רצועת עור חומה בהטבעת דמוי תנין · גב מארז מפלדת אל-חלד · עמיד במים עד 30 מטר (3ATM), מתאים להתזות ולא לשחייה · מק״ט HAY-1037",
+    dEn:"Brand new · Roberto Marino men's watch, model RM2702 · Rectangular gold-plated stainless steel case · White dial with black Roman numerals and gold-tone hands · Brown croc-embossed leather strap · Stainless steel caseback · Water resistant to 30m (3ATM): suitable for splashes, not for swimming · SKU HAY-1037" },
+  { id:"men-23", sku:"HAY-1038", cat:"men", brand:"Seiko", name:{he:"Seiko 5 Sports אוטומטי, לוח כתום", en:"Seiko 5 Sports Automatic, Orange Dial"}, price:700, cond:"new", available:true,
+    img:"images/products/men-23-front.webp?v=20261210", imgs:["images/products/men-23-front.webp?v=20261210","images/products/men-23-back.webp?v=20261210"],
+    dHe:"חדש · שעון Seiko 5 Sports אוטומטי לגברים, דגם SRPD59 · תנועה אוטומטית (קליבר 4R36), ללא סוללה · לוח כתום עם חישוק מסתובב שחור וזהב · חלון יום ותאריך · גב שקוף שחושף את התנועה · צמיד פלדת אל-חלד עם אבזם פריסה · עמיד במים עד 100 מטר (10 בר) · מק״ט HAY-1038",
+    dEn:"Brand new · Seiko 5 Sports automatic men's watch, model SRPD59 · Automatic movement (caliber 4R36), no battery needed · Orange dial with black and gold rotating bezel · Day and date window · See-through caseback showing the movement · Stainless steel bracelet with deployment clasp · Water resistant to 100m (10 bar) · SKU HAY-1038" },
+
   // ---- Women's Watches ----
   { id:"women-1", sku:"HAY-1014", cat:"women", brand:"Tissot", name:{he:"Tissot בליסימה סמול ליידי", en:"Tissot Bellissima Small Lady"}, price:1200, cond:"used",
     img:"images/products/women-1-2.webp?v=20261025",
