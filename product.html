@@ -385,7 +385,7 @@
   let boxColor = null;
   // Kids watches: colours are shown as the watch itself (photo), and arrows / swipe on the main photo flip between colours.
   const watchSw = !!(p.boxColors && p.boxColors.length>1 && p.boxColors.every(c=>c.imgs && c.imgs.length));
-  const thumbOf = src => src.replace(/\.webp$/, '-sm.webp');
+  const thumbOf = src => src.replace(/\.webp(\?.*)?$/, '-sm.webp$1');
   function stepColor(dir){
     const list = p.boxColors, i = boxColor ? list.findIndex(c=>c.id===boxColor.id) : 0;
     pickBoxColor(list[(i + dir + list.length) % list.length].id);

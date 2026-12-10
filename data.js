@@ -200,10 +200,10 @@ const PRODUCTS = [
 
   // ---- Kids & Teens Watches ----
   { id:"women-14", sku:"HAY-1035", cat:"women", brand:"Fossil", name:{he:"Fossil Harlow קוורץ 27 מ״מ", en:"Fossil Harlow Quartz 27mm"}, price:900, cond:"new", available:true,
-    img:"images/products/women-14-twotone.webp", imgs:["images/products/women-14-twotone.webp","images/products/women-14-wrist.webp","images/products/women-14-gold.webp"],
+    img:"images/products/women-14-twotone.webp?v=20261210", imgs:["images/products/women-14-twotone.webp?v=20261210","images/products/women-14-wrist.webp","images/products/women-14-gold.webp?v=20261210"],
     boxColors:[
-      { id:"twotone", he:"שני גוונים, לוח שנהב", en:"Two-Tone, Ivory Dial", hex:"#d8c27a", imgs:["images/products/women-14-twotone.webp","images/products/women-14-wrist.webp"] },
-      { id:"gold",    he:"זהב, לוח שחור",        en:"Gold, Black Dial",     hex:"#b8923a", imgs:["images/products/women-14-gold.webp"] }
+      { id:"twotone", he:"שני גוונים, לוח שנהב", en:"Two-Tone, Ivory Dial", hex:"#d8c27a", imgs:["images/products/women-14-twotone.webp?v=20261210","images/products/women-14-wrist.webp"] },
+      { id:"gold",    he:"זהב, לוח שחור",        en:"Gold, Black Dial",     hex:"#b8923a", imgs:["images/products/women-14-gold.webp?v=20261210"] }
     ],
     dHe:"חדש · דגם Harlow לנשים · קוטר 27 מ״מ ורוחב רצועה 16 מ״מ · מארז מתומן מפלדת אל-חלד · לוח בעיטור שיבולת (הרינגבון) עם ספרות רומיות · קריסטל מינרלי עמיד בפני שריטות · תנועת קוורץ מדויקת עם תצוגה אנלוגית בעלת 3 ידיים · צמיד פלדת אל-חלד עם סגירת לחצן דחיפה ואבזם בטיחות מתקפל · ניתן להסיר חוליות להתאמה אישית · בחירה בין 2 צבעים: שני גוונים (כסף וזהב) עם לוח שנהב, וזהב עם לוח שחור · עמיד בפני התזות מים בלבד (3ATM, עד 30 מטר): לא לשחייה ולא למקלחת · מק״ט HAY-1035",
     dEn:"Brand new · Fossil Harlow women's watch · 27mm case, 16mm band width · Octagonal stainless steel case · Herringbone-textured dial with Roman numerals · Scratch-resistant mineral crystal · Precise quartz movement, 3-hand analog display · Stainless steel bracelet with push-button fold-over safety clasp · Links can be removed for a custom fit · Available in 2 colors: Two-Tone (silver and gold) with ivory dial, and Gold with black dial · Splash resistant only (3ATM, 30 meters): not for swimming or showering · SKU HAY-1035" },
@@ -225,12 +225,12 @@ const PRODUCTS = [
     dEn:"Electronic LED watch for kids and teens · Large bright LED display that shows the time in the dark · Comfortable square design · Quality silicone strap · Water, dust and drop resistant · 240mm long, 40mm wide, 34.5mm high · CR2032 button cell included · A simple LED watch: no SIM card, calls, location tracking (GPS) or SOS button · SKU HAY-2002" },
   { id:"kids-4", sku:"HAY-2004", cat:"kids", kidType:"smart", basicLed:true, gender:"unisex", brand:"", cond:"new",
     name:{he:"שעון דיגיטלי ספורט לילדים, נגד מים", en:"Water-Resistant Digital Sports Watch for Kids"}, price:120,
-    img:"images/products/kids-4-camo.webp", imgs:["images/products/kids-4-camo.webp","images/products/kids-4-spec.webp","images/products/kids-4-back.webp","images/products/kids-4-red.webp","images/products/kids-4-green.webp","images/products/kids-4-gold.webp"],
+    img:"images/products/kids-4-camo.webp?v=20261210", imgs:["images/products/kids-4-camo.webp?v=20261210","images/products/kids-4-spec.webp","images/products/kids-4-back.webp","images/products/kids-4-red.webp?v=20261210","images/products/kids-4-green.webp?v=20261210","images/products/kids-4-gold.webp?v=20261210"],
     boxColors:[
-      { id:"camo",  he:"הסוואה כחולה", en:"Blue Camo", hex:"#3f78c7", imgs:["images/products/kids-4-camo.webp","images/products/kids-4-spec.webp","images/products/kids-4-back.webp"] },
-      { id:"red",   he:"שחור ואדום",   en:"Black & Red",   hex:"#d42a2a", imgs:["images/products/kids-4-red.webp"] },
-      { id:"green", he:"שחור וירוק",   en:"Black & Green", hex:"#2fb34a", imgs:["images/products/kids-4-green.webp"] },
-      { id:"gold",  he:"שחור וזהב",   en:"Black & Gold",  hex:"#c9a44c", imgs:["images/products/kids-4-gold.webp"] }
+      { id:"camo",  he:"הסוואה כחולה", en:"Blue Camo", hex:"#3f78c7", imgs:["images/products/kids-4-camo.webp?v=20261210","images/products/kids-4-spec.webp","images/products/kids-4-back.webp"] },
+      { id:"red",   he:"שחור ואדום",   en:"Black & Red",   hex:"#d42a2a", imgs:["images/products/kids-4-red.webp?v=20261210"] },
+      { id:"green", he:"שחור וירוק",   en:"Black & Green", hex:"#2fb34a", imgs:["images/products/kids-4-green.webp?v=20261210"] },
+      { id:"gold",  he:"שחור וזהב",   en:"Black & Gold",  hex:"#c9a44c", imgs:["images/products/kids-4-gold.webp?v=20261210"] }
     ],
     dHe:"שעון דיגיטלי ספורטיבי לילדים · תצוגה דיגיטלית גדולה עם תאורת LED אחורית · תאריך ויום, פורמט 12/24 שעות, שעון מעורר ושעון עצר · רצועת PU רכה ונוחה, בקוטר 43 מ״מ ומשקל 42 גרם · בחירה בין 4 צבעים: הסוואה כחולה, שחור ואדום, שחור וירוק ושחור וזהב · שעון דיגיטלי פשוט: ללא כרטיס SIM, שיחות, איתור מיקום (GPS) ולחצן מצוקה · מק״ט HAY-2004<br><b style=\'font-weight:700;font-size:1.05em;color:#fff\'>נגד מים</b><br>עמיד במים 5ATM (50 מטר) לפי נתוני היצרן: מתאים לשטיפת ידיים, גשם והתזות, ולא מתאים לסאונה ולצלילה",
     dEn:"Sporty digital watch for kids · Large digital display with LED backlight · Date and weekday, 12/24-hour format, alarm and stopwatch · Soft PU strap, 43 mm case, 42 g · Available in 4 colors: Blue Camo, Black & Red, Black & Green and Black & Gold · A simple digital watch: no SIM card, calls, location tracking (GPS) or SOS button · SKU HAY-2004<br><b style=\'font-weight:700;font-size:1.05em;color:#fff\'>Water resistant</b><br>5ATM (50 meters) per manufacturer data: suitable for hand-washing, rain and splashes, not for sauna or diving" }
