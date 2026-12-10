@@ -40,9 +40,9 @@
   .st-label span{ color:var(--mute); }
   .st-label span.na{ color:#e07a6a; }
   .st-swatches{ display:flex; flex-wrap:wrap; gap:10px; }
-  .st-watchsw{ gap:12px; }
-  html body .st-sw.st-sw-watch{ width:84px; height:auto; border-radius:14px; padding:6px 6px 8px; display:flex; flex-direction:column; align-items:center; gap:6px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.12); }
-  html body .st-sw.st-sw-watch img{ width:64px; height:64px; object-fit:cover; border-radius:10px; background:#fff; }
+  .st-watchsw{ gap:8px; flex-wrap:nowrap; }
+  html body .st-sw.st-sw-watch{ flex:1 1 0; max-width:84px; min-width:0; height:auto; border-radius:14px; padding:6px 4px 8px; display:flex; flex-direction:column; align-items:center; gap:6px; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.12); }
+  html body .st-sw.st-sw-watch img{ width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:10px; background:#fff; }
   html body .st-sw.st-sw-watch span{ font-size:.72rem; color:#cfc8e6; line-height:1.2; text-align:center; }
   html body .st-sw.st-sw-watch.active{ border-color:#a78bfa; box-shadow:0 0 0 2px rgba(167,139,250,.35); }
   .pd-cnav{ position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:rgba(14,11,24,.6); color:#fff; font-size:1.6rem; line-height:1; cursor:pointer; backdrop-filter:blur(6px); z-index:3; }
