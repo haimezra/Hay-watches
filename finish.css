@@ -326,21 +326,3 @@ html body .hero .hero-inner > .btn.solid, html body .hero .btn.solid{ margin-top
   html body .mx-info h4{ font-size:1.08rem !important; line-height:1.35 !important; }
   html body .mx-info .mx-more, html body .mx-info span:last-child{ font-size:14px !important; }
 }
-
-/* ---- gift box gallery (home): bento mosaic instead of two sliders ---- */
-html body .hs-bento{ max-width:1120px; margin:34px auto 0; }
-html body .hs-bento .hs-track{ display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:clamp(150px,19vw,230px); gap:14px; overflow:visible !important; scroll-snap-type:none !important; padding:0 !important; }
-html body .hs-bento .hs-slide{ position:relative; margin:0 !important; width:auto !important; max-width:none !important; flex:none !important; aspect-ratio:auto !important; border-radius:6px; overflow:hidden; border:1px solid rgba(155,110,243,.28); cursor:zoom-in; box-shadow:0 10px 30px rgba(0,0,0,.35); transition:border-color .3s, box-shadow .3s; }
-html body .hs-bento .hs-slide:hover, html body .hs-bento .hs-slide:focus-visible{ border-color:rgba(155,110,243,.8); box-shadow:0 14px 40px rgba(120,80,230,.28); }
-html body .hs-bento .hs-slide img{ width:100% !important; height:100% !important; object-fit:cover; display:block; transition:transform .9s cubic-bezier(.2,.7,.2,1); }
-html body .hs-bento .hs-slide:hover img{ transform:scale(1.045); }
-html body .hs-bento .hs-slide::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(8,6,18,.55), transparent 45%); pointer-events:none; }
-html body .hs-bento .hs-slide figcaption{ display:none !important; }
-html body .hs-bento .hs-slide:nth-child(1){ grid-column:span 2; grid-row:span 2; }
-@media (max-width:640px){
-  html body .hs-bento .hs-track{ grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:clamp(120px,38vw,170px); gap:10px; }
-  html body .hs-bento .hs-slide:nth-child(1){ grid-column:span 2; grid-row:span 2; }
-  html body .hs-bento .hs-slide:nth-child(6){ grid-column:span 2; }
-}
-html body .hs-bento .hs-head, html body .hs-bento .hs-dots{ display:none !important; }
-@media (max-width:640px){ html body .hs-bento{ width:auto; margin-inline:18px !important; } }
