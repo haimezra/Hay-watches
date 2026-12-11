@@ -316,4 +316,13 @@ html body .hero .hero-inner > .btn.solid, html body .hero .btn.solid{ margin-top
   html body .hs-card-body p{ font-size:1.02rem !important; line-height:1.75 !important; }
   html body .hs-sub, html body .hs-sub .he-txt, html body .hs-sub .en-txt{ font-size:15px !important; }
   html body .hs-straps .hs-more, html body .hs-straps .btn{ font-size:1rem !important; }
+  /* gift teaser sentence matches the heading's weight */
+  html body .gift-copy p, html body .gift-copy p .he-txt, html body .gift-copy p .en-txt{ font-size:1.35rem !important; line-height:1.6 !important; color:var(--pearl) !important; opacity:.85; }
+  /* magazine: compact rows with a small square image */
+  html body .mx-list{ gap:14px !important; }
+  html body .mx-row, html body .mx-row:nth-child(even){ display:grid !important; grid-template-columns:104px minmax(0,1fr) !important; align-items:center !important; }
+  html body .mx-img{ aspect-ratio:1/1 !important; width:104px !important; height:104px !important; margin:12px; border-radius:10px; overflow:hidden; }
+  html body .mx-info{ padding:12px 16px 12px 8px !important; gap:6px !important; }
+  html body .mx-info h4{ font-size:1.08rem !important; line-height:1.35 !important; }
+  html body .mx-info .mx-more, html body .mx-info span:last-child{ font-size:14px !important; }
 }
