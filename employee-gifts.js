@@ -84,6 +84,10 @@
   bs.addEventListener('change',function(){fillWatches();watchHint();summary()});
   document.querySelectorAll('input[name=type]').forEach(function(r){r.addEventListener('change',summary)});
   fillWatches();renderColors();watchHint();summary();
+  document.querySelectorAll('[data-gc]').forEach(function(b){b.addEventListener('click',function(){if(typeof buyNow==='function')buyNow(b.getAttribute('data-gc'))})});
+  var row=$('gcRow');
+  function gcMove(d){row.scrollBy({left:d*(row.querySelector('.eg-gc').offsetWidth+18)*-1,behavior:'smooth'})}
+  $('gcPrev').addEventListener('click',function(){gcMove(1)});$('gcNext').addEventListener('click',function(){gcMove(-1)});
   var form=$('egForm'),msg=$('egMsg'),sending=false;
   form.addEventListener('submit',function(e){
     e.preventDefault();if(sending)return;

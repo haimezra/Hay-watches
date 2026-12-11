@@ -22,7 +22,7 @@ function data() {
   if (!DATA) {
     const src = fs.readFileSync(path.join(process.cwd(), 'data.js'), 'utf8');
     DATA = vm.runInNewContext(
-      src + '\n;({ PRODUCTS, GIFT_BOXES: (typeof GIFT_BOXES !== "undefined" ? GIFT_BOXES : []), GIFT_EXTRAS: (typeof GIFT_EXTRAS !== "undefined" ? GIFT_EXTRAS : []) })',
+      src + '\n;({ PRODUCTS, GIFT_BOXES: (typeof GIFT_BOXES !== "undefined" ? GIFT_BOXES : []), GIFT_EXTRAS: (typeof GIFT_EXTRAS !== "undefined" ? GIFT_EXTRAS : []), GIFT_CARDS: (typeof GIFT_CARDS !== "undefined" ? GIFT_CARDS : []) })',
       {},
       { timeout: 1000 }
     );
@@ -127,7 +127,7 @@ module.exports = async (req, res) => {
     info = g.info;
     isGift = true;
   } else {
-    const product = catalog().find((x) => x.id === String(body.id || ''));
+    const product = catalog().find((x) => x.id === String(body.id || '')) || data().GIFT_CARDS.find((x) => x.id === String(body.id || ''));
     if (!product) return res.status(400).json({ ok: false, error: 'unknown_product' });
     if (unavailable(product)) return res.status(409).json({ ok: false, error: 'not_available' });
 
@@ -146,9 +146,11 @@ module.exports = async (req, res) => {
     }
     subtotal = Math.round(Number(product.price) * qty * 100) / 100; // computed here, never from the client
   }
-  const shipping = subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FEE;
+  const digital = !isGift && !!(data().GIFT_CARDS.find((x) => x.id === String(body.id || '')));
+  const shipping = digital || subtotal >= FREE_SHIPPING_OVER ? 0 : SHIPPING_FEE;
   const amount = subtotal + shipping;
-  if (!isGift) info = shipping ? `${info} (כולל משלוח ${SHIPPING_FEE} ש״ח)` : `${info} (משלוח חינם)`;
+  if (digital) info = `${info} (משלוח דיגיטלי)`;
+  else if (!isGift) info = shipping ? `${info} (כולל משלוח ${SHIPPING_FEE} ש״ח)` : `${info} (משלוח חינם)`;
   if (!(amount > 0)) return res.status(500).json({ ok: false, error: 'bad_price' });
 
   const order = crypto.randomUUID().replace(/-/g, '').slice(0, 20);

@@ -281,6 +281,14 @@ const ARTICLES = [
     link:"/guide-fake-watches" }
 ];
 
+// ===== Gift cards (digital, bought from the corporate gifts page; the amount is set here and re-checked by api/checkout.js) =====
+const GIFT_CARDS = [
+  { id:"gc-200",  giftcard:true, price:200,  name:{he:"גיפט קארד HAY Watches ₪200",   en:"HAY Watches Gift Card ₪200"} },
+  { id:"gc-400",  giftcard:true, price:400,  name:{he:"גיפט קארד HAY Watches ₪400",   en:"HAY Watches Gift Card ₪400"} },
+  { id:"gc-600",  giftcard:true, price:600,  name:{he:"גיפט קארד HAY Watches ₪600",   en:"HAY Watches Gift Card ₪600"} },
+  { id:"gc-1000", giftcard:true, price:1000, name:{he:"גיפט קארד HAY Watches ₪1,000", en:"HAY Watches Gift Card ₪1,000"} }
+];
+
 function fmtPrice(n){ return "₪" + Number(n).toLocaleString("en-US"); }
 
 function availabilityHtml(p){
@@ -348,7 +356,7 @@ let _buying = false;
 const WHATSAPP_NUMBER = "97289944449";
 
 function whatsappOrder(productId, opts){
-  const p = PRODUCTS.find(x => x.id === productId);
+  const p = PRODUCTS.find(x => x.id === productId) || GIFT_CARDS.find(x => x.id === productId);
   let text = 'היי, אני מעוניין/ת לרכוש: ' + (p ? p.name.he : productId);
   if(p && p.boxColors && opts && opts.color){
     const bc = p.boxColors.find(x => x.id === opts.color);

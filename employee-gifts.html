@@ -72,6 +72,18 @@ html body .eg-btn{ color:#fff !important; background:#7a4fd6; border-color:#7a4f
 .eg-steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
 .eg-steps div{ border:1px solid var(--line); padding:20px; border-radius:2px; color:var(--mute); font-weight:300; line-height:1.8; }
 .eg-steps b{ display:block; color:var(--pearl); font-weight:500; margin-bottom:4px; }
+.eg-gc-head{ display:flex; align-items:end; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.eg-gc-nav{ display:flex; gap:8px; }
+.eg-gc-nav button{ width:40px; height:40px; border:1px solid var(--purple-soft); background:transparent; color:var(--pearl); border-radius:50%; cursor:pointer; font-size:1.3rem; line-height:1; }
+.eg-gc-nav button:hover{ border-color:var(--purple); }
+.eg-gc-row{ display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; padding:8px 2px 18px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.eg-gc-row::-webkit-scrollbar{ display:none; }
+.eg-gc{ flex:0 0 calc(25% - 14px); min-width:210px; scroll-snap-align:start; display:flex; flex-direction:column; gap:14px; align-items:stretch; }
+.eg-gc-card{ position:relative; display:block; filter:drop-shadow(0 10px 22px rgba(155,110,243,.2)); }
+.eg-gc-card img{ width:100%; height:auto; display:block; }
+.eg-gc-card b{ position:absolute; inset-inline:0; top:60%; text-align:center; font-family:'Inter','Heebo',sans-serif; font-weight:300; font-size:clamp(1.1rem,2.4vw,1.5rem); letter-spacing:.14em; direction:ltr; background:linear-gradient(180deg,#f3dc9a 0%,#c9a24d 55%,#9a7425 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:#d4af37; }
+html body .eg-gc .eg-btn{ text-align:center; padding:10px 14px; }
+@media (max-width:760px){ .eg-gc{ flex-basis:68%; } }
 @media (max-width:760px){ html body .eg-hero-wrap .eg-hero{ grid-template-columns:minmax(0,1fr); padding:44px 22px 36px !important; text-align:center; gap:26px; } html body .eg-hero-wrap::after{ background:rgba(8,6,15,.4); } .eg-hero p{ margin-inline:auto; } .eg-hero h1{ font-size:1.9rem; } .eg-tiers, .eg-steps{ grid-template-columns:1fr; } .eg-row{ grid-template-columns:1fr; } }
 </style>
 <link rel="stylesheet" href="premium.css?v=202612031600">
@@ -179,6 +191,23 @@ html body .eg-btn{ color:#fff !important; background:#7a4fd6; border-color:#7a4f
   </div>
 </section>
 
+<section class="eg-sec" id="giftcards">
+  <div class="eg-gc-head"><div><h2>גיפט קארד</h2>
+  <p class="eg-sub" style="margin-bottom:0">מתנה שהעובד בוחר בעצמו. ארבעה סכומים, ורכישה מיידית.</p></div>
+  <div class="eg-gc-nav"><button type="button" id="gcPrev" aria-label="הקודם">&#8250;</button><button type="button" id="gcNext" aria-label="הבא">&#8249;</button></div></div>
+  <div class="eg-gc-row" id="gcRow" style="margin-top:22px" tabindex="0" aria-label="גיפט קארד בארבעה סכומים">
+      <div class="eg-gc"><span class="eg-gc-card"><img src="images/gifts/corp-card.webp" alt="גיפט קארד שחור בסכום 200 שקלים" width="900" height="511" loading="lazy"><b>₪200</b></span>
+      <button type="button" class="eg-btn" data-gc="gc-200" aria-label="רכישה מיידית של גיפט קארד בסכום 200 שקלים">רכישה מיידית</button></div>
+      <div class="eg-gc"><span class="eg-gc-card"><img src="images/gifts/corp-card.webp" alt="גיפט קארד שחור בסכום 400 שקלים" width="900" height="511" loading="lazy"><b>₪400</b></span>
+      <button type="button" class="eg-btn" data-gc="gc-400" aria-label="רכישה מיידית של גיפט קארד בסכום 400 שקלים">רכישה מיידית</button></div>
+      <div class="eg-gc"><span class="eg-gc-card"><img src="images/gifts/corp-card.webp" alt="גיפט קארד שחור בסכום 600 שקלים" width="900" height="511" loading="lazy"><b>₪600</b></span>
+      <button type="button" class="eg-btn" data-gc="gc-600" aria-label="רכישה מיידית של גיפט קארד בסכום 600 שקלים">רכישה מיידית</button></div>
+      <div class="eg-gc"><span class="eg-gc-card"><img src="images/gifts/corp-card.webp" alt="גיפט קארד שחור בסכום 1,000 שקלים" width="900" height="511" loading="lazy"><b>₪1,000</b></span>
+      <button type="button" class="eg-btn" data-gc="gc-1000" aria-label="רכישה מיידית של גיפט קארד בסכום 1,000 שקלים">רכישה מיידית</button></div>
+  </div>
+  <p class="eg-note">לכמות גדולה לעובדים, בקשו הצעת מחיר בטופס שלמטה. את הגיפט קארד אפשר לממש באתר, וקוד אישי נשלח אחרי התשלום.</p>
+</section>
+
 <section class="eg-sec" id="quote">
   <h2>בנו את המתנה וקבלו הצעת מחיר</h2>
   <p class="eg-sub">בחרו את מה שמתאים לכם, ונחזור אליכם עם הצעת מחיר סופית וחשבונית מס. אין תשלום בשלב זה.</p>
@@ -282,7 +311,7 @@ html body .eg-btn{ color:#fff !important; background:#7a4fd6; border-color:#7a4f
   </div>
 </footer>
 
-<script src="data.js?v=202612110930"></script>
+<script src="data.js?v=202612110950"></script>
 <script src="employee-gifts.js?v=202612110930"></script>
 <script src="main.js?v=202612050730"></script>
 <script>window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.src='https://negishot.co.il/cdn/widget.php?code=NGS_F5225CBBB994';s.async=true;document.body.appendChild(s);},300);});</script>
