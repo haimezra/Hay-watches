@@ -33,63 +33,98 @@
 <link rel="stylesheet" href="boutique-theme.css?v=202610181200">
 <meta property="og:image" content="https://www.haywatches.co.il/images/gifts/corp-office.webp">
 <style>
-:root{ --purple:#9B6EF3; --purple-soft:rgba(155,110,243,.35); }
-html body .eg-hero-wrap{ background:#0c0818 url(images/gifts/corp-hero-bg.svg) center/cover no-repeat; border-bottom:1px solid var(--purple-soft); position:relative; }
-html body .eg-hero-wrap::after{ content:""; position:absolute; inset:0; background:linear-gradient(to left, rgba(8,6,15,.45) 0%, rgba(8,6,15,.15) 55%, rgba(8,6,15,0) 100%); pointer-events:none; }
-html body .eg-hero-wrap .eg-hero{ position:relative; z-index:1; }
-.eg-hero{ display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; max-width:1080px; margin:0 auto; padding:72px 24px 56px !important; }
-.eg-hero h1{ font-size:clamp(2rem,5.6vw,3.2rem); font-weight:300; line-height:1.2; margin:0 0 16px; color:var(--pearl); }
-.eg-hero p{ color:var(--mute); font-weight:300; line-height:1.9; font-size:1.05rem; margin:0 0 22px; max-width:480px; }
-.eg-hero img{ width:100%; height:auto; border:1px solid var(--purple-soft); padding:8px; border-radius:2px; box-sizing:border-box; display:block; }
-.eg-btn{ display:inline-block; padding:12px 30px; border:1px solid var(--purple); background:var(--purple); color:#fff; text-decoration:none; border-radius:2px; letter-spacing:.05em; cursor:pointer; font:inherit; }
-.eg-btn:hover{ opacity:.85; }
-html body .eg-btn{ color:#fff !important; background:#5a34ad; border-color:#5a34ad; }
-.eg-wrap{ max-width:1080px; margin:0 auto; padding:0 24px; }
-.eg-sec{ padding:56px 0; border-top:1px solid var(--line); }
-.eg-sec h2{ font-size:1.7rem; font-weight:300; margin:0 0 8px; color:var(--pearl); }
-.eg-sub{ color:var(--mute); font-weight:300; margin:0 0 26px; line-height:1.8; }
-.eg-tiers{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-.eg-tier{ border:1px solid var(--line); border-radius:2px; padding:26px 22px; display:flex; flex-direction:column; gap:10px; text-align:right; background:transparent; color:inherit; font:inherit; cursor:pointer; transition:border-color .25s, background .25s; }
-.eg-tier:hover, .eg-tier[aria-pressed="true"]{ border-color:var(--purple); background:rgba(155,110,243,.07); }
-.eg-tier b{ font-size:1.15rem; font-weight:500; color:var(--pearl); }
-.eg-tier .eg-price{ color:var(--purple); font-size:1.5rem; font-weight:300; }
-.eg-tier ul{ margin:6px 0 0; padding:0 18px 0 0; color:var(--mute); font-weight:300; line-height:1.85; font-size:.95rem; }
-.eg-form{ display:grid; gap:22px; max-width:760px; }
-.eg-form fieldset{ border:1px solid var(--line); border-radius:2px; margin:0; padding:20px 22px; }
-.eg-form legend{ padding:0 8px; color:var(--pearl); font-weight:500; }
-.eg-opts{ display:flex; flex-wrap:wrap; gap:10px; }
-.eg-opts label{ display:flex; align-items:center; gap:8px; border:1px solid var(--purple-soft); padding:9px 14px; border-radius:2px; cursor:pointer; color:var(--pearl); font-size:.95rem; }
-.eg-opts input:checked + span{ color:var(--purple); font-weight:500; }
-.eg-sw{ width:14px; height:14px; border-radius:50%; border:1px solid rgba(255,255,255,.4); display:inline-block; }
-.eg-form input[type=text], .eg-form input[type=email], .eg-form input[type=tel], .eg-form input[type=number], .eg-form select, .eg-form textarea{ width:100%; box-sizing:border-box; padding:12px 14px; background:rgba(255,255,255,.04); border:1px solid var(--line); color:var(--pearl); border-radius:2px; font:inherit; }
-.eg-form input:focus-visible, .eg-form select:focus-visible, .eg-form textarea:focus-visible, .eg-opts input:focus-visible, .eg-tier:focus-visible{ outline:2px solid var(--purple); outline-offset:2px; }
-.eg-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-.eg-sum{ border:1px solid var(--purple-soft); padding:18px 22px; border-radius:2px; color:var(--pearl); line-height:1.9; }
-.eg-sum strong{ color:var(--purple); font-size:1.3rem; font-weight:400; }
-.eg-note{ color:var(--mute); font-size:.88rem; line-height:1.7; }
-.eg-msg{ min-height:1.4em; }
-.eg-hp{ position:absolute; opacity:0; height:0; width:0; overflow:hidden; pointer-events:none; }
-.eg-steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-.eg-steps div{ border:1px solid var(--line); padding:20px; border-radius:2px; color:var(--mute); font-weight:300; line-height:1.8; }
-.eg-steps b{ display:block; color:var(--pearl); font-weight:500; margin-bottom:4px; }
+:root{ --purple:#9B6EF3; --purple-soft:rgba(155,110,243,.35); --eg-ink:#070b17; --eg-panel:rgba(255,255,255,.028); --eg-line:rgba(165,180,255,.15); --eg-btn:#5a34ad; }
+html body.eg-page{ background:var(--eg-ink); }
+.eg-wrap{ max-width:1120px; margin:0 auto; padding:0 28px; }
+/* hero */
+html body .eg-hero-wrap{ position:relative; min-height:clamp(460px,64vh,620px); display:flex; align-items:center; background:#0a0f20 url(images/gifts/corp-office.webp) 62% 40%/cover no-repeat; border-bottom:1px solid var(--eg-line); isolation:isolate; }
+html body .eg-hero-wrap::before{ content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(to left, rgba(7,11,23,.97) 0%, rgba(10,14,34,.93) 48%, rgba(18,12,46,.62) 78%, rgba(7,11,23,.3) 100%); }
+html body .eg-hero-wrap::after{ content:""; position:absolute; inset:auto 0 0 0; height:90px; z-index:-1; background:linear-gradient(to top, var(--eg-ink), transparent); }
+html body .eg-hero-wrap .eg-hero{ display:block; max-width:1120px; width:100%; margin:0 auto; padding:84px 28px 76px !important; text-align:right; }
+.eg-hero h1{ font-size:clamp(2rem,4.6vw,3.3rem); font-weight:300; line-height:1.18; margin:0 0 18px; color:#fff; max-width:640px; letter-spacing:.005em; }
+.eg-hero p{ color:rgba(226,230,250,.78); font-weight:300; line-height:1.9; font-size:1.05rem; margin:0 0 30px; max-width:560px; }
+.eg-cta{ display:flex; gap:12px; flex-wrap:wrap; }
+.eg-btn{ display:inline-block; padding:13px 30px; border:1px solid var(--eg-btn); background:var(--eg-btn); color:#fff; text-decoration:none; border-radius:3px; letter-spacing:.04em; cursor:pointer; font:inherit; transition:background .2s,border-color .2s; }
+html body .eg-btn{ color:#fff !important; background:var(--eg-btn); border-color:var(--eg-btn); }
+html body .eg-btn:hover{ background:#6b42c9; border-color:#6b42c9; opacity:1; }
+html body .eg-btn.eg-ghost{ background:transparent; border-color:rgba(255,255,255,.35); }
+html body .eg-btn.eg-ghost:hover{ background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.6); }
+.eg-trust{ list-style:none; display:flex; gap:28px; flex-wrap:wrap; margin:38px 0 0; padding:26px 0 0; border-top:1px solid rgba(255,255,255,.14); max-width:640px; color:rgba(226,230,250,.8); font-weight:300; font-size:.95rem; }
+.eg-trust li{ display:flex; align-items:center; gap:9px; }
+.eg-trust i{ width:6px; height:6px; border-radius:50%; background:var(--purple); display:inline-block; }
+/* sections */
+.eg-sec{ padding:84px 0; border-top:1px solid var(--eg-line); }
+.eg-head{ margin:0 0 38px; max-width:640px; }
+.eg-sec h2{ font-size:clamp(1.5rem,3vw,2.1rem); font-weight:300; margin:0 0 10px; color:#fff; letter-spacing:.005em; }
+.eg-sub{ color:rgba(200,208,240,.68); font-weight:300; margin:0; line-height:1.85; }
+.eg-note{ color:rgba(200,208,240,.55); font-size:.88rem; line-height:1.75; }
+/* packages */
+.eg-tiers{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+.eg-tier{ position:relative; border:1px solid var(--eg-line); border-radius:4px; padding:34px 28px 30px; display:flex; flex-direction:column; gap:12px; text-align:right; background:var(--eg-panel); color:inherit; font:inherit; cursor:pointer; transition:border-color .25s, background .25s, transform .25s; }
+.eg-tier:hover, .eg-tier[aria-pressed="true"]{ border-color:rgba(155,110,243,.7); background:rgba(155,110,243,.06); }
+.eg-tier.eg-rec{ border-color:rgba(155,110,243,.45); }
+.eg-tier b{ font-size:1.1rem; font-weight:400; color:#fff; letter-spacing:.02em; }
+.eg-tier .eg-price{ color:#c9b3ff; font-size:1.7rem; font-weight:200; letter-spacing:.01em; }
+.eg-tier ul{ margin:10px 0 0; padding:16px 0 0; list-style:none; border-top:1px solid var(--eg-line); color:rgba(200,208,240,.7); font-weight:300; line-height:1.75; font-size:.95rem; display:grid; gap:9px; }
+.eg-tier li{ padding-inline-start:16px; position:relative; }
+.eg-tier li::before{ content:""; position:absolute; inset-inline-start:0; top:.7em; width:5px; height:1px; background:var(--purple); }
+.eg-flag{ position:absolute; top:-1px; inset-inline-end:24px; transform:translateY(-50%); background:var(--eg-btn); color:#fff; font-size:.75rem; padding:3px 12px; border-radius:2px; letter-spacing:.06em; }
+/* gift cards */
 .eg-gc-head{ display:flex; align-items:end; justify-content:space-between; gap:16px; flex-wrap:wrap; }
 .eg-gc-nav{ display:flex; gap:8px; }
-.eg-gc-nav button{ width:40px; height:40px; border:1px solid var(--purple-soft); background:transparent; color:var(--pearl); border-radius:50%; cursor:pointer; font-size:1.3rem; line-height:1; }
+.eg-gc-nav button{ width:40px; height:40px; border:1px solid var(--eg-line); background:transparent; color:#fff; border-radius:50%; cursor:pointer; font-size:1.3rem; line-height:1; }
 .eg-gc-nav button:hover{ border-color:var(--purple); }
-.eg-gc-row{ display:flex; gap:18px; overflow-x:auto; scroll-snap-type:x mandatory; padding:8px 2px 18px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.eg-gc-row{ display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; padding:8px 2px 18px; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
 .eg-gc-row::-webkit-scrollbar{ display:none; }
-.eg-gc{ flex:0 0 calc(25% - 14px); min-width:210px; scroll-snap-align:start; display:flex; flex-direction:column; gap:14px; align-items:stretch; }
-.eg-gc-card{ position:relative; display:block; filter:drop-shadow(0 10px 22px rgba(155,110,243,.2)); }
+.eg-gc{ flex:0 0 calc(25% - 15px); min-width:210px; scroll-snap-align:start; display:flex; flex-direction:column; gap:14px; align-items:stretch; }
+.eg-gc-card{ position:relative; display:block; filter:drop-shadow(0 10px 22px rgba(120,100,255,.16)); }
 .eg-gc-card img{ width:100%; height:auto; display:block; }
 .eg-gc-card b{ position:absolute; inset-inline:0; top:60%; text-align:center; font-family:'Inter','Heebo',sans-serif; font-weight:300; font-size:clamp(1.1rem,2.4vw,1.5rem); letter-spacing:.14em; direction:ltr; background:linear-gradient(180deg,#f3dc9a 0%,#c9a24d 55%,#9a7425 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:#d4af37; }
 html body .eg-gc .eg-btn{ text-align:center; padding:10px 14px; }
-@media (max-width:760px){ .eg-gc{ flex-basis:72%; } .eg-gc-nav{ display:none; } .eg-gc-row{ margin-inline:-24px; padding-inline:24px; scroll-padding-inline:24px; } .eg-gc-head{ text-align:center; justify-content:center; } #giftcards .eg-note{ text-align:center; } }
-@media (max-width:760px){ html body .eg-hero-wrap .eg-hero{ grid-template-columns:minmax(0,1fr); padding:44px 22px 36px !important; text-align:center; gap:26px; } html body .eg-hero-wrap::after{ background:rgba(8,6,15,.4); } .eg-hero p{ margin-inline:auto; } .eg-hero h1{ font-size:1.9rem; } .eg-tiers, .eg-steps{ grid-template-columns:1fr; } .eg-row{ grid-template-columns:1fr; } }
+/* form */
+.eg-formgrid{ display:grid; grid-template-columns:.8fr 1.2fr; gap:48px; align-items:start; }
+.eg-form{ display:grid; gap:18px; }
+.eg-form fieldset{ border:1px solid var(--eg-line); border-radius:4px; margin:0; padding:20px 22px 22px; background:var(--eg-panel); }
+.eg-form legend{ padding:0 8px; color:#fff; font-weight:400; font-size:.95rem; }
+.eg-form label{ color:rgba(200,208,240,.75); font-size:.88rem; display:grid; gap:6px; }
+.eg-opts{ display:flex; flex-wrap:wrap; gap:10px; }
+.eg-opts label{ display:flex; align-items:center; gap:8px; border:1px solid var(--eg-line); padding:9px 14px; border-radius:3px; cursor:pointer; color:#fff; font-size:.93rem; }
+.eg-opts label:has(input:checked){ border-color:var(--purple); background:rgba(155,110,243,.1); }
+.eg-sw{ width:14px; height:14px; border-radius:50%; border:1px solid rgba(255,255,255,.4); display:inline-block; }
+.eg-form input[type=text], .eg-form input[type=email], .eg-form input[type=tel], .eg-form input[type=number], .eg-form select, .eg-form textarea{ width:100%; box-sizing:border-box; padding:12px 14px; background:rgba(255,255,255,.04); border:1px solid var(--eg-line); color:#fff; border-radius:3px; font:inherit; }
+.eg-form input:focus-visible, .eg-form select:focus-visible, .eg-form textarea:focus-visible, .eg-opts input:focus-visible, .eg-tier:focus-visible{ outline:2px solid var(--purple); outline-offset:2px; }
+.eg-row{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.eg-sum{ border:1px solid rgba(155,110,243,.4); background:rgba(155,110,243,.05); padding:18px 22px; border-radius:4px; color:#fff; line-height:1.9; }
+.eg-sum strong{ color:#c9b3ff; font-size:1.3rem; font-weight:300; }
+.eg-msg{ min-height:1.4em; }
+.eg-hp{ position:absolute; opacity:0; height:0; width:0; overflow:hidden; pointer-events:none; }
+/* process */
+.eg-steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--eg-line); border-radius:4px; overflow:hidden; }
+.eg-steps div{ padding:28px 26px; color:rgba(200,208,240,.7); font-weight:300; line-height:1.8; background:var(--eg-panel); }
+.eg-steps div + div{ border-inline-start:1px solid var(--eg-line); }
+.eg-steps b{ display:block; color:#fff; font-weight:400; margin-bottom:6px; }
+.eg-steps em{ display:block; font-style:normal; color:var(--purple); font-size:.8rem; letter-spacing:.2em; margin-bottom:10px; }
+@media (max-width:900px){ .eg-formgrid{ grid-template-columns:1fr; gap:28px; } }
+@media (max-width:760px){
+  .eg-wrap{ padding:0 20px; }
+  html body .eg-hero-wrap{ min-height:0; background-position:35% 50%; }
+  html body .eg-hero-wrap::before{ background:linear-gradient(to bottom, rgba(7,11,23,.86), rgba(10,14,34,.74)); }
+  html body .eg-hero-wrap .eg-hero{ padding:56px 22px 48px !important; }
+  .eg-trust{ gap:12px 20px; margin-top:28px; padding-top:20px; }
+  .eg-sec{ padding:56px 0; }
+  .eg-tiers, .eg-steps{ grid-template-columns:1fr; }
+  .eg-steps div + div{ border-inline-start:0; border-top:1px solid var(--eg-line); }
+  .eg-row{ grid-template-columns:1fr; }
+  .eg-gc{ flex-basis:72%; } .eg-gc-nav{ display:none; }
+  .eg-gc-row{ margin-inline:-20px; padding-inline:20px; scroll-padding-inline:20px; }
+  .eg-cta .eg-btn{ flex:1 1 100%; text-align:center; }
+}
 </style>
+
 <link rel="stylesheet" href="premium.css?v=202612031600">
 <link rel="stylesheet" href="finish.css?v=202612091030">
 </head>
-<body>
+<body class="eg-page">
 
 <div class="topbar">
   <div class="wrap">
@@ -163,17 +198,15 @@ html body .eg-gc .eg-btn{ text-align:center; padding:10px 14px; }
 </header>
 <main>
 <div class="eg-hero-wrap"><section class="eg-hero">
-  <div>
-    <h1>מתנות לעובדים ולחברות, שעון או רצועות שנבחרו בקפידה</h1>
-    <p>חבילות לפי תקציב לכל עובד: שעון באריזת מתנה, סט רצועות פרימיום לשעון חכם, או שובר שבו כל עובד בוחר בעצמו. חריטה אישית ואריזה ממותגת לפי בקשה.</p>
-    <a class="eg-btn" href="#quote">לקבלת הצעת מחיר</a>
-  </div>
-  <img src="images/gifts/corp-office.webp" alt="מנהל מעניק לעובדת מארז מתנה במשרד, והצוות מוחא כפיים" width="1200" height="675" fetchpriority="high">
+  <h1>מתנות לעובדים, ללקוחות ולמוסדות, שעונים ורצועות ברמה אחרת</h1>
+  <p>פתרון מתנות מסודר לארגונים: שעון או סט רצועות פרימיום לכל עובד, חריטה אישית, אריזה ממותגת וחשבונית מס. אנחנו דואגים לכל השאר.</p>
+  <div class="eg-cta"><a class="eg-btn" href="#quote">לקבלת הצעת מחיר</a><a class="eg-btn eg-ghost" href="#giftcards">לגיפט קארד</a></div>
+  <ul class="eg-trust"><li><i></i>חשבונית מס</li><li><i></i>חריטה אישית</li><li><i></i>אריזת מתנה</li><li><i></i>משלוח למשרד</li></ul>
 </section></div>
 <div class="eg-wrap">
 <section class="eg-sec" id="giftcards" style="border-top:0;padding:56px 0 44px !important">
-  <div class="eg-gc-head"><div><h2>גיפט קארד</h2>
-  <p class="eg-sub" style="margin-bottom:0">מתנה שהעובד בוחר בעצמו. ארבעה סכומים, ורכישה מיידית.</p></div>
+  <div class="eg-gc-head"><div class="eg-head" style="margin:0"><h2>גיפט קארד</h2>
+  <p class="eg-sub">מתנה שהעובד בוחר בעצמו. ארבעה סכומים, ורכישה מיידית.</p></div>
   <div class="eg-gc-nav"><button type="button" id="gcPrev" aria-label="הקודם">&#8250;</button><button type="button" id="gcNext" aria-label="הבא">&#8249;</button></div></div>
   <div class="eg-gc-row" id="gcRow" style="margin-top:22px" tabindex="0" aria-label="גיפט קארד בארבעה סכומים">
       <div class="eg-gc"><span class="eg-gc-card"><img src="images/gifts/corp-card.webp" alt="גיפט קארד שחור בסכום 200 שקלים" width="900" height="511" loading="lazy"><b>₪200</b></span>
@@ -191,28 +224,30 @@ html body .eg-gc .eg-btn{ text-align:center; padding:10px 14px; }
 
 <div class="eg-wrap">
 <section class="eg-sec" id="packages">
-  <h2>חבילות לפי תקציב לעובד</h2>
-  <p class="eg-sub">לחצו על חבילה כדי להתחיל ממנה בטופס. המחירים מנחים, והמחיר הסופי נקבע לפי הדגמים והכמות.</p>
+  <div class="eg-head"><h2>חבילות לפי תקציב לעובד</h2>
+  <p class="eg-sub">לחצו על חבילה כדי להתחיל ממנה בטופס. המחירים מנחים, והמחיר הסופי נקבע לפי הדגמים והכמות.</p></div>
   <div class="eg-tiers" id="egTiers">
     <button type="button" class="eg-tier" data-tier="entry" aria-pressed="false">
-      <b>בסיס</b><span class="eg-price">₪150 עד ₪250</span>
+      <b>חבילת בסיס</b><span class="eg-price">₪150 עד ₪250</span>
       <ul><li>שעון יומיומי מדגמים כמו Casio או Q&amp;Q</li><li>אריזת מתנה וכרטיס ברכה</li><li>למי שכבר עונד שעון חכם: סט של 2 רצועות, עור וסיליקון ספורט, בקופסת מתנה</li></ul>
     </button>
-    <button type="button" class="eg-tier" data-tier="mid" aria-pressed="false">
-      <b>מומלצת</b><span class="eg-price">₪350 עד ₪600</span>
+    <button type="button" class="eg-tier eg-rec" data-tier="mid" aria-pressed="false">
+      <span class="eg-flag">מומלצת</span><b>חבילת ביניים</b><span class="eg-price">₪350 עד ₪600</span>
       <ul><li>שעון ממותג כמו Seiko, Citizen או Timex</li><li>חריטה אישית בגב השעון: שם, תאריך או לוגו</li><li>תיק או קופסת נסיעות לשעון עם רצועה נוספת</li></ul>
     </button>
     <button type="button" class="eg-tier" data-tier="premium" aria-pressed="false">
-      <b>פרימיום</b><span class="eg-price">₪900 ומעלה</span>
+      <b>חבילת פרימיום</b><span class="eg-price">₪900 ומעלה</span>
       <ul><li>שעון אוטומטי או כרונוגרף</li><li>חריטה אישית</li><li>תעודת אחריות מורחבת והתאמת רצועה</li></ul>
     </button>
   </div>
 </section>
 
 <section class="eg-sec" id="quote">
-  <h2>בנו את המתנה וקבלו הצעת מחיר</h2>
-  <p class="eg-sub">בחרו את מה שמתאים לכם, ונחזור אליכם עם הצעת מחיר סופית וחשבונית מס. אין תשלום בשלב זה.</p>
-  <form class="eg-form" id="egForm" novalidate>
+  <div class="eg-formgrid">
+    <div class="eg-head"><h2>בנו את המתנה וקבלו הצעת מחיר</h2>
+    <p class="eg-sub">בחרו את מה שמתאים לכם, ונחזור אליכם עם הצעת מחיר סופית וחשבונית מס. אין תשלום בשלב זה.</p>
+    <p class="eg-note" style="margin-top:22px">הצעת המחיר כוללת את הדגמים שנבחרו, חריטה, אריזה ומשלוח, בהתאם לכמות.</p></div>
+    <form class="eg-form" id="egForm" novalidate>
     <fieldset><legend>סוג המתנה</legend>
       <div class="eg-opts" id="egType">
         <label><input type="radio" name="type" value="watch" checked><span>שעון</span></label>
@@ -251,16 +286,17 @@ html body .eg-gc .eg-btn{ text-align:center; padding:10px 14px; }
     <div><button type="submit" class="eg-btn" id="egSend">שליחת בקשה להצעת מחיר</button></div>
     <p class="eg-msg" id="egMsg" role="status" aria-live="polite"></p>
   </form>
+  </div>
 </section>
 
 <section class="eg-sec">
-  <h2>איך זה עובד</h2>
+  <div class="eg-head"><h2>איך זה עובד</h2></div>
   <div class="eg-steps">
-    <div><b>בוחרים</b>חבילה, כמות ותוספות בטופס.</div>
-    <div><b>מקבלים הצעה</b>הצעת מחיר סופית וחשבונית מס, לפני כל תשלום.</div>
-    <div><b>מקבלים את המתנות</b>אריזה, חריטה ומשלוח לכתובת המשרד.</div>
+    <div><em>1</em><b>בוחרים</b>חבילה, כמות ותוספות בטופס.</div>
+    <div><em>2</em><b>מקבלים הצעה</b>הצעת מחיר סופית וחשבונית מס, לפני כל תשלום.</div>
+    <div><em>3</em><b>מקבלים את המתנות</b>אריזה, חריטה ומשלוח לכתובת המשרד.</div>
   </div>
-  <p class="eg-note" style="margin-top:18px">שירותי חריטה, אריזה ממותגת ושוברים ניתנים בתיאום מראש ובכפוף לאישור הצעת המחיר. תקופת האספקה תיקבע בהצעה.</p>
+  <p class="eg-note" style="margin-top:20px">שירותי חריטה, אריזה ממותגת ושוברים ניתנים בתיאום מראש ובכפוף לאישור הצעת המחיר. תקופת האספקה תיקבע בהצעה.</p>
 </section>
 </div>
 </main>
