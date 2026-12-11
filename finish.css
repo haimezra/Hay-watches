@@ -279,3 +279,29 @@ html body .hero .hc-quote br{ display:none; }
 html body .cat{ isolation:isolate; }
 html body .cat .cat-bg-video, html body .cat img{ border-radius:inherit; }
 html body .hero .hero-inner > .btn.solid, html body .hero .btn.solid{ margin-top:8px !important; }
+
+/* ---- mobile legibility: lift the smallest text ---- */
+@media (max-width:640px){
+  html body .avail-badge, html body .avail-badge .he-txt, html body .avail-badge .en-txt{ font-size:12px !important; }
+  html body .view-details, html body .view-details .he-txt, html body .view-details .en-txt{ font-size:13.5px !important; }
+  html body .hs-card-en{ font-size:12px !important; }
+  html body .hero .eyebrow, html body .lg-eyebrow, html body .ab-eyebrow, html body .eyebrow, html body small{ font-size:13px !important; }
+  html body .polish-sec .section-head p.polish-en{ font-size:13px !important; }
+  html body .step-num{ font-size:14px !important; }
+  html body .breadcrumb, html body .breadcrumb a, html body .breadcrumb span{ font-size:14px !important; }
+  html body footer, html body footer a, html body footer li, html body footer span, html body footer button, html body footer label{ font-size:14px !important; }
+  html body footer h5{ font-size:14px !important; }
+  html body footer .foot-bottom, html body footer .foot-bottom span{ font-size:13px !important; }
+  html body .eg-flag, html body .eg-tier .eg-flag{ font-size:13px !important; }
+  html body .gb-d, html body .gb-opt small, html body #gifts small{ font-size:13.5px !important; }
+  html body .product-meta, html body .pd-meta, html body .pd-state, html body .cond-line{ font-size:14px !important; }
+  html body .prod-img .badge, html body .prod-img .badge .he-txt, html body .prod-img .badge .en-txt{ font-size:12px !important; }
+  html body .prod-detail, html body .prod-detail .he-txt, html body .prod-detail .en-txt{ font-size:13.5px !important; line-height:1.55 !important; }
+  html body .hs-card-tag, html body .hs-card-tag .he-txt, html body .hs-card-tag .en-txt{ font-size:12.5px !important; }
+  html body .hs-card-en, html body .hs-card-en.he-txt{ font-size:12.5px !important; }
+  html body .hs-sub, html body .hs-sub .he-txt, html body .hs-sub .en-txt{ font-size:14px !important; }
+  html body .cat-newsletter button, html body .cat-newsletter button .he-txt, html body .cat-newsletter-consent, html body .cat-newsletter-consent span, html body .cat-newsletter-consent a{ font-size:13.5px !important; }
+  html body .gb-steps button b{ font-size:13.5px !important; }
+  html body .foot-col h5{ font-size:14px !important; }
+  html body .hs-card-tag, html body .badge{ letter-spacing:.04em; }
+}
