@@ -288,8 +288,8 @@ function availabilityHtml(p){
   const isAvailable = !isSold && p.available !== false; // default: available, unless sold or explicitly set to false
   const isLast = isAvailable && p.lastUnit === true; // still purchasable, but only one left
   const cls = isLast ? "available last-unit" : (isAvailable ? "available" : "unavailable");
-  const heTxt = isSold ? "נמכר" : (isLast ? "יחידה אחרונה במלאי" : (isAvailable ? "זמין" : "לא זמין"));
-  const enTxt = isSold ? "Sold" : (isLast ? "Last unit in stock" : (isAvailable ? "Available" : "Unavailable"));
+  const heTxt = isSold ? "נמכר" : (isLast ? "יחידה אחרונה במלאי" : (isAvailable ? "במלאי" : "לא זמין"));
+  const enTxt = isSold ? "Sold" : (isLast ? "Last unit in stock" : (isAvailable ? "In stock" : "Unavailable"));
   return `<span class="avail-badge ${cls}"><span class="avail-dot"></span><span class="he-txt">${heTxt}</span><span class="en-txt">${enTxt}</span></span>`;
 }
 

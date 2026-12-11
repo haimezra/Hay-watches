@@ -189,14 +189,16 @@ html body .eg-btn{ color:#fff !important; background:#7a4fd6; border-color:#7a4f
       </div>
     </fieldset>
     <fieldset id="egWatchBox"><legend>תקציב לעובד, בשקלים</legend>
-      <div class="eg-row"><select id="egBudget" aria-label="תקציב לעובד"></select></div>
+      <div class="eg-row"><select id="egBudget" aria-label="תקציב לעובד"></select><select id="egWatch" aria-label="שעון מהמלאי"></select></div>
       <p class="eg-note" id="egWatchHint"></p>
     </fieldset>
     <fieldset id="egStrapBox" hidden><legend>רצועות</legend>
-      <div class="eg-row"><select id="egStrap" aria-label="דגם רצועה"></select>
-      <select id="egStrap2" aria-label="רצועה שנייה בסט"></select></div>
+      <div class="eg-row"><label>רצועה ראשונה<select id="egStrap"></select></label>
+      <label>רצועה שנייה<select id="egStrap2"></select></label></div>
       <div class="eg-opts" id="egColors" style="margin-top:12px"></div>
-      <p class="eg-note">סט המתנה כולל שתי רצועות לבחירתכם. התאימו את רוחב הרצועה (למשל 20, 22 או 24 מ״מ) לדגם השעון של העובדים ונאשר אתכם מול הדגם.</p>
+      <div class="eg-row" style="margin-top:12px"><label>רוחב הרצועה במ״מ<select id="egSize"></select></label>
+      <label>אורך<select id="egLen"><option value="standard" selected>סטנדרטי</option><option value="short">קצר</option><option value="long">ארוך</option></select></label></div>
+      <p class="eg-note">ברירת המחדל היא רוחב 22 מ״מ ואורך סטנדרטי. את הרוחב מתאימים לשעון של העובדים (בדרך כלל 20, 22 או 24 מ״מ), ואם לא בטוחים אפשר לכתוב לנו דגם ונאשר.</p>
     </fieldset>
     <fieldset><legend>כמות ותוספות</legend>
       <div class="eg-row"><label>כמות מתנות<input type="number" id="egQty" min="1" max="5000" value="10" inputmode="numeric"></label>
@@ -277,8 +279,8 @@ html body .eg-btn{ color:#fff !important; background:#7a4fd6; border-color:#7a4f
   </div>
 </footer>
 
-<script src="data.js?v=202612080930"></script>
-<script src="employee-gifts.js?v=202612110900"></script>
+<script src="data.js?v=202612110930"></script>
+<script src="employee-gifts.js?v=202612110930"></script>
 <script src="main.js?v=202612050730"></script>
 <script>window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.src='https://negishot.co.il/cdn/widget.php?code=NGS_F5225CBBB994';s.async=true;document.body.appendChild(s);},300);});</script>
 <!-- Vercel Speed Insights -->
