@@ -34,7 +34,10 @@
 <meta property="og:image" content="https://www.haywatches.co.il/images/gifts/corp-tile.webp">
 <style>
 :root{ --purple:#9B6EF3; --purple-soft:rgba(155,110,243,.35); }
-.eg-hero{ display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; max-width:1080px; margin:0 auto; padding:72px 24px 48px; }
+html body .eg-hero-wrap{ background:#0c0818 url(images/gifts/corp-hero-bg.svg) center/cover no-repeat; border-bottom:1px solid var(--purple-soft); position:relative; }
+html body .eg-hero-wrap::after{ content:""; position:absolute; inset:0; background:linear-gradient(to left, rgba(8,6,15,.45) 0%, rgba(8,6,15,.15) 55%, rgba(8,6,15,0) 100%); pointer-events:none; }
+html body .eg-hero-wrap .eg-hero{ position:relative; z-index:1; }
+.eg-hero{ display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; max-width:1080px; margin:0 auto; padding:72px 24px 56px !important; }
 .eg-hero h1{ font-size:clamp(2rem,5.6vw,3.2rem); font-weight:300; line-height:1.2; margin:0 0 16px; color:var(--pearl); }
 .eg-hero p{ color:var(--mute); font-weight:300; line-height:1.9; font-size:1.05rem; margin:0 0 22px; max-width:480px; }
 .eg-hero img{ width:100%; height:auto; border:1px solid var(--purple-soft); padding:8px; border-radius:2px; box-sizing:border-box; display:block; }
@@ -69,7 +72,7 @@ html body .eg-btn{ color:#fff !important; background:#7a4fd6; border-color:#7a4f
 .eg-steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
 .eg-steps div{ border:1px solid var(--line); padding:20px; border-radius:2px; color:var(--mute); font-weight:300; line-height:1.8; }
 .eg-steps b{ display:block; color:var(--pearl); font-weight:500; margin-bottom:4px; }
-@media (max-width:760px){ .eg-hero{ grid-template-columns:1fr; padding-top:48px; } .eg-tiers, .eg-steps{ grid-template-columns:1fr; } .eg-row{ grid-template-columns:1fr; } }
+@media (max-width:760px){ html body .eg-hero-wrap .eg-hero{ grid-template-columns:minmax(0,1fr); padding:44px 22px 36px !important; text-align:center; gap:26px; } html body .eg-hero-wrap::after{ background:rgba(8,6,15,.4); } .eg-hero p{ margin-inline:auto; } .eg-hero h1{ font-size:1.9rem; } .eg-tiers, .eg-steps{ grid-template-columns:1fr; } .eg-row{ grid-template-columns:1fr; } }
 </style>
 <link rel="stylesheet" href="premium.css?v=202612031600">
 <link rel="stylesheet" href="finish.css?v=202612091030">
@@ -147,14 +150,14 @@ html body .eg-btn{ color:#fff !important; background:#7a4fd6; border-color:#7a4f
   </nav>
 </header>
 <main>
-<section class="eg-hero">
+<div class="eg-hero-wrap"><section class="eg-hero">
   <div>
     <h1>מתנות לעובדים ולחברות, שעון או רצועות שנבחרו בקפידה</h1>
     <p>חבילות לפי תקציב לכל עובד: שעון באריזת מתנה, סט רצועות פרימיום לשעון חכם, או שובר שבו כל עובד בוחר בעצמו. חריטה אישית ואריזה ממותגת לפי בקשה.</p>
     <a class="eg-btn" href="#quote">לקבלת הצעת מחיר</a>
   </div>
   <img src="images/gifts/corp-tile.webp" alt="מארז מתנה של HAY Watches עם שעון, רצועה נוספת ובד ניקוי" width="1100" height="619" fetchpriority="high">
-</section>
+</section></div>
 
 <div class="eg-wrap">
 <section class="eg-sec" id="packages">
