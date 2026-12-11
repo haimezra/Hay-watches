@@ -304,4 +304,16 @@ html body .hero .hero-inner > .btn.solid, html body .hero .btn.solid{ margin-top
   html body .gb-steps button b{ font-size:13.5px !important; }
   html body .foot-col h5{ font-size:14px !important; }
   html body .hs-card-tag, html body .badge{ letter-spacing:.04em; }
+  /* second pass: a bit larger */
+  html body .avail-badge, html body .avail-badge .he-txt, html body .avail-badge .en-txt{ font-size:13px !important; }
+  html body .prod-img .badge, html body .prod-img .badge .he-txt, html body .prod-img .badge .en-txt{ font-size:13px !important; }
+  html body .view-details, html body .view-details .he-txt, html body .view-details .en-txt{ font-size:15px !important; }
+  html body .prod-detail, html body .prod-detail .he-txt, html body .prod-detail .en-txt{ font-size:15px !important; }
+  html body .prod-body .prod-sub, html body .prod-body p{ font-size:15px !important; }
+  html body .hs-card-tag, html body .hs-card-tag .he-txt, html body .hs-card-tag .en-txt{ font-size:14px !important; }
+  html body .hs-card-en, html body .hs-card-en.he-txt{ font-size:13.5px !important; }
+  html body .hs-card-body h3{ font-size:1.3rem !important; }
+  html body .hs-card-body p{ font-size:1.02rem !important; line-height:1.75 !important; }
+  html body .hs-sub, html body .hs-sub .he-txt, html body .hs-sub .en-txt{ font-size:15px !important; }
+  html body .hs-straps .hs-more, html body .hs-straps .btn{ font-size:1rem !important; }
 }
