@@ -5,7 +5,7 @@ const vm = require('vm');
 
 const SITE = 'https://www.haywatches.co.il';
 const PAGES = ['', 'men', 'women', 'new', 'used', 'accessories', 'straps', 'kids', 'kids-analog', 'kids-digital', 'kids-smart',
-  'gifts', 'about', 'contact', 'guide-first-watch', 'guide-automatic-vs-quartz', 'guide-strap-care', 'guide-fake-watches',
+  'gifts', 'employee-gifts', 'about', 'contact', 'guide-first-watch', 'guide-automatic-vs-quartz', 'guide-strap-care', 'guide-fake-watches',
   'terms', 'privacy', 'accessibility'];
 
 module.exports = (req, res) => {

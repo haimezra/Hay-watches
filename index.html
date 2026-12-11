@@ -212,6 +212,14 @@
     font-family:'Heebo','Assistant',sans-serif !important; font-weight:400 !important; font-size:clamp(1.45rem,6.6vw,2.2rem) !important; letter-spacing:.015em; line-height:1.35 !important; text-shadow:0 2px 18px rgba(0,0,0,.6); }
   #featured .section-head h2::before{ -webkit-text-fill-color:var(--purple); }
   body.en-mode #featured .section-head h2{ font-family:'Inter','Heebo',sans-serif !important; }
+  /* ---- corporate gifts tile ---- */
+  .corp-tile{ display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:0; align-items:center; max-width:880px; margin:34px auto 6px; border:1px solid rgba(155,110,243,.35); border-radius:4px; overflow:hidden; text-decoration:none; color:inherit; transition:border-color .25s, box-shadow .25s; }
+  .corp-tile:hover, .corp-tile:focus-visible{ border-color:var(--purple); box-shadow:0 10px 40px rgba(155,110,243,.18); }
+  .corp-tile img{ width:100%; height:100%; object-fit:cover; display:block; aspect-ratio:16/10; }
+  .corp-txt{ padding:22px 26px; display:flex; flex-direction:column; gap:8px; color:var(--mute); font-weight:300; line-height:1.7; }
+  .corp-txt b{ color:var(--pearl); font-weight:400; font-size:1.25rem; }
+  .corp-txt em{ font-style:normal; color:var(--purple); margin-top:4px; }
+  @media (max-width:640px){ .corp-tile{ grid-template-columns:1fr; } }
   /* ---- watch value check button ---- */
   .value-check{ display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:11px 22px; border:0; border-radius:12px; color:var(--mute); font-size:.88rem; letter-spacing:.03em; text-decoration:none; background:none; transition:color .25s, border-color .25s, background .25s, box-shadow .25s; }
   .value-check:hover, .value-check:focus-visible{ color:var(--pearl); background:none; box-shadow:none; }
@@ -713,6 +721,12 @@ html body #policy .wrap{ max-width:1000px !important; }
         <a class="gift-cta" href="/gifts"><span class="he-txt">לבניית מארז מתנה</span><span class="en-txt">Build a gift box</span></a>
       </div>
     </div>
+    <a class="corp-tile" href="/employee-gifts">
+      <img src="images/gifts/corp-tile.webp" alt="מארז מתנה של HAY Watches עם שעון ורצועה נוספת" loading="lazy" width="1100" height="619">
+      <span class="corp-txt"><b><span class="he-txt">מתנות לעובדים ולחברות</span><span class="en-txt">Corporate gifts</span></b>
+      <span class="he-txt">שעון או סט רצועות לכל עובד, בחריטה אישית. מחיר לפי תקציב.</span><span class="en-txt">A watch or strap set for every employee, engraved on request.</span>
+      <em class="he-txt">להצעת מחיר</em><em class="en-txt">Get a quote</em></span>
+    </a>
     <div class="hs" data-slider aria-roledescription="carousel" aria-label="מארזי ורדים">
       <div class="hs-head">
         <div class="hs-title"><span class="he-txt">מארזי ורדים</span><span class="en-txt">Rose gift boxes</span></div>
