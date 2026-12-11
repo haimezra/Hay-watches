@@ -219,6 +219,11 @@
   .corp-txt{ display:flex; flex-direction:column; gap:8px; color:var(--mute); font-weight:300; line-height:1.7; }
   .corp-txt b{ color:var(--pearl); font-weight:400; font-size:1.3rem; }
   .corp-txt em{ font-style:normal; color:var(--purple); margin-top:4px; }
+  /* ---- divider between gift cards and the gift-box builder ---- */
+  .gift-divider{ display:flex; align-items:center; gap:22px; max-width:760px; margin:78px auto 12px; color:var(--purple); }
+  .gift-divider .gd-line{ flex:1; height:1px; background:linear-gradient(to right, transparent, rgba(155,110,243,.55), transparent); }
+  #gifts .gift-teaser{ padding-top:34px; }
+  @media (max-width:640px){ .gift-divider{ margin:56px auto 6px; gap:16px; } }
   /* ---- watch value check button ---- */
   .value-check{ display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:11px 22px; border:0; border-radius:12px; color:var(--mute); font-size:.88rem; letter-spacing:.03em; text-decoration:none; background:none; transition:color .25s, border-color .25s, background .25s, box-shadow .25s; }
   .value-check:hover, .value-check:focus-visible{ color:var(--pearl); background:none; box-shadow:none; }
@@ -713,6 +718,13 @@ html body #policy .wrap{ max-width:1000px !important; }
 <!-- Gift box teaser -->
 <section id="gifts">
   <div class="wrap">
+    <a class="corp-tile" href="/employee-gifts">
+      <img src="images/gifts/corp-card.webp" alt="כרטיס מתנה שחור של HAY Watches" loading="lazy" width="900" height="511">
+      <span class="corp-txt"><b><span class="he-txt">מתנות לעובדים ולחברות</span><span class="en-txt">Corporate gifts</span></b>
+      <span class="he-txt">שעון או סט רצועות לכל עובד, בחריטה אישית. מחיר לפי תקציב.</span><span class="en-txt">A watch or strap set for every employee, engraved on request.</span>
+      <em class="he-txt">להצעת מחיר</em><em class="en-txt">Get a quote</em></span>
+    </a>
+    <div class="gift-divider" role="separator" aria-hidden="true"><span class="gd-line"></span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="gd-line"></span></div>
     <div class="gift-teaser">
       <div class="gift-copy">
         <h2><span class="he-txt">מארז מתנה שנבנה בשבילכם</span><span class="en-txt">A gift box, built just for them</span></h2>
@@ -720,12 +732,6 @@ html body #policy .wrap{ max-width:1000px !important; }
         <a class="gift-cta" href="/gifts"><span class="he-txt">לבניית מארז מתנה</span><span class="en-txt">Build a gift box</span></a>
       </div>
     </div>
-    <a class="corp-tile" href="/employee-gifts">
-      <img src="images/gifts/corp-card.webp" alt="כרטיס מתנה שחור של HAY Watches" loading="lazy" width="900" height="511">
-      <span class="corp-txt"><b><span class="he-txt">מתנות לעובדים ולחברות</span><span class="en-txt">Corporate gifts</span></b>
-      <span class="he-txt">שעון או סט רצועות לכל עובד, בחריטה אישית. מחיר לפי תקציב.</span><span class="en-txt">A watch or strap set for every employee, engraved on request.</span>
-      <em class="he-txt">להצעת מחיר</em><em class="en-txt">Get a quote</em></span>
-    </a>
     <div class="hs" data-slider aria-roledescription="carousel" aria-label="מארזי ורדים">
       <div class="hs-head">
         <div class="hs-title"><span class="he-txt">מארזי ורדים</span><span class="en-txt">Rose gift boxes</span></div>
