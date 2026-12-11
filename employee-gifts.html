@@ -119,6 +119,35 @@ html body .eg-gc .eg-btn{ text-align:center; padding:10px 14px; }
   .eg-gc-row{ margin-inline:-20px; padding-inline:20px; scroll-padding-inline:20px; }
   .eg-cta .eg-btn{ flex:1 1 100%; text-align:center; }
 }
+/* v3: softer transitions, centred type, logo, gold-framed cards */
+html body .eg-hero-wrap{ border-bottom:0; }
+html body .eg-hero-wrap::after{ height:170px; background:linear-gradient(to top, var(--eg-ink) 8%, rgba(7,11,23,.6) 55%, transparent); }
+html body .eg-hero-wrap .eg-hero{ text-align:center; }
+.eg-logo{ display:block; width:132px; height:auto; margin:0 auto 26px; opacity:.95; }
+.eg-hero h1, .eg-hero p{ margin-inline:auto; }
+.eg-cta, .eg-trust{ justify-content:center; }
+.eg-trust{ margin-inline:auto; }
+.eg-sec{ border-top:0; position:relative; }
+.eg-sec::before{ content:""; position:absolute; top:0; inset-inline:12%; height:1px; background:linear-gradient(to right, transparent, rgba(165,180,255,.22), transparent); }
+#giftcards::before{ display:none; }
+.eg-head{ margin-inline:auto; text-align:center; }
+.eg-gc-head{ justify-content:center; text-align:center; }
+.eg-gc-head .eg-head{ margin-inline:0 !important; }
+.eg-gc-nav{ display:none; }
+.eg-gc-row{ justify-content:safe center; }
+.eg-gc-card{ padding:1.5px; border-radius:3.4% / 6%; background:linear-gradient(115deg,#8a6a22 0%,#f6e3a1 18%,#c9a24d 36%,#fff3c4 50%,#c9a24d 64%,#f0d78a 82%,#8a6a22 100%); background-size:300% 100%; animation:egShine 5s linear infinite; box-shadow:0 0 14px rgba(212,175,55,.22); filter:none; }
+.eg-gc-card img{ border-radius:3.2% / 5.8%; }
+.eg-gc-card b{ top:61%; }
+@keyframes egShine{ from{ background-position:300% 0; } to{ background-position:0 0; } }
+@media (prefers-reduced-motion:reduce){ .eg-gc-card{ animation:none; } }
+.eg-formgrid .eg-head{ text-align:right; margin-inline:0; }
+.eg-sub{ margin-inline:auto; }
+.eg-steps, .eg-tiers{ position:relative; }
+.eg-steps div{ text-align:center; }
+@media (max-width:760px){ .eg-logo{ width:112px; margin-bottom:20px; } .eg-sec::before{ inset-inline:8%; } .eg-formgrid .eg-head{ text-align:center; } }
+html body .eg-hero-wrap::before{ background:radial-gradient(ellipse 70% 90% at 50% 50%, rgba(7,11,23,.92) 0%, rgba(8,12,28,.82) 55%, rgba(14,10,40,.6) 100%); }
+.eg-logo{ width:168px; filter:brightness(1.5) contrast(1.05); }
+@media (max-width:760px){ .eg-logo{ width:140px; } html body .eg-hero-wrap::before{ background:linear-gradient(to bottom, rgba(7,11,23,.88), rgba(10,14,34,.8)); } }
 </style>
 
 <link rel="stylesheet" href="premium.css?v=202612031600">
@@ -198,6 +227,7 @@ html body .eg-gc .eg-btn{ text-align:center; padding:10px 14px; }
 </header>
 <main>
 <div class="eg-hero-wrap"><section class="eg-hero">
+  <img class="eg-logo" src="assets/logo.png" alt="HAY Watches" width="132" height="81">
   <h1>מתנות לעובדים, ללקוחות ולמוסדות, שעונים ורצועות ברמה אחרת</h1>
   <p>פתרון מתנות מסודר לארגונים: שעון או סט רצועות פרימיום לכל עובד, חריטה אישית, אריזה ממותגת וחשבונית מס. אנחנו דואגים לכל השאר.</p>
   <div class="eg-cta"><a class="eg-btn" href="#quote">לקבלת הצעת מחיר</a><a class="eg-btn eg-ghost" href="#giftcards">לגיפט קארד</a></div>
