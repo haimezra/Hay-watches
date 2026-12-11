@@ -2,7 +2,10 @@
   var $=function(id){return document.getElementById(id)};
   var P=(typeof PRODUCTS!=='undefined')?PRODUCTS:[];
   var straps=P.filter(function(p){return p.strap&&p.available!==false&&!p.sold});
-  straps.push({id:'silicone',name:{he:'רצועת סיליקון ספורט'},price:0,colors:[{he:'שחור',hex:'#111'},{he:'כחול כהה',hex:'#1d2b53'},{he:'אפור',hex:'#777'},{he:'ירוק זית',hex:'#6b7355'}]});
+  var SC=[{he:'שחור',hex:'#111'},{he:'כחול כהה',hex:'#1d2b53'},{he:'אפור',hex:'#777'},{he:'ירוק זית',hex:'#6b7355'}];
+  [['silicone-apple','Apple Watch'],['silicone-samsung','Samsung Galaxy Watch'],['silicone-garmin','Garmin'],['silicone','שעון אחר, לפי דגם']].forEach(function(x){
+    straps.push({id:x[0],name:{he:'רצועת סיליקון ספורט ל-'+x[1]},price:0,colors:SC});
+  });
   var sz=$('egSize');[18,19,20,21,22,23,24].forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n+(n===22?' (סטנדרטי)':'');if(n===22)o.selected=true;sz.appendChild(o)});
   var BUDGETS=[
     {id:'entry',he:'₪150 עד ₪250',min:150,max:250},
@@ -15,7 +18,7 @@
   ['egStrap','egStrap2'].forEach(function(id){
     var s=$(id);straps.forEach(function(p){var o=document.createElement('option');o.value=p.id;o.textContent=p.name.he+(p.price?' · ₪'+p.price:' · מחיר בהצעה');s.appendChild(o)});
   });
-  if(straps[1])$('egStrap2').value=straps[1].id;
+  $('egStrap').value='silicone-apple';$('egStrap2').value='strap-2';
   function budget(){return BUDGETS.filter(function(b){return b.id===bs.value})[0]}
   function type(){return document.querySelector('input[name=type]:checked').value}
   function strapById(id){return straps.filter(function(p){return p.id===id})[0]}
