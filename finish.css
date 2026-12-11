@@ -326,3 +326,8 @@ html body .hero .hero-inner > .btn.solid, html body .hero .btn.solid{ margin-top
   html body .mx-info h4{ font-size:1.08rem !important; line-height:1.35 !important; }
   html body .mx-info .mx-more, html body .mx-info span:last-child{ font-size:14px !important; }
 }
+
+/* gift-box sliders: slightly smaller photos */
+html body #gifts .hs{ max-width:940px; margin-inline:auto; }
+@media (max-width:880px){ html body #gifts .hs-slide{ flex:0 0 66% !important; max-width:330px !important; } }
+@media (max-width:640px){ html body #gifts .hs-slide figcaption b{ font-size:.95rem !important; } html body #gifts .hs-slide .hs-sub, html body #gifts .hs-slide .hs-sub .he-txt, html body #gifts .hs-slide .hs-sub .en-txt{ font-size:12.5px !important; line-height:1.35 !important; } html body #gifts .hs-slide figcaption{ padding:22px 10px 9px !important; } }
