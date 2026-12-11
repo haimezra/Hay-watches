@@ -219,6 +219,7 @@
   .corp-frame{ display:block; width:100%; padding:1.5px; border-radius:3.4% / 6%; background:linear-gradient(115deg,#8a6a22 0%,#f6e3a1 18%,#c9a24d 36%,#fff3c4 50%,#c9a24d 64%,#f0d78a 82%,#8a6a22 100%); background-size:300% 100%; animation:corpShine 5s linear infinite; box-shadow:0 0 14px rgba(212,175,55,.28); }
   .corp-frame img{ border-radius:3.2% / 5.8%; filter:none !important; }
   .corp-tile:hover img{ transform:none !important; }
+  @media (max-width:640px){ .corp-tile{ width:76%; } }
   @keyframes corpShine{ from{ background-position:300% 0; } to{ background-position:0 0; } }
   @media (prefers-reduced-motion:reduce){ .corp-frame{ animation:none; } }
   .corp-txt{ display:flex; flex-direction:column; gap:8px; color:var(--mute); font-weight:300; line-height:1.7; }
