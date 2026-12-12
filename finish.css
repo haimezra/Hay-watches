@@ -380,3 +380,9 @@ html body .hm-btn.btn-arrow:hover,html body .hm-btn.btn-arrow[aria-expanded="tru
 html body .hm-btn.btn-arrow{border:1px solid rgba(170,125,255,.85);background:linear-gradient(180deg,#3a3a40,#2a2a30);font-weight:300;letter-spacing:.03em;color:#f2f2f5}
 html body .hm-btn.btn-arrow:hover,html body .hm-btn.btn-arrow[aria-expanded="true"]{background:linear-gradient(180deg,#44444b,#303037)}
 html body .hm-btn.btn-arrow{border:1px solid #000 !important}
+html body .hm-btn.btn-arrow{background:linear-gradient(180deg,#34353b,#25262b) !important;border:1px solid #0b0b0d !important;color:#f1f1f3;
+  box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08) !important}
+html body .hm-btn.btn-arrow::before,html body .hm-btn.btn-arrow::after{display:none !important}
+html body .hm-btn.btn-arrow:hover,html body .hm-btn.btn-arrow[aria-expanded="true"]{background:linear-gradient(180deg,#3d3e45,#2b2c32) !important;
+  box-shadow:0 8px 20px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12) !important}
+html body .hm-btn.btn-arrow:focus-visible{outline:2px solid #fff;outline-offset:3px}
