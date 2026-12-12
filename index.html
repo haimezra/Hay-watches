@@ -563,7 +563,7 @@ html body #policy .wrap{ max-width:1000px !important; }
 }
 </style>
 <link rel="stylesheet" href="premium.css?v=202612031600">
-<link rel="stylesheet" href="finish.css?v=202612120800">
+<link rel="stylesheet" href="finish.css?v=202612120830">
 </head>
 <body>
 
@@ -652,8 +652,33 @@ html body #policy .wrap{ max-width:1000px !important; }
       <span class="he-txt"><span class="hc-main">שעונים שנבחרו בקפידה עם תשומת לב לכל פרט מהמנגנון ועד הרצועה</span><span class="hc-sub" lang="en" dir="ltr">Handpicked Watches Meticulously Crafted, From Movement to Strap</span><span class="hc-quote" lang="en" dir="ltr"><span class="hq-text">Time is what we want most, but what we use worst.</span><span class="hq-by">Arnold Bennett</span></span></span>
       <span class="en-txt"><span class="hc-main">Watches carefully selected with attention to every detail from the movement to the strap</span><span class="hc-sub" lang="en" dir="ltr">Handpicked Watches Meticulously Crafted, From Movement to Strap</span><span class="hc-quote" lang="en" dir="ltr"><span class="hq-text">Time is what we want most, but what we use worst.</span><span class="hq-by">Arnold Bennett</span></span></span>
     </p>
-    <a href="#catalog" class="btn solid"><span class="he-txt">לצפייה בקולקציה</span><span class="en-txt">View the collection</span></a>
+    <div class="hero-menu" id="heroMenu">
+      <button type="button" class="hm-btn" id="heroMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="heroMenuPanel" aria-label="תפריט הקולקציה">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+      </button>
+      <div class="hm-panel" id="heroMenuPanel" role="menu">
+        <a href="#catalog" role="menuitem"><span class="he-txt">כל השעונים</span><span class="en-txt">All Watches</span></a>
+        <a href="/men" role="menuitem"><span class="he-txt">שעוני גברים</span><span class="en-txt">Men's Watches</span></a>
+        <a href="/women" role="menuitem"><span class="he-txt">שעוני נשים</span><span class="en-txt">Women's Watches</span></a>
+        <a href="/kids" role="menuitem"><span class="he-txt">שעוני ילדים ונוער</span><span class="en-txt">Kids &amp; Teens Watches</span></a>
+        <span class="hm-sep" role="separator"></span>
+        <a href="/new" role="menuitem"><span class="he-txt">שעונים חדשים</span><span class="en-txt">New Watches</span></a>
+        <a href="/used" role="menuitem"><span class="he-txt">שעוני יד שנייה</span><span class="en-txt">Pre-Owned Watches</span></a>
+        <span class="hm-sep" role="separator"></span>
+        <a href="/accessories" role="menuitem"><span class="he-txt">אביזרים</span><span class="en-txt">Accessories</span></a>
+        <a href="/gifts" role="menuitem"><span class="he-txt">מתנות</span><span class="en-txt">Gifts</span></a>
+        <a href="/magazine" role="menuitem"><span class="he-txt">מגזין</span><span class="en-txt">Magazine</span></a>
+      </div>
+    </div>
   </div>
+  <script>
+  (function(){var m=document.getElementById('heroMenu'),b=document.getElementById('heroMenuBtn');if(!m||!b)return;
+  function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
+  b.addEventListener('click',function(e){e.stopPropagation();set(!m.classList.contains('open'));});
+  document.addEventListener('click',function(e){if(!m.contains(e.target))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.focus();}});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});})();
+  </script>
 </section>
 
 <!-- Social icons + About strip -->
