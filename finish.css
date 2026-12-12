@@ -353,3 +353,15 @@ html body #gifts .hs{ max-width:940px; margin-inline:auto; }
 html body .hm-panel a{display:block;padding:12px 22px;font-size:1rem;color:#e9e3f7 !important;white-space:nowrap;border:0;text-decoration:none}
 html body .hm-panel a:hover{background:rgba(155,110,243,.14);color:#fff !important}
 .hm-sep{display:block;height:1px;margin:6px 16px;background:rgba(155,110,243,.25)}
+
+/* Hero button: matte amethyst, glowing top/bottom edge */
+html body .hm-btn.btn-arrow{position:relative;min-width:260px;padding:17px 40px;border-radius:16px;font-size:1.2rem;font-weight:600;color:#fff;
+  background:linear-gradient(180deg,#1b0f33,#10081f);border:1px solid rgba(155,110,243,.38);
+  box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 22px rgba(130,80,220,.18),inset 0 0 18px rgba(120,70,210,.12);overflow:visible;
+  text-shadow:0 1px 6px rgba(0,0,0,.6);transition:box-shadow .25s ease,border-color .25s ease,transform .2s ease}
+html body .hm-btn.btn-arrow::before,html body .hm-btn.btn-arrow::after{display:block;content:"";position:absolute;left:8%;right:8%;height:2px;border-radius:2px;opacity:1;
+  background:linear-gradient(90deg,transparent,#b98cff 50%,transparent);filter:blur(.4px);box-shadow:0 0 12px 1px rgba(170,120,255,.7)}
+html body .hm-btn.btn-arrow::before{top:-1px}
+html body .hm-btn.btn-arrow::after{bottom:-1px}
+html body .hm-btn.btn-arrow:hover,html body .hm-btn.btn-arrow[aria-expanded="true"]{background:linear-gradient(180deg,#22123f,#140a29);border-color:rgba(190,150,255,.7);
+  box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 32px rgba(150,100,240,.35),inset 0 0 22px rgba(130,80,220,.2);transform:translateY(-1px)}
