@@ -334,3 +334,12 @@ html body #gifts .hs{ max-width:940px; margin-inline:auto; }
 
 /* orange emphasis for key points */
 .hl, html body .hl{ color:#ff9a3c !important; font-weight:600; }
+
+/* Hero CTA: leather texture fill */
+#hero .btn.solid, .hero .btn.solid, a.btn.solid[href="#catalog"]{
+  background:linear-gradient(rgba(20,10,8,.28),rgba(20,10,8,.28)),url(images/style/leather-btn.webp) center/cover no-repeat !important;
+  color:#fff !important; border:1px solid rgba(214,180,120,.55) !important;
+  text-shadow:0 1px 3px rgba(0,0,0,.7);
+  box-shadow:0 6px 22px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.06) !important;
+}
+a.btn.solid[href="#catalog"] .he-txt, a.btn.solid[href="#catalog"] .en-txt{color:#fff !important;font-weight:600;opacity:1 !important}
