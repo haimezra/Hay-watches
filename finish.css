@@ -370,3 +370,6 @@ html body .hm-btn.btn-arrow{min-width:130px;padding:8px 20px;font-size:.9rem;bor
   box-shadow:0 6px 16px rgba(0,0,0,.45),0 0 8px rgba(130,80,220,.08),inset 0 0 8px rgba(120,70,210,.06);border-color:rgba(155,110,243,.3)}
 html body .hm-btn.btn-arrow::before,html body .hm-btn.btn-arrow::after{height:1px;left:14%;right:14%;filter:none;opacity:.65;box-shadow:0 0 4px rgba(170,120,255,.35)}
 html body .hm-btn.btn-arrow:hover,html body .hm-btn.btn-arrow[aria-expanded="true"]{box-shadow:0 8px 20px rgba(0,0,0,.5),0 0 12px rgba(150,100,240,.18),inset 0 0 10px rgba(130,80,220,.1)}
+html body .hm-btn.btn-arrow{border:1px solid rgba(185,150,255,.75);background:linear-gradient(180deg,#1c0f36,#0e0720);font-weight:700;letter-spacing:.02em;text-shadow:none;
+  -webkit-font-smoothing:antialiased;box-shadow:0 5px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1)}
+html body .hm-btn.btn-arrow::before,html body .hm-btn.btn-arrow::after{opacity:1;height:1.5px;background:linear-gradient(90deg,transparent,#c9a6ff 50%,transparent);box-shadow:none}
