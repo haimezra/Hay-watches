@@ -386,3 +386,31 @@ html body .hm-btn.btn-arrow::before,html body .hm-btn.btn-arrow::after{display:n
 html body .hm-btn.btn-arrow:hover,html body .hm-btn.btn-arrow[aria-expanded="true"]{background:linear-gradient(180deg,#3d3e45,#2b2c32) !important;
   box-shadow:0 8px 20px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12) !important}
 html body .hm-btn.btn-arrow:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* ---------- all purple buttons: deep amethyst fabric tone ---------- */
+html body .btn.solid,
+html body .add-cart.buy-now,
+html body .newsletter button,
+html body .cat-newsletter button,
+html body .cart-hero a.btn,
+html body .eg-btn:not(.eg-ghost),
+html body .ab-btn:not(.ab-btn-line),
+html body .ct-form button,
+html body .guide-cta a{
+  background:linear-gradient(180deg,#45167c,#2f0d58) !important;
+  border:1px solid #5a2a96 !important;
+  color:#fff !important;
+  box-shadow:0 10px 24px -14px rgba(60,20,120,.8) !important;
+}
+html body .btn.solid:hover,
+html body .add-cart.buy-now:hover,
+html body .newsletter button:hover,
+html body .cat-newsletter button:hover,
+html body .cart-hero a.btn:hover,
+html body .eg-btn:not(.eg-ghost):hover,
+html body .ab-btn:not(.ab-btn-line):hover,
+html body .ct-form button:hover,
+html body .guide-cta a:hover{
+  background:linear-gradient(180deg,#52208f,#38106a) !important;
+  border-color:#7a45b8 !important;
+}
