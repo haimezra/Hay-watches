@@ -248,7 +248,7 @@
     hero.style.backgroundImage = `url("${hv.poster}")`;
     hero.insertAdjacentHTML('afterbegin', `<video class="cat-hero-video" muted loop playsinline preload="none" poster="${hv.poster}" data-src="${hv.src}" aria-hidden="true"></video><div class="cat-hero-video-overlay"></div>`);
   } else if(meta.img){
-    const HERO_IMGS = { straps:'images/categories/straps-hero.webp' };
+    const HERO_IMGS = { straps:'images/categories/straps-hero.webp?v=2' };
     document.querySelector('.cat-hero').style.backgroundImage =
       `linear-gradient(180deg, rgba(10,10,16,.45) 0%, rgba(10,10,16,.8) 100%), url("${HERO_IMGS[catKey] || meta.img}")`;
   }
