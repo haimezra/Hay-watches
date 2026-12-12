@@ -373,3 +373,7 @@ html body .hm-btn.btn-arrow:hover,html body .hm-btn.btn-arrow[aria-expanded="tru
 html body .hm-btn.btn-arrow{border:1px solid rgba(185,150,255,.75);background:linear-gradient(180deg,#1c0f36,#0e0720);font-weight:700;letter-spacing:.02em;text-shadow:none;
   -webkit-font-smoothing:antialiased;box-shadow:0 5px 14px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.1)}
 html body .hm-btn.btn-arrow::before,html body .hm-btn.btn-arrow::after{opacity:1;height:1.5px;background:linear-gradient(90deg,transparent,#c9a6ff 50%,transparent);box-shadow:none}
+html body .hm-btn.btn-arrow{border:.5px solid rgba(185,150,255,.7);
+  box-shadow:0 8px 22px rgba(0,0,0,.5),0 0 16px rgba(140,90,235,.28),inset 0 0 12px rgba(120,70,210,.14)}
+html body .hm-btn.btn-arrow::before,html body .hm-btn.btn-arrow::after{height:1px;filter:blur(.3px);box-shadow:0 0 8px 1px rgba(170,120,255,.6)}
+html body .hm-btn.btn-arrow:hover,html body .hm-btn.btn-arrow[aria-expanded="true"]{box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 22px rgba(150,100,240,.4),inset 0 0 14px rgba(130,80,220,.2)}
