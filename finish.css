@@ -365,3 +365,4 @@ html body .hm-btn.btn-arrow::before{top:-1px}
 html body .hm-btn.btn-arrow::after{bottom:-1px}
 html body .hm-btn.btn-arrow:hover,html body .hm-btn.btn-arrow[aria-expanded="true"]{background:linear-gradient(180deg,#22123f,#140a29);border-color:rgba(190,150,255,.7);
   box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 32px rgba(150,100,240,.35),inset 0 0 22px rgba(130,80,220,.2);transform:translateY(-1px)}
+html body .hm-btn.btn-arrow{min-width:170px;padding:11px 26px;font-size:1rem;border-radius:13px}
