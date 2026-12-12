@@ -379,3 +379,4 @@ html body .hm-btn.btn-arrow::before,html body .hm-btn.btn-arrow::after{height:1p
 html body .hm-btn.btn-arrow:hover,html body .hm-btn.btn-arrow[aria-expanded="true"]{box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 22px rgba(150,100,240,.4),inset 0 0 14px rgba(130,80,220,.2)}
 html body .hm-btn.btn-arrow{border:1px solid rgba(170,125,255,.85);background:linear-gradient(180deg,#3a3a40,#2a2a30);font-weight:300;letter-spacing:.03em;color:#f2f2f5}
 html body .hm-btn.btn-arrow:hover,html body .hm-btn.btn-arrow[aria-expanded="true"]{background:linear-gradient(180deg,#44444b,#303037)}
+html body .hm-btn.btn-arrow{border:1px solid #000 !important}
