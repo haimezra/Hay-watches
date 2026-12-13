@@ -112,6 +112,9 @@ html body .en-dcard{ position:relative; background:#14171d; border:1px solid rgb
 .en-dgauge{ position:absolute; top:22px; inset-inline-end:22px; width:12px; height:56px; border-radius:6px; background:rgba(255,255,255,.08); overflow:hidden; display:flex; align-items:flex-start; }
 .en-dgauge i{ display:block; width:100%; background:linear-gradient(180deg,#ff9a3c,#c9631a); border-radius:6px; }
 .en-dcard h3,.en-dcard .tag{ padding-inline-end:30px; }
+.en-dph{ display:block; width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:8px; margin:0 0 16px; border:1px solid rgba(190,200,215,.18); }
+.en-dgauge{ display:none; }
+.en-dcard h3,.en-dcard .tag{ padding-inline-end:0; }
 @media (max-width:820px){ .en-depth{ grid-template-columns:minmax(0,1fr); } }
 .en-art .ph.two{ display:grid; grid-template-columns:1fr 1fr; gap:2px; }
 </style>
@@ -208,14 +211,14 @@ html body .en-dcard{ position:relative; background:#14171d; border:1px solid rgb
   <div class="en-depth">
     <div class="en-dcard">
       <div class="en-dgauge" aria-hidden="true"><i style="height:78%"></i></div>
-      <h3>חריטה עמוקה</h3>
+      <img class="en-dph" src="images/engraving/heart-caseback.webp" alt="חריטה עמוקה של כיתוב וצורה על גב שעון" loading="lazy"><h3>חריטה עמוקה</h3>
       <p class="tag">עומק של כמה עשיריות מילימטר ועד כמעט מילימטר</p>
       <p>הלייזר עובר כמה פעמים על אותו קו, וכך נוצר חריץ שאפשר להרגיש באצבע. מראה בולט ועמיד מאוד, גם אחרי שנים של שימוש.</p>
       <ul><li>מתאימה לעץ, לוחיות מתכת, שלטים וקופסאות</li><li>טובה ללוגו גדול ולמוצרים שמשתמשים בהם הרבה</li><li>לא מומלצת לשעונים, שם עדיף חריטה עדינה</li></ul>
     </div>
     <div class="en-dcard">
       <div class="en-dgauge" aria-hidden="true"><i style="height:22%"></i></div>
-      <h3>חריטה עדינה לשעון</h3>
+      <img class="en-dph" src="images/engraving/hay-caseback.webp" alt="חריטה עדינה של לוגו על גב שעון" loading="lazy"><h3>חריטה עדינה לשעון</h3>
       <p class="tag">למי שחושש לחרוט על השעון עצמו</p>
       <p>סימון דק מאוד, פחות מעשירית מילימטר, שרק משרטט על פני המשטח ולא חודר לחומר. כך אפשר לקבל חריטה אישית על השעון בלי להתפשר על המראה שלו.</p>
       <ul><li>מתאימה לגב קייס, לעור ולמתכת מצופה</li><li>טובה לטקסט קטן, תאריכים ולוגו מפורט</li><li>נראית נקייה ודקה, כמעט לא מורגשת למגע</li></ul>
@@ -225,9 +228,8 @@ html body .en-dcard{ position:relative; background:#14171d; border:1px solid rgb
 </div></section>
 <section id="articles"><div class="en-wrap">
   <h2 class="en-h2">מה אפשר לחרוט</h2>
-  <p class="en-sub">שלוש דרכים להפוך מוצר רגיל למתנה שזוכרים.</p>
+  <p class="en-sub">שתי דרכים להפוך מוצר רגיל למתנה שזוכרים.</p>
   <div class="en-arts">
-<article class="en-art"><div class="ph two"><img src="images/engraving/hay-caseback.webp" alt="חריטה עדינה של לוגו על גב שעון" loading="lazy"><img src="images/engraving/heart-caseback.webp" alt="חריטה עמוקה יותר של כיתוב וצורה על גב שעון" loading="lazy"></div><div class="bd"><h3>עמוקה או עדינה: מה ההבדל</h3><p>בתמונה הימנית לוגו מפורט בסימון עדין, דק וחלק למגע. בשמאלית כיתוב וצורה בחריטה עמוקה יותר, עם קווים שנראים ומורגשים. עדינה מתאימה לשעון ולפרטים קטנים, עמוקה לעץ, למתכת ולשלטים.</p></div></article>
 <article class="en-art"><div class="ph"><img src="https://images.unsplash.com/photo-1732257297170-09599f1bbaec?auto=format&fit=crop&w=800&q=70" alt="כיתוב חרוט על מתכת" loading="lazy" onerror="this.style.display='none'"></div><div class="bd"><h3>חריטה על מתכת: חדה ועמידה</h3><p>על מתכת החריטה נשארת לאורך שנים, גם בשימוש יומיומי. מתאימה לעטים, מחזיקי מפתחות, כרטיסי ביקור, מתנות לעובדים ולוחיות שם, ונותנת מראה מקצועי וחד.</p></div></article>
 <article class="en-art"><div class="ph"><img src="https://images.unsplash.com/photo-1615286922420-c6b348ffbd62?auto=format&fit=crop&w=800&q=70" alt="קרן לייזר בזמן חריטה" loading="lazy" onerror="this.style.display='none'"></div><div class="bd"><h3>דיוק של עשירית המילימטר</h3><p>הלייזר שומר על פרטים עדינים, כמו אותיות קטנות ולוגו מורכב. לפני כל הזמנה מכינים הדמיה לאישור, כך שרואים בדיוק מה ייחרט ואיפה לפני שמתחילים.</p></div></article>
   </div>
