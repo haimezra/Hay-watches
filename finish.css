@@ -414,3 +414,28 @@ html body .guide-cta a:hover{
   background:linear-gradient(180deg,#52208f,#38106a) !important;
   border-color:#7a45b8 !important;
 }
+
+/* purple buttons: slightly translucent fill */
+html body .btn.solid,
+html body .add-cart.buy-now,
+html body .newsletter button,
+html body .cat-newsletter button,
+html body .cart-hero a.btn,
+html body .eg-btn:not(.eg-ghost),
+html body .ab-btn:not(.ab-btn-line),
+html body .ct-form button,
+html body .guide-cta a{
+  background:linear-gradient(180deg,rgba(69,22,124,.78),rgba(47,13,88,.78)) !important;
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+}
+html body .btn.solid:hover,
+html body .add-cart.buy-now:hover,
+html body .newsletter button:hover,
+html body .cat-newsletter button:hover,
+html body .cart-hero a.btn:hover,
+html body .eg-btn:not(.eg-ghost):hover,
+html body .ab-btn:not(.ab-btn-line):hover,
+html body .ct-form button:hover,
+html body .guide-cta a:hover{
+  background:linear-gradient(180deg,rgba(82,32,143,.86),rgba(56,16,106,.86)) !important;
+}
