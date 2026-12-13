@@ -106,20 +106,24 @@ html body .fb-follow:hover, html body .value-check:hover{ opacity:1; color:var(-
 html body .social-sep{ opacity:.35; }
 
 /* ---------- checkboxes: custom, violet, delicate ---------- */
-html body input[type=checkbox]{
+/* The tripled selector and !important keep the generic form-field rules (:focus background, padding, width)
+   from wiping the check mark or stretching the box. */
+html body input[type=checkbox][type=checkbox][type=checkbox]{
   -webkit-appearance:none; appearance:none;
   display:inline-grid; place-content:center;
-  background:rgba(255,255,255,.03);
-  border:1px solid rgba(199,179,250,.45);
-  border-radius:5px;
-  transition:background .25s var(--ease-soft), border-color .25s var(--ease-soft), box-shadow .25s var(--ease-soft);
+  flex:none; box-sizing:border-box;
+  width:20px !important; height:20px !important; min-width:20px; padding:0 !important;
+  background:rgba(255,255,255,.03) !important;
+  border:1px solid rgba(199,179,250,.45) !important;
+  border-radius:5px !important;
+  transition:border-color .25s var(--ease-soft), box-shadow .25s var(--ease-soft);
 }
-html body input[type=checkbox]:hover{ border-color:var(--v-400); }
-html body input[type=checkbox]:checked{
-  background:#8B61EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center/11px no-repeat;
-  border-color:var(--v-300);
+html body input[type=checkbox][type=checkbox][type=checkbox]:hover{ border-color:var(--v-400) !important; }
+html body input[type=checkbox][type=checkbox][type=checkbox]:checked{
+  background:#8B61EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5l3 3 6-7'/%3E%3C/svg%3E") center/14px no-repeat !important;
+  border-color:var(--v-300) !important;
 }
-html body input[type=checkbox]:focus-visible{ outline:2px solid var(--v-400) !important; outline-offset:3px !important; }
+html body input[type=checkbox][type=checkbox][type=checkbox]:focus-visible{ outline:2px solid var(--v-400) !important; outline-offset:3px !important; }
 
 /* ---------- footer: consistent, muted, readable ---------- */
 html body footer h5{ font-weight:400 !important; letter-spacing:.06em; color:var(--v-mist) !important; margin-bottom:18px; }
