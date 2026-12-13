@@ -563,7 +563,7 @@ html body #policy .wrap{ max-width:1000px !important; }
 }
 </style>
 <link rel="stylesheet" href="premium.css?v=202612031600">
-<link rel="stylesheet" href="finish.css?v=202612130640">
+<link rel="stylesheet" href="finish.css?v=202612130700">
 </head>
 <body>
 
@@ -795,6 +795,31 @@ html body #policy .wrap{ max-width:1000px !important; }
     </div>
   </div>
 </section>
+
+<!-- Laser engraving -->
+<section id="engrave">
+  <div class="wrap">
+    <div class="eng-head">
+      <h2><span class="he-txt">חריטה בלייזר, לפי בחירתכם</span><span class="en-txt">Laser engraving, your way</span></h2>
+      <p><span class="he-txt">על עץ, מתכת, שעונים ומוצרים שתבחרו. שם, תאריך, משפט או לוגו, בדיוק כמו שדמיינתם.</span><span class="en-txt">On wood, metal, watches and products of your choice. A name, a date, a line or a logo, exactly as you imagined.</span></p>
+    </div>
+    <div class="eng-media">
+      <figure class="eng-ph"><img src="https://images.unsplash.com/photo-1600181897467-dcdadfe88cd4?auto=format&fit=crop&w=420&q=70" alt="חריטה בלייזר על עץ" loading="lazy" width="210" height="210" onerror="this.parentNode.style.display='none'"></figure>
+      <figure class="eng-ph"><img src="https://images.unsplash.com/photo-1732257297170-09599f1bbaec?auto=format&fit=crop&w=420&q=70" alt="כיתוב חרוט על מתכת" loading="lazy" width="210" height="210" onerror="this.parentNode.style.display='none'"></figure>
+      <div class="eng-vid" id="engVid" hidden data-src="assets/engraving.mp4" data-poster="assets/engraving-poster.jpg"></div>
+    </div>
+    <a class="hm-btn btn-arrow eng-more" href="/engraving"><span><span class="he-txt">לפרטים</span><span class="en-txt">Details</span></span></a>
+  </div>
+</section>
+<script>
+(function(){var box=document.getElementById('engVid');if(!box||!window.fetch)return;
+fetch(box.dataset.src,{method:'HEAD'}).then(function(r){
+  var ct=r.headers.get('content-type')||'';if(!r.ok||ct.indexOf('video')<0)return;
+  var v=document.createElement('video');v.controls=true;v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.setAttribute('playsinline','');
+  v.poster=box.dataset.poster;v.setAttribute('aria-label','סרטון חריטה בלייזר');
+  var s=document.createElement('source');s.src=box.dataset.src;s.type='video/mp4';v.appendChild(s);box.appendChild(v);box.hidden=false;
+}).catch(function(){});})();
+</script>
 
 <!-- Style Gallery -->
 <section id="style">

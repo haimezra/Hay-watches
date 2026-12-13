@@ -439,3 +439,16 @@ html body .ct-form button:hover,
 html body .guide-cta a:hover{
   background:linear-gradient(180deg,rgba(82,32,143,.86),rgba(56,16,106,.86)) !important;
 }
+
+/* Home: laser engraving teaser */
+#engrave{ text-align:center; }
+#engrave .eng-head h2{ margin:0 0 10px; }
+#engrave .eng-head p{ max-width:560px; margin:0 auto 26px; line-height:1.9; font-size:1.1rem; color:var(--mute,#a79fbf); }
+#engrave .eng-media{ display:flex; gap:14px; justify-content:center; align-items:stretch; flex-wrap:wrap; margin-bottom:26px; }
+#engrave .eng-ph{ margin:0; width:150px; height:150px; border-radius:12px; overflow:hidden; border:1px solid rgba(155,110,243,.25); background:#12101c; }
+#engrave .eng-ph img{ width:100%; height:100%; object-fit:cover; display:block; }
+#engrave .eng-vid{ width:300px; max-width:100%; height:150px; border-radius:12px; overflow:hidden; border:1px solid rgba(155,110,243,.25); background:#000; }
+#engrave .eng-vid[hidden]{ display:none; }
+#engrave .eng-vid video{ width:100%; height:100%; object-fit:cover; display:block; }
+#engrave .eng-more{ text-decoration:none; }
+@media (max-width:640px){ #engrave .eng-ph{ width:calc(50% - 7px); height:auto; aspect-ratio:1/1; } #engrave .eng-vid{ width:100%; height:auto; aspect-ratio:16/7; } #engrave .eng-head p{ font-size:1.15rem; } }
