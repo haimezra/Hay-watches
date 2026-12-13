@@ -452,3 +452,18 @@ html body .guide-cta a:hover{
 #engrave .eng-vid video{ width:100%; height:100%; object-fit:cover; display:block; }
 #engrave .eng-more{ text-decoration:none; }
 @media (max-width:640px){ #engrave .eng-ph{ width:calc(50% - 7px); height:auto; aspect-ratio:1/1; } #engrave .eng-vid{ width:100%; height:auto; aspect-ratio:16/7; } #engrave .eng-head p{ font-size:1.15rem; } }
+
+/* Engraving button: laser sweep */
+html body #engrave .eng-more{ position:relative; overflow:hidden !important; }
+#engrave .eng-more .eng-lbl{ position:relative; z-index:1; }
+#engrave .eng-beam{ position:absolute; top:0; bottom:0; width:2px; left:-6px; z-index:2; pointer-events:none;
+  background:linear-gradient(180deg,transparent,#ff7a1a 20%,#ffd08a 50%,#ff7a1a 80%,transparent);
+  box-shadow:0 0 10px 2px rgba(255,122,26,.75),0 0 24px 6px rgba(255,122,26,.3);
+  animation:engSweep 3.4s cubic-bezier(.45,.05,.35,1) infinite; }
+#engrave .eng-more::after{ content:"" !important; display:block !important; position:absolute; left:10%; right:10%; bottom:0; height:1px; top:auto !important; border-radius:0;
+  background:linear-gradient(90deg,transparent,rgba(255,154,60,.9),transparent); box-shadow:0 0 8px rgba(255,122,26,.6); opacity:0; filter:none;
+  animation:engBurn 3.4s ease-in-out infinite; }
+@keyframes engSweep{ 0%{ left:-6px; opacity:0 } 8%{ opacity:1 } 60%{ left:calc(100% + 4px); opacity:1 } 66%,100%{ left:calc(100% + 4px); opacity:0 } }
+@keyframes engBurn{ 0%,10%{ opacity:0 } 40%,70%{ opacity:.9 } 100%{ opacity:0 } }
+#engrave .eng-more:hover .eng-beam{ animation-duration:1.6s; }
+@media (prefers-reduced-motion:reduce){ #engrave .eng-beam{ animation:none; opacity:0 } #engrave .eng-more::after{ animation:none; opacity:.8 } }
