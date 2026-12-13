@@ -233,6 +233,7 @@ html body.en-page section.lz{ padding-top:28px !important; }
   <div class="lz-row">
     <label>סגנון<select id="lzMode"><option value="both">מתאר ומילוי</option><option value="line">מתאר בלבד</option></select></label>
     <label>טקסט (גופן)<select id="lzFont"><option value="secular">קלאסי עבה</option><option value="varela">מעוגל</option><option value="fredoka">מעוגל רך</option><option value="mplus">מעוגל מודגש</option><option value="playpen">כתב יד מעוגל</option><option value="rubik">מודרני</option><option value="frank">קלאסי עם תגים</option><option value="suez">יוקרתי</option><option value="amatic">כתב יד דק</option><option value="karantina">גבוה וצר</option></select></label>
+    <label>מסגרת<select id="lzFrame"><option value="">ללא מסגרת</option><optgroup id="lzRound" label="עגולות (לשעון)"><option value="ring2">עיגול כפול</option><option value="dots">טבעת נקודות</option><option value="laurel">זר עלים</option><option value="scallop">גלים</option><option value="ticks">שנתות שעון</option></optgroup><optgroup id="lzSquare" label="מרובעות (למשטחים)" disabled><option value="rect2">מלבן כפול</option><option value="round">פינות מעוגלות</option><option value="notch">פינות קעורות</option><option value="corners">עיטורי פינות</option><option value="stitch">תפר מקווקו</option></optgroup></select></label>
     <label>לוגו משלך<input id="lzFile" type="file" accept="image/*"></label>
     <button type="button" class="lz-btn" id="lzClear">ניקוי</button>
   </div>
@@ -368,7 +369,7 @@ fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},
 .catch(function(){msg.textContent='השליחה נכשלה. אפשר להתקשר ל-08-9944449 או לכתוב ל-info@haywatches.co.il.';msg.style.color='#e0a0a0'})
 .then(function(){sending=false;$('enSend').disabled=false})});})();
 </script>
-<script src="engraving-sim.js?v=202612131825"></script>
+<script src="engraving-sim.js?v=202612131835"></script>
 <script src="main.js?v=202612131805"></script>
 <script>window.addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.src='https://negishot.co.il/cdn/widget.php?code=NGS_F5225CBBB994';s.async=true;document.body.appendChild(s);},300);});</script>
 <!-- Vercel Speed Insights -->

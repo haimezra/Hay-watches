@@ -40,15 +40,76 @@
     }
   }
 
+  // ---------- frames: round ones for the watch back, square ones for flat surfaces ----------
+  var FRAMES = {ring2:'עיגול כפול', dots:'טבעת נקודות', laurel:'זר עלים', scallop:'גלים', ticks:'שנתות שעון', rect2:'מלבן כפול', round:'פינות מעוגלות', notch:'פינות קעורות', corners:'עיטורי פינות', stitch:'תפר מקווקו'}, ROUND = {ring2:1, dots:1, laurel:1, scallop:1, ticks:1};
+  function framePaths(id){
+    var out = [], TAU = Math.PI*2, i;
+    var line = function(){ out.push([].slice.call(arguments).map(function(p){ return {x:p[0], y:p[1]}; })); };
+    var curve = function(n, fn){ var a = []; for(var k=0;k<=n;k++){ var p = fn(k/n); a.push({x:p[0], y:p[1]}); } out.push(a); };
+    var polar = function(r,a){ return [600+r*Math.cos(a), 350+r*Math.sin(a)]; };
+    var arc = function(cx,cy,r,a0,a1){ curve(Math.max(8, Math.round(Math.abs(a1-a0)*r/6)), function(t){ var a = a0+(a1-a0)*t; return [cx+r*Math.cos(a), cy+r*Math.sin(a)]; }); };
+    var rect = function(x0,y0,x1,y1){ line([x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]); };
+    var rounded = function(x0,y0,x1,y1,r){
+      line([x0+r,y0],[x1-r,y0]); arc(x1-r,y0+r,r,-TAU/4,0); line([x1,y0+r],[x1,y1-r]); arc(x1-r,y1-r,r,0,TAU/4);
+      line([x1-r,y1],[x0+r,y1]); arc(x0+r,y1-r,r,TAU/4,TAU/2); line([x0,y1-r],[x0,y0+r]); arc(x0+r,y0+r,r,TAU/2,TAU*3/4);
+    };
+    if(id==='ring2'){ arc(600,350,258,0,TAU); arc(600,350,242,0,TAU); }
+    if(id==='dots'){ for(i=0;i<44;i++){ var c = polar(250, i*TAU/44); arc(c[0],c[1], i%2?3:7, 0, TAU); } }
+    if(id==='laurel'){
+      [1,-1].forEach(function(side){
+        var A = function(t){ return TAU/4 + side*(0.16 + t*2.5); }; // from the bottom up on each side
+        curve(60, function(t){ return polar(244, A(t)); });
+        for(var k=0;k<9;k++){
+          var a = A(.06+k*.105), tip = side*.17;
+          [[264,1],[224,-1]].forEach(function(l){
+            var p0 = polar(244,a), p1 = polar(l[0], a+tip);
+            var mx = (p0[0]+p1[0])/2, my = (p0[1]+p1[1])/2, dx = p1[0]-p0[0], dy = p1[1]-p0[1];
+            [.28,-.28].forEach(function(b){ curve(14, function(t){ var s = 4*t*(1-t)*b; return [p0[0]+(mx-p0[0])*2*t - dy*s, p0[1]+(my-p0[1])*2*t + dx*s]; }); });
+          });
+        }
+      });
+    }
+    if(id==='scallop'){ curve(720, function(t){ return polar(244+16*Math.abs(Math.sin(t*TAU*12)), t*TAU); }); arc(600,350,232,0,TAU); }
+    if(id==='ticks'){ for(i=0;i<60;i++){ var a = i*TAU/60; line(polar(262,a), polar(i%5?250:232,a)); } }
+    if(id==='rect2'){ rect(70,60,1130,640); rect(92,82,1108,618); }
+    if(id==='round'){ rounded(70,60,1130,640,70); rounded(90,80,1110,620,52); }
+    if(id==='notch'){
+      var x0=70,y0=60,x1=1130,y1=640,r=60;
+      line([x0+r,y0],[x1-r,y0]); arc(x1,y0,r,TAU/2,TAU/4); line([x1,y0+r],[x1,y1-r]); arc(x1,y1,r,TAU*3/4,TAU/2);
+      line([x1-r,y1],[x0+r,y1]); arc(x0,y1,r,0,-TAU/4); line([x0,y1-r],[x0,y0+r]); arc(x0,y0,r,TAU/4,0);
+      rect(148,100,1052,600);
+    }
+    if(id==='corners'){
+      [[70,60,1,1],[1130,60,-1,1],[1130,640,-1,-1],[70,640,1,-1]].forEach(function(c){
+        var x=c[0], y=c[1], sx=c[2], sy=c[3];
+        line([x,y+150*sy],[x,y],[x+190*sx,y]); line([x+22*sx,y+110*sy],[x+22*sx,y+22*sy],[x+140*sx,y+22*sy]);
+        var cx=x+52*sx, cy=y+52*sy; line([cx,cy-16],[cx+16,cy],[cx,cy+16],[cx-16,cy],[cx,cy-16]);
+      });
+    }
+    if(id==='stitch'){
+      rounded(64,54,1136,646,36);
+      for(i=100;i<1090;i+=42){ line([i,88],[i+24,88]); line([i,612],[i+24,612]); }
+      for(i=110;i<580;i+=42){ line([98,i],[98,i+24]); line([1102,i],[1102,i+24]); }
+    }
+    return out;
+  }
+  // Only frames that fit the surface can be picked: a square never goes on the round watch back.
+  function syncFrames(){
+    var back = surf()==='back', f = $('lzFrame');
+    $('lzRound').disabled = !back; $('lzSquare').disabled = back;
+    if(f.value && !!ROUND[f.value] !== back) f.value = '';
+  }
+
   function mask(){
     var m = mk(), x = m.getContext('2d', {willReadFrequently:true}), back = surf()==='back';
-    var maxW = back ? 450 : 1040, maxH = back ? 330 : 480;
+    var framed = !!$('lzFrame').value;
+    var maxW = back ? (framed?370:450) : (framed?860:1040), maxH = back ? (framed?270:330) : (framed?420:480);
     x.fillStyle = '#fff'; x.fillRect(0,0,W,H);
     if(image){
       var s = Math.min(maxW/image.width, maxH/image.height), w = image.width*s, h = image.height*s;
       x.drawImage(image, (W-w)/2, (H-h)/2, w, h);
     } else {
-      var words = engravedText.split(/\s+/), lines = [engravedText], size = back ? 150 : 300;
+      var words = engravedText.split(/\s+/), lines = [engravedText], size = back ? (framed?125:150) : (framed?250:300);
       if(back && words.length > 1 && engravedText.length > 9){ // two balanced lines on the round back
         var best = 1e9;
         for(var i=1;i<words.length;i++){ var a = words.slice(0,i).join(' '), b = words.slice(i).join(' '), len = Math.max(a.length,b.length); if(len<best){ best = len; lines = [a,b]; } }
@@ -92,6 +153,8 @@
 
   function start(){
     var v = mask(), mode = $('lzMode').value; jobs = [];
+    var frame = $('lzFrame').value;
+    if(frame) framePaths(frame).forEach(function(p){ jobs.push({p:p, w:2.4, s:1.6}); });
     if(mode !== 'line'){
       var flip = true;
       for(var y=2;y<H;y+=3){
@@ -190,12 +253,13 @@
     return Promise.race([p, new Promise(function(r){ setTimeout(r,1500); })]).catch(function(){});
   }
   var turn = 0;
-  function redo(){ var t = ++turn; drawPlate(); loadFont().then(function(){ if(t === turn){ start(); wake(); } }); }
+  function redo(){ var t = ++turn; syncFrames(); drawPlate(); loadFont().then(function(){ if(t === turn){ start(); wake(); } }); }
   $('lzForm').onsubmit = function(e){ e.preventDefault(); image = null; $('lzFile').value = ''; engravedText = $('lzText').value.trim() || 'HAY'; redo(); };
   $('lzClear').onclick = function(){ jobs = []; ji = 0; strokes = []; hot = []; image = null; engravedText = ''; $('lzFile').value = ''; bg.clearRect(0,0,W,H); wake(); };
   $('lzSurface').onchange = redo;
   $('lzMode').onchange = redo;
   $('lzFont').onchange = redo;
+  $('lzFrame').onchange = redo;
   $('lzFile').onchange = function(e){
     var f = e.target.files[0]; if(!f) return;
     var rd = new FileReader(); // data: URL, blob: images are blocked by the site's security policy
@@ -207,7 +271,7 @@
   $('lzChoose').onclick = function(){ $('lzSend').hidden = false; $('lzSend').scrollIntoView({behavior:'smooth', block:'nearest'}); $('lzName').focus({preventScroll:true}); };
 
   function designLink(){
-    var d = {s:surf(), m:$('lzMode').value, f:$('lzFont').value};
+    var d = {s:surf(), m:$('lzMode').value, f:$('lzFont').value, r:$('lzFrame').value};
     if(jobs.length && !image) d.t = engravedText;
     if(strokes.length) d.p = strokes.slice(0,60).map(function(s){ return s.filter(function(_,i){ return i%2===0 || i===s.length-1; }).slice(0,120); });
     return location.origin + location.pathname + '#d=' + encodeURIComponent(JSON.stringify(d));
@@ -227,8 +291,8 @@
     if(!jobs.length && !strokes.length){ say('אין עדיין חריטה. כתבו טקסט ולחצו "חרוט".', true); return; }
     sending = true; say('שולח...');
     var logo = !!image;
-    var details = 'איפה לחרוט: ' + SURF[surf()].he + '\nטקסט: ' + (logo ? 'לוגו שהלקוח העלה' : (jobs.length ? engravedText : 'ציור ביד חופשית')) +
-      '\nסגנון: ' + MODES[$('lzMode').value] + (logo ? '' : '\nגופן: ' + FONTS[$('lzFont').value].he + ' (' + FONTS[$('lzFont').value].n + ')') + (strokes.length ? '\nכולל ציור ביד חופשית' : '');
+    var details = 'איפה לחרוט: ' + SURF[surf()].he + '\nטקסט: ' + (logo ? 'לוגו שהלקוח העלה' : (engravedText || 'ללא טקסט')) +
+      '\nסגנון: ' + MODES[$('lzMode').value] + (logo ? '' : '\nגופן: ' + FONTS[$('lzFont').value].he + ' (' + FONTS[$('lzFont').value].n + ')') + '\nמסגרת: ' + (FRAMES[$('lzFrame').value] || 'ללא') + (strokes.length ? '\nכולל ציור ביד חופשית' : '');
     var build = function(file){
       var fd = new FormData();
       fd.append('access_key','95b8a106-1310-471e-be43-03182c258c41');
@@ -254,7 +318,8 @@
   // A link from the shop's e-mail rebuilds the customer's design
   var saved = null;
   try{ if(location.hash.indexOf('#d=')===0) saved = JSON.parse(decodeURIComponent(location.hash.slice(3))); }catch(e){}
-  if(saved){ if(SURF[saved.s]) $('lzSurface').value = saved.s; if(MODES[saved.m]) $('lzMode').value = saved.m; if(FONTS[saved.f]) $('lzFont').value = saved.f; }
+  if(saved){ if(SURF[saved.s]) $('lzSurface').value = saved.s; if(MODES[saved.m]) $('lzMode').value = saved.m; if(FONTS[saved.f]) $('lzFont').value = saved.f; if(FRAMES[saved.r]) $('lzFrame').value = saved.r; }
+  syncFrames();
   engravedText = saved ? String(saved.t || '').slice(0,40) : $('lzText').value;
   if(saved && engravedText) $('lzText').value = engravedText;
 
