@@ -226,7 +226,7 @@ document.querySelectorAll('form.newsletter').forEach(function(form){
 (function(){
   try{
     if(typeof WHATSAPP_NUMBER === 'undefined') return;
-    if(/(^|\/)(gifts|cart)(\.html)?$/.test(location.pathname)) return; // keep checkout/builder flows clear
+    if(!/(^|\/)contact(\.html)?\/?$/.test(location.pathname)) return; // shown on the contact page only
     var a = document.createElement('a');
     a.className = 'hay-wa';
     a.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('היי, אשמח לקבל פרטים נוספים');
