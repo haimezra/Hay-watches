@@ -7,11 +7,13 @@
   var mk = function(){ var c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
   var plate = mk(), burn = mk(), pg = plate.getContext('2d'), bg = burn.getContext('2d');
   var SURF = {
-    back:    {he:'אחורה של השעון (גב הקייס)', cols:['#8d949d','#c9ced5','#767d86'], char:'rgba(38,42,48,.92)', halo:'rgba(30,34,40,.16)', smoke:'190,195,205'},
+    back:    {he:'שעון (גב הקייס)', cols:['#8d949d','#c9ced5','#767d86'], char:'rgba(38,42,48,.92)', halo:'rgba(30,34,40,.16)', smoke:'190,195,205'},
     metal:   {he:'מתכת שחורה', cols:['#1c2026','#2b3038','#15181d'], char:'rgba(225,232,238,.93)', halo:'rgba(180,195,210,.12)', smoke:'150,160,175'},
     leather: {he:'עור', cols:['#8a5230','#6d3d22','#7c482a'], char:'rgba(35,16,8,.92)', halo:'rgba(60,28,12,.25)', smoke:'185,170,160'}
   };
-  var MODES = {both:'מתאר ומילוי', line:'מתאר בלבד', fill:'מילוי בסריקה'};
+  var MODES = {both:'מתאר ומילוי', line:'מתאר בלבד'};
+  var FONTS = {secular:{n:'Secular One', w:400, he:'קלאסי עבה'}, varela:{n:'Varela Round', w:400, he:'מעוגל'}, fredoka:{n:'Fredoka', w:600, he:'מעוגל רך'}, mplus:{n:'M PLUS Rounded 1c', w:700, he:'מעוגל מודגש'}, playpen:{n:'Playpen Sans Hebrew', w:600, he:'כתב יד מעוגל'}, rubik:{n:'Rubik', w:600, he:'מודרני'}, frank:{n:'Frank Ruhl Libre', w:700, he:'קלאסי עם תגים'}, suez:{n:'Suez One', w:400, he:'יוקרתי'}, amatic:{n:'Amatic SC', w:700, he:'כתב יד דק'}, karantina:{n:'Karantina', w:700, he:'גבוה וצר'}};
+  var SPEED = 2.2, BEAM = '255,50,40'; // fixed: half of the old speed range, red beam
   var mat = SURF.back, jobs = [], ji = 0, pos = {x:W-100, y:120}, on = false, hot = [], sparks = [], smoke = [], image = null, drag = null, strokes = [], engravedText = '';
   var R = function(a,b){ return a + Math.random()*(b-a); };
   var surf = function(){ return $('lzSurface').value; };
@@ -52,7 +54,8 @@
         for(var i=1;i<words.length;i++){ var a = words.slice(0,i).join(' '), b = words.slice(i).join(' '), len = Math.max(a.length,b.length); if(len<best){ best = len; lines = [a,b]; } }
       }
       x.direction = 'rtl'; x.textAlign = 'center'; x.textBaseline = 'middle';
-      var font = function(){ x.font = size+'px "Secular One", Rubik, sans-serif'; };
+      var f = FONTS[$('lzFont').value];
+      var font = function(){ x.font = f.w+' '+size+'px "'+f.n+'", Rubik, sans-serif'; };
       var wide = function(){ return Math.max.apply(null, lines.map(function(l){ return x.measureText(l).width; })); };
       font();
       while(wide() > maxW && size > 30){ size -= 4; font(); }
@@ -100,13 +103,13 @@
         flip = !flip;
       }
     }
-    if(mode !== 'fill') contours(v).forEach(function(p){ jobs.push({p:p, w:2.6, s:1}); });
+    if(mode !== 'fill') contours(v).forEach(function(p){ jobs.push({p:p, w:1.8, s:1}); });
     ji = 0; jobs.forEach(function(j){ j.i = 0; }); bg.clearRect(0,0,W,H); hot = []; strokes = [];
   }
 
   function etch(a,b,w,now){
     bg.lineCap = 'round';
-    [[mat.halo,w*3],[mat.char,w]].forEach(function(c){ bg.strokeStyle = c[0]; bg.lineWidth = c[1]; bg.beginPath(); bg.moveTo(a.x,a.y); bg.lineTo(b.x,b.y); bg.stroke(); });
+    [[mat.halo,w*1.8],[mat.char,w]].forEach(function(c){ bg.strokeStyle = c[0]; bg.lineWidth = c[1]; bg.beginPath(); bg.moveTo(a.x,a.y); bg.lineTo(b.x,b.y); bg.stroke(); });
     hot.push({a:a,b:b,w:w,t:now});
     if(Math.random()<.5 && sparks.length<150) sparks.push({x:b.x,y:b.y,vx:R(-260,260),vy:R(-330,80),life:R(.2,.7)});
     if(Math.random()<.1 && smoke.length<60) smoke.push({x:b.x,y:b.y,vx:R(-12,22),vy:R(-60,-25),r:R(4,9),life:1});
@@ -124,27 +127,29 @@
     }
   }
 
+  // Laser sound is always on; browsers only allow audio after the visitor's first touch or click.
   var ac, gain;
-  $('lzSound').onclick = function(){
+  function sound(){
+    var A = window.AudioContext || window.webkitAudioContext; if(!A) return;
     if(!ac){
-      ac = new (window.AudioContext || window.webkitAudioContext)();
+      ac = new A();
       var buf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), ch = buf.getChannelData(0);
       for(var i=0;i<ch.length;i++) ch[i] = (Math.random()*2-1)*(Math.random()<.02?1:.18);
       var src = ac.createBufferSource(), fl = ac.createBiquadFilter(); src.buffer = buf; src.loop = true; fl.type = 'highpass'; fl.frequency.value = 2200;
       gain = ac.createGain(); gain.gain.value = 0; src.connect(fl); fl.connect(gain); gain.connect(ac.destination); src.start();
     }
-    var b = $('lzSound'), want = b.getAttribute('aria-pressed') !== 'true'; ac.resume();
-    b.setAttribute('aria-pressed', want); b.textContent = 'צליל: ' + (want?'פועל':'כבוי');
-  };
+    if(ac.state === 'suspended') ac.resume();
+  }
+  ['pointerdown','click','keydown'].forEach(function(t){ $('design').addEventListener(t, sound, true); });
 
   function glow(x,y,r,color){ var gr = g.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,color); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x-r,y-r,r*2,r*2); }
   var last = performance.now(), visible = true, running = false;
   function frame(now){
     if(!visible){ running = false; if(gain) gain.gain.value = 0; return; }
     var dt = Math.max(0, Math.min(.05, (now-last)/1000)); last = now;
-    if(drag) on = true; else step(520*$('lzSpeed').value*dt, now);
-    if(gain) gain.gain.setTargetAtTime(on && $('lzSound').getAttribute('aria-pressed')==='true' ? .25 : 0, ac.currentTime, .02);
-    var col = $('lzBeam').value;
+    if(drag) on = true; else step(520*SPEED*dt, now);
+    if(gain) gain.gain.setTargetAtTime(on ? .25 : 0, ac.currentTime, .02);
+    var col = BEAM;
     g.globalCompositeOperation = 'source-over'; g.drawImage(plate,0,0); g.drawImage(burn,0,0);
     g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
     hot = hot.filter(function(h){ return now-h.t<900; });
@@ -179,11 +184,18 @@
   };
   cv.onpointerup = cv.onpointercancel = function(){ drag = null; };
 
-  function redo(){ drawPlate(); start(); wake(); }
+  function loadFont(){
+    var f = FONTS[$('lzFont').value];
+    var p = document.fonts && document.fonts.load ? document.fonts.load(f.w+' 100px "'+f.n+'"', engravedText || 'שלום') : Promise.resolve();
+    return Promise.race([p, new Promise(function(r){ setTimeout(r,1500); })]).catch(function(){});
+  }
+  var turn = 0;
+  function redo(){ var t = ++turn; drawPlate(); loadFont().then(function(){ if(t === turn){ start(); wake(); } }); }
   $('lzForm').onsubmit = function(e){ e.preventDefault(); image = null; $('lzFile').value = ''; engravedText = $('lzText').value.trim() || 'HAY'; redo(); };
   $('lzClear').onclick = function(){ jobs = []; ji = 0; strokes = []; hot = []; image = null; engravedText = ''; $('lzFile').value = ''; bg.clearRect(0,0,W,H); wake(); };
   $('lzSurface').onchange = redo;
   $('lzMode').onchange = redo;
+  $('lzFont').onchange = redo;
   $('lzFile').onchange = function(e){
     var f = e.target.files[0]; if(!f) return;
     var rd = new FileReader(); // data: URL, blob: images are blocked by the site's security policy
@@ -195,7 +207,7 @@
   $('lzChoose').onclick = function(){ $('lzSend').hidden = false; $('lzSend').scrollIntoView({behavior:'smooth', block:'nearest'}); $('lzName').focus({preventScroll:true}); };
 
   function designLink(){
-    var d = {s:surf(), m:$('lzMode').value};
+    var d = {s:surf(), m:$('lzMode').value, f:$('lzFont').value};
     if(jobs.length && !image) d.t = engravedText;
     if(strokes.length) d.p = strokes.slice(0,60).map(function(s){ return s.filter(function(_,i){ return i%2===0 || i===s.length-1; }).slice(0,120); });
     return location.origin + location.pathname + '#d=' + encodeURIComponent(JSON.stringify(d));
@@ -216,7 +228,7 @@
     sending = true; say('שולח...');
     var logo = !!image;
     var details = 'איפה לחרוט: ' + SURF[surf()].he + '\nטקסט: ' + (logo ? 'לוגו שהלקוח העלה' : (jobs.length ? engravedText : 'ציור ביד חופשית')) +
-      '\nסגנון: ' + MODES[$('lzMode').value] + (strokes.length ? '\nכולל ציור ביד חופשית' : '');
+      '\nסגנון: ' + MODES[$('lzMode').value] + (logo ? '' : '\nגופן: ' + FONTS[$('lzFont').value].he + ' (' + FONTS[$('lzFont').value].n + ')') + (strokes.length ? '\nכולל ציור ביד חופשית' : '');
     var build = function(file){
       var fd = new FormData();
       fd.append('access_key','95b8a106-1310-471e-be43-03182c258c41');
@@ -242,13 +254,12 @@
   // A link from the shop's e-mail rebuilds the customer's design
   var saved = null;
   try{ if(location.hash.indexOf('#d=')===0) saved = JSON.parse(decodeURIComponent(location.hash.slice(3))); }catch(e){}
-  if(saved){ if(SURF[saved.s]) $('lzSurface').value = saved.s; if(MODES[saved.m]) $('lzMode').value = saved.m; }
+  if(saved){ if(SURF[saved.s]) $('lzSurface').value = saved.s; if(MODES[saved.m]) $('lzMode').value = saved.m; if(FONTS[saved.f]) $('lzFont').value = saved.f; }
   engravedText = saved ? String(saved.t || '').slice(0,40) : $('lzText').value;
   if(saved && engravedText) $('lzText').value = engravedText;
 
   drawPlate();
-  var font = document.fonts && document.fonts.load ? document.fonts.load('100px "Secular One"','שלום') : Promise.resolve();
-  Promise.race([font, new Promise(function(r){ setTimeout(r,1500); })]).catch(function(){}).then(function(){
+  loadFont().then(function(){
     if(!saved || engravedText) start();
     if(saved && Array.isArray(saved.p)){
       step(1e9, performance.now());
