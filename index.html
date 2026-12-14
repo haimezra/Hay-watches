@@ -1094,12 +1094,18 @@ fetch(box.dataset.src,{method:'HEAD'}).then(function(r){
       fd.append('name', name); fd.append('phone', phone);
       fd.append('סוג פנייה', f.kind.value); fd.append('פרטי השעון', watch);
       if(img) fd.append('attachment', img);
-      try{
-        const r = await fetch('https://api.web3forms.com/submit', {method:'POST', body:fd});
-        const j = await r.json();
-        if(j.success){ f.reset(); fn.innerHTML = '<span class="he-txt">צירוף תמונה של השעון</span><span class="en-txt">Attach a photo of the watch</span>'; say('ok','תודה! קיבלנו את הפרטים ונחזור אליכם בהקדם.','Thank you! We received your details and will be in touch shortly.'); }
-        else say('err','השליחה נכשלה. נסו שוב או פנו אלינו בטלפון.','Sending failed. Please try again or call us.');
-      }catch(err){ say('err','השליחה נכשלה. נסו שוב או פנו אלינו בטלפון.','Sending failed. Please try again or call us.'); }
+      const post = async()=>{ try{ return (await (await fetch('https://api.web3forms.com/submit', {method:'POST', body:fd})).json()).success === true; }catch(err){ return false; } };
+      let ok = await post(), noPhoto = false;
+      if(!ok && img){ // the form plan may reject files: send the details without the photo
+        fd.delete('attachment'); fd.append('תמונה','הלקוח צירף תמונה שלא נשלחה. יש לבקש אותה בוואטסאפ.');
+        ok = noPhoto = await post();
+      }
+      if(ok){
+        f.reset(); fn.innerHTML = '<span class="he-txt">צירוף תמונה של השעון</span><span class="en-txt">Attach a photo of the watch</span>';
+        if(noPhoto) say('ok','הפרטים נשלחו, אבל התמונה לא. שלחו אותה בוואטסאפ למספר 08-9944449.','Your details were sent, but not the photo. Please WhatsApp it to 08-9944449.');
+        else say('ok','תודה! קיבלנו את הפרטים ונחזור אליכם בהקדם.','Thank you! We received your details and will be in touch shortly.');
+      }
+      else say('err','השליחה נכשלה. נסו שוב או פנו אלינו בטלפון.','Sending failed. Please try again or call us.');
       btn.disabled = false;
     });
   })();
