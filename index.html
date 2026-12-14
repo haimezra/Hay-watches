@@ -265,6 +265,7 @@
   .cat:hover h3::after{ opacity:1; transform:none; }
 
   /* ---- products (prod-grid) ---- */
+  @media (max-width:1100px){ html body .prod-grid > .prod-card.wide-only{ display:none !important; } }
   .prod-card{ background: var(--card2) !important; border:1px solid var(--line) !important; border-radius:2px !important; overflow:hidden; transition: border-color .3s ease; }
   .prod-card:hover{ border-color: var(--purple-soft) !important; }
   .prod-img{ position:relative; overflow:hidden; }
@@ -1055,6 +1056,12 @@ fetch(box.dataset.src,{method:'HEAD'}).then(function(r){
   }
   const prodGrid = document.getElementById('prodGrid');
   PRODUCTS.filter(p=>p.featured).forEach(p=>prodGrid.insertAdjacentHTML('beforeend', prodCardHtml(p)));
+  /* Wide screens only: one more watch on each side so the row of featured pieces is full (hidden below 1101px) */
+  ['women-9','men-21'].forEach((id,i)=>{
+    const p = PRODUCTS.find(x=>x.id===id);
+    if(!p || p.featured || p.available!==true) return; // in-stock only
+    prodGrid.insertAdjacentHTML(i ? 'beforeend' : 'afterbegin', prodCardHtml(p).replace('class="prod-card"','class="prod-card wide-only"'));
+  });
 
   /* ---- Magazine: stacked editorial list ---- */
   (function(){
