@@ -454,8 +454,10 @@ html body .guide-cta a:hover{
 #engrave .eng-vid{ width:300px; max-width:100%; height:150px; border-radius:12px; overflow:hidden; border:1px solid rgba(155,110,243,.25); background:#000; }
 #engrave .eng-vid[hidden]{ display:none; }
 #engrave .eng-vid video{ width:100%; height:100%; object-fit:cover; display:block; }
+#engrave .eng-live{ display:block; margin:0 auto 14px; }
+#engrave .eng-live canvas{ width:100%; height:100%; display:block; }
 #engrave .eng-more{ text-decoration:none; }
-@media (max-width:640px){ #engrave .eng-ph{ width:calc(50% - 7px); height:auto; aspect-ratio:1/1; } #engrave .eng-vid{ width:100%; height:auto; aspect-ratio:16/7; } #engrave .eng-head p{ font-size:1.15rem; } }
+@media (max-width:640px){ #engrave .eng-ph{ width:calc(50% - 7px); height:auto; aspect-ratio:1/1; } #engrave .eng-vid{ width:100%; height:auto; aspect-ratio:16/7; } #engrave .eng-live{ width:calc(50% - 7px); } #engrave .eng-head p{ font-size:1.15rem; } }
 
 /* Engraving button: laser sweep */
 html body #engrave .eng-more{ position:relative; overflow:hidden !important; }

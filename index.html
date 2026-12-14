@@ -563,7 +563,7 @@ html body #policy .wrap{ max-width:1000px !important; }
 }
 </style>
 <link rel="stylesheet" href="premium.css?v=202612031600">
-<link rel="stylesheet" href="finish.css?v=202612131800">
+<link rel="stylesheet" href="finish.css?v=202612140600">
 </head>
 <body>
 
@@ -803,6 +803,7 @@ html body #policy .wrap{ max-width:1000px !important; }
       <h2><span class="he-txt">חריטה בלייזר, לפי בחירתכם</span><span class="en-txt">Laser engraving, your way</span></h2>
       <p><span class="he-txt">על מתכת, שעונים ומוצרים שתבחרו. שם, תאריך, משפט או לוגו, בדיוק כמו שדמיינתם.</span><span class="en-txt">On metal, watches and products of your choice. A name, a date, a line or a logo, exactly as you imagined.</span></p>
     </div>
+    <a class="eng-ph eng-live" href="/engraving" aria-label="הדמיית חריטת לייזר של הלוגו על גב שעון"><canvas id="engLaser" width="600" height="600"></canvas></a>
     <div class="eng-media">
       <figure class="eng-ph"><img src="images/engraving/hay-caseback.webp" alt="חריטת לוגו HAY Watches על גב שעון" loading="lazy" width="240" height="240"></figure>
       <figure class="eng-ph"><img src="images/engraving/heart-caseback.webp" alt="חריטה אישית בצורת לב על גב שעון" loading="lazy" width="240" height="240"></figure>
@@ -820,6 +821,8 @@ fetch(box.dataset.src,{method:'HEAD'}).then(function(r){
   var s=document.createElement('source');s.src=box.dataset.src;s.type='video/mp4';v.appendChild(s);box.appendChild(v);box.hidden=false;
 }).catch(function(){});})();
 </script>
+
+<script src="engraving-tile.js?v=202612140600"></script>
 
 <!-- Style Gallery -->
 <section id="style">
