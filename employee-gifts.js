@@ -100,8 +100,10 @@
     var text='בקשת הצעת מחיר: מתנות לעובדים\n'+$('egSum').innerText.replace(/\n+/g,'\n')+'\nאריזת מתנה: '+($('egBox').checked?'כן':'לא')+
       '\nתאריך נדרש: '+($('egDate').value||'לא צוין')+'\nהערות: '+($('egNote').value||'אין');
     sending=true;$('egSend').disabled=true;msg.textContent='שולח...';
-    fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,phone:phone,email:email,message:text,website:$('egWebsite').value})})
-      .then(function(r){if(!r.ok)throw new Error();msg.textContent='הבקשה נשלחה. נחזור אליכם עם הצעת מחיר בהקדם.';form.reset();fillWatches();renderColors();summary();})
+    var fd=new FormData();fd.append('access_key','95b8a106-1310-471e-be43-03182c258c41');fd.append('subject','בקשת הצעת מחיר: מתנות לעובדים, '+name);fd.append('from_name','HAY Watches');
+    fd.append('name',name);fd.append('phone',phone||'לא צוין');if(email)fd.append('email',email);fd.append('message',text);
+    (($('egWebsite').value)?Promise.resolve({ok:true,json:function(){return {success:true}}}):fetch('https://api.web3forms.com/submit',{method:'POST',body:fd}))
+      .then(function(r){return r.json()}).then(function(j){if(!j.success)throw new Error();msg.textContent='הבקשה נשלחה. נחזור אליכם עם הצעת מחיר בהקדם.';form.reset();fillWatches();renderColors();summary();})
       .catch(function(){msg.textContent='השליחה נכשלה. אפשר להתקשר ל-08-9944449 או לכתוב ל-info@haywatches.co.il.';msg.style.color='#e0a0a0';})
       .then(function(){sending=false;$('egSend').disabled=false});
   });

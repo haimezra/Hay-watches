@@ -307,21 +307,19 @@
       }
       btn.disabled = true;
       try{
-        const r = await fetch('/api/contact', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: 'הרשמה לניוזלטר (' + (catKey === 'men' ? 'שעוני גברים' : 'שעוני נשים') + ')',
-            email: email,
-            message: 'בקשה להרשמה לעדכוני מלאי: ' + email +
+        const fd = new FormData();
+        fd.append('access_key', '95b8a106-1310-471e-be43-03182c258c41');
+        fd.append('subject', 'הרשמה לניוזלטר (' + (catKey === 'men' ? 'שעוני גברים' : 'שעוני נשים') + ')');
+        fd.append('from_name', 'HAY Watches');
+        fd.append('email', email);
+        fd.append('message', 'בקשה להרשמה לעדכוני מלאי: ' + email +
               '\nהסכמה מפורשת לקבלת דיוור פרסומי: כן' +
               '\nמועד ההסכמה: ' + new Date().toISOString() + ' (שעון ישראל: ' + new Date().toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' }) + ')' +
               '\nעמוד ההרשמה: ' + location.href +
-              '\nנוסח ההסכמה שהוצג: ' + CAT_CONSENT_TEXT
-          })
-        });
+              '\nנוסח ההסכמה שהוצג: ' + CAT_CONSENT_TEXT);
+        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
         const d = await r.json().catch(() => ({}));
-        if(!r.ok || !d.ok) throw new Error('fail');
+        if(!r.ok || !d.success) throw new Error('fail');
         form.style.display = 'none';
         document.querySelector('.cat-newsletter-consent').style.display = 'none';
         msg.textContent = 'נרשמת בהצלחה, תודה!';
