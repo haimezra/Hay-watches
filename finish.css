@@ -475,3 +475,10 @@ html body #engrave .eng-more{ position:relative; overflow:hidden !important; }
 @keyframes engBurn{ 0%,10%{ opacity:0 } 40%,70%{ opacity:.9 } 100%{ opacity:0 } }
 #engrave .eng-more:hover .eng-beam{ animation-duration:1.6s; }
 @media (prefers-reduced-motion:reduce){ #engrave .eng-beam{ animation:none; opacity:0 } #engrave .eng-more::after{ animation:none; opacity:.8 } }
+
+/* ---------- accessibility polish ---------- */
+.sr-only{ position:absolute !important; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+/* bigger touch area without changing the layout */
+html body #mobileMenuBtn, html body .icon-btn, html body .hs-dot{ position:relative; }
+html body #mobileMenuBtn::after, html body .icon-btn::after, html body .hs-dot::after{ content:""; position:absolute; inset:-11px -9px; }
+html body input[type=checkbox][type=checkbox][type=checkbox]{ width:24px !important; height:24px !important; min-width:24px; }
