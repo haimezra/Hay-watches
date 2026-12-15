@@ -486,3 +486,12 @@ html body input[type=checkbox][type=checkbox][type=checkbox]{ width:24px !import
 /* design polish: stronger legibility scrim under category tile titles */
 html body .cat::before{ background: linear-gradient(180deg, transparent 25%, rgba(10,10,16,.55) 60%, rgba(10,10,16,.92) 100%) !important; }
 html body .cat h3{ text-shadow: 0 1px 14px rgba(10,10,16,.95), 0 0 2px rgba(10,10,16,.8); }
+
+/* ---------- white professional product stage ---------- */
+html body .prod-img, html body .pd-img, html body .pd-thumb, html body .cart-img, html body .ci-img{
+  background:#fff !important;
+}
+html body .prod-img{ box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 18px 40px -26px rgba(0,0,0,.6) !important; }
+html body .prod-card:hover .prod-img{ box-shadow:0 0 0 1px rgba(167,135,245,.55), 0 30px 60px -34px rgba(124,77,255,.55) !important; }
+html body .pd-img{ border-color:rgba(255,255,255,.1) !important; }
+html body .pd-thumb{ opacity:.85; }
