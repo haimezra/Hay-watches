@@ -82,7 +82,7 @@
     var m = mk(), x = m.getContext('2d'), w = 360, h = w*logo.height/logo.width;
     x.drawImage(logo, (S-w)/2, (S-h)/2, w, h);
     var d = x.getImageData(0,0,S,S).data, flip = false;
-    // Only the lettering is engraved (the faint "HE" behind it stays under the threshold). The fine script is
+    // Only the lettering is engraved (the logo has no background letters). The fine script is
     // thickened so it reads at small size; the small caption below it is left as is.
     var solid = function(px,py){ return px>=0 && px<S && py>=0 && py<S && d[(py*S+px)*4+3] > (py < (S-h)/2 + h*.63 ? 110 : 45); }; // the thin caption needs a lower cut-off
     var caption = (S-h)/2 + h*.63;
@@ -98,7 +98,7 @@
     }
     if(still){ cut(1e9); g.drawImage(burn,0,0); } else wake();
   };
-  logo.src = 'assets/logo.png';
+  logo.src = 'assets/logo.png?v=202612150750';
 
   if('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; wake(); }, {threshold:.2}).observe(cv);
   else { visible = true; wake(); }
