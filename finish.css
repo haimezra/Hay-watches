@@ -482,3 +482,7 @@ html body #engrave .eng-more{ position:relative; overflow:hidden !important; }
 html body #mobileMenuBtn, html body .icon-btn, html body .hs-dot{ position:relative; }
 html body #mobileMenuBtn::after, html body .icon-btn::after, html body .hs-dot::after{ content:""; position:absolute; inset:-11px -9px; }
 html body input[type=checkbox][type=checkbox][type=checkbox]{ width:24px !important; height:24px !important; min-width:24px; }
+
+/* design polish: stronger legibility scrim under category tile titles */
+html body .cat::before{ background: linear-gradient(180deg, transparent 25%, rgba(10,10,16,.55) 60%, rgba(10,10,16,.92) 100%) !important; }
+html body .cat h3{ text-shadow: 0 1px 14px rgba(10,10,16,.95), 0 0 2px rgba(10,10,16,.8); }
