@@ -66,6 +66,10 @@
   ],
   "rewrites": [
     {
+      "source": "/((?!maintenance\\.html$|assets/|images/|favicon|apple-touch-icon).*)",
+      "destination": "/maintenance.html"
+    },
+    {
       "source": "/men",
       "destination": "/api/category?cat=men"
     },
