@@ -22,7 +22,6 @@
     'women-1': { cs:'#cfd2d8', dial:'#efece4', band:'#b3142b', mk:'#3a3a44', hand:'#2a2a33' },
     'women-2': { cs:'#cfd2d8', dial:'#7a1f35', band:'#5a1426', mk:'#f1e6ea' },
     'women-3': { cs:'#c7a85a', dial:'#ece7dc', band:'#3a2a22', mk:'#5a4a22', hand:'#2b2410', shape:'rect' },
-    'women-4': { cs:'#cfd2d8', dial:'#e8e1e4', kind:'bracelet', mk:'#8a6c75', hand:'#6a5058' },
     'women-5': { cs:'#d9a38c', dial:'#d7a088', kind:'bracelet', mk:'#7a4a3a', hand:'#5a3326' },
     'women-7': { cs:'#cfd2d8', dial:'#f2f2f4', band:'#121216', mk:'#1a1a22', hand:'#1a1a22', shape:'rect' }
   };

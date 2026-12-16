@@ -99,10 +99,6 @@ const PRODUCTS = [
     img:"images/products/men-22-front.webp?v=202612151510", imgs:["images/products/men-22-front.webp?v=202612151510"],
     dHe:"חדש · שעון Roberto Marino לגברים, דגם RM2702 · מארז מלבני מפלדת אל-חלד בציפוי זהב · לוח לבן עם ספרות רומיות שחורות ומחוגים בגוון זהב · רצועת עור חומה בהטבעת דמוי תנין · גב מארז מפלדת אל-חלד · עמיד במים עד 30 מטר (3ATM), מתאים להתזות ולא לשחייה · מק״ט HAY-1037",
     dEn:"Brand new · Roberto Marino men's watch, model RM2702 · Rectangular gold-plated stainless steel case · White dial with black Roman numerals and gold-tone hands · Brown croc-embossed leather strap · Stainless steel caseback · Water resistant to 30m (3ATM): suitable for splashes, not for swimming · SKU HAY-1037" },
-  { id:"men-23", sku:"HAY-1038", cat:"men", brand:"Seiko", name:{he:"Seiko 5 Sports אוטומטי, לוח כתום", en:"Seiko 5 Sports Automatic, Orange Dial"}, price:700, cond:"new", available:true,
-    img:"images/products/men-23-front.webp?v=202612151510", imgs:["images/products/men-23-front.webp?v=202612151510","images/products/men-23-back.webp?v=202612151510"],
-    dHe:"חדש · שעון Seiko 5 Sports אוטומטי לגברים, דגם SRPD59 · תנועה אוטומטית (קליבר 4R36), ללא סוללה · לוח כתום עם חישוק מסתובב שחור וזהב · חלון יום ותאריך · גב שקוף שחושף את התנועה · צמיד פלדת אל-חלד עם אבזם פריסה · עמיד במים עד 100 מטר (10 בר) · מק״ט HAY-1038",
-    dEn:"Brand new · Seiko 5 Sports automatic men's watch, model SRPD59 · Automatic movement (caliber 4R36), no battery needed · Orange dial with black and gold rotating bezel · Day and date window · See-through caseback showing the movement · Stainless steel bracelet with deployment clasp · Water resistant to 100m (10 bar) · SKU HAY-1038" },
 
   // ---- Women's Watches ----
   { id:"women-1", sku:"HAY-1014", cat:"women", brand:"Tissot", name:{he:"Tissot בליסימה סמול ליידי", en:"Tissot Bellissima Small Lady"}, price:1200, cond:"used",
@@ -120,11 +116,6 @@ const PRODUCTS = [
     imgs:["images/products/women-3-1.webp?v=202612151510","images/products/women-3-2.webp?v=202612151510"],
     dHe:"יד שנייה · מצב מעולה (Near Mint) · שעון וינטג׳ מסדרת Tissot A282 · קוטר 23 מ״מ · מארז מלבני מצופה זהב · לוח לבן עם אינדקסים רומיים · תת-חוגה שניות קטנה · תנועת קוורץ שוויצרית · רצועת עור חום מקורית בגימור קרוקודיל · פריט אספנות קלאסי מתקופת שנות ה-80 · מק״ט HAY-1016",
     dEn:"Pre-owned · Near Mint condition · Vintage Tissot A282 series · 23mm gold-plated rectangular case · White dial with Roman numerals · Small seconds sub-dial · Swiss quartz movement · Original brown crocodile-embossed leather strap · Classic 1980s collector's piece · SKU HAY-1016" },
-  { id:"women-4", sku:"HAY-1017", cat:"women", brand:"Tissot", featured:true, name:{he:"Tissot PRX קוורץ 25 מ״מ פנינת-אם", en:"Tissot PRX Quartz 25mm Mother of Pearl"}, price:1000, cond:"used",
-    img:"images/products/women-4-1.webp?v=202612151510",
-    imgs:["images/products/women-4-1.webp?v=202612151510","images/products/women-4-2.webp?v=202612151510","images/products/women-4-3.webp?v=202612151510"],
-    dHe:"יד שנייה · מק״ט T137.010.21.111.00 · קוטר 25 מ״מ · מארז פלדת אל-חלד 316L עם לינטה מצופה זהב ורוד (PVD) · לוח פנינת-אם ייחודי עם אינדקסים ורוד-זהב · זכוכית ספיר אנטי-רפלקטיבית · תנועת קוורץ שוויצרית · צמיד פלדה מקורי · עמיד למים עד 100 מ׳ · עיצוב וינטג׳-מודרני בהשראת שנות ה-70 · מק״ט HAY-1017",
-    dEn:"Pre-owned · Ref. T137.010.21.111.00 · 25mm case · 316L stainless steel case with rose gold PVD coated bezel · Distinctive mother-of-pearl dial with rose gold indices · Antireflective sapphire crystal · Swiss quartz movement · Original steel bracelet · 100m water resistant · 70's-inspired modern-vintage design · SKU HAY-1017" },
   { id:"women-5", sku:"HAY-1018", cat:"women", brand:"Burberry", name:{he:"Burberry The City זהב ורוד", en:"Burberry The City Rose Gold"}, price:1000, cond:"new", available:true,
     img:"images/products/women-5-1.webp?v=202612151510",
     imgs:["images/products/women-5-1.webp?v=202612151510","images/products/women-5-2.webp?v=202612151510","images/products/women-5-3.webp?v=202612151510"],
