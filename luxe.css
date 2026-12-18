@@ -3,7 +3,7 @@
    Palette stays HAY violet. Loaded last so it wins.
    ============================================================ */
 :root{
-  --lx-serif:"Frank Ruhl Libre","Times New Roman",serif;
+  --lx-serif:"Rubik","Heebo","Assistant",sans-serif;
   --lx-acc:#9B7FC7; --lx-acc-d:#6E4FA3; --lx-line:rgba(155,127,199,.55);
 }
 html body{ font-family:"Assistant","Heebo",sans-serif; }
@@ -106,3 +106,34 @@ html body .lx-hero .lx-copy-main{ gap:18px; }
 html body .lx-hero .lx-copy-main .hero-logo-main{ width:clamp(170px,46vw,300px) !important; height:auto !important; margin:0 auto 6px !important; opacity:1 !important; }
 html body .lx-hero .lx-slide .hero-video-overlay{ display:none; }
 html body .prod-body::before{ background:var(--lx-acc) !important; }
+
+/* ================= sub-pages ================= */
+html body .hero-logo-main{ display:none !important; }
+html body .lx-copy-main .hero-logo-main{ display:block !important; }
+html body .cat-hero{ min-height:0 !important; padding-block:clamp(36px,7vw,84px) clamp(28px,5vw,56px) !important; }
+html body .cat-hero h1, html body h1, html body .pd-info h1{ font-family:var(--lx-serif) !important; font-weight:400 !important; letter-spacing:.01em; }
+html body .cat-hero h1{ font-size:clamp(2rem,7vw,3.2rem) !important; }
+html body #productsSection > .wrap{ display:flex; flex-direction:column; }
+html body #productsSection #catNotice{ order:10; margin-top:clamp(40px,7vw,72px); }
+html body #productsSection .prod-grid{ order:2; } html body #productsSection .cat-filters{ order:1; }
+html body .cat-chip{ border-radius:0 !important; letter-spacing:.08em; }
+html body .cat-sort{ border-radius:0 !important; }
+/* square, letter-spaced buttons everywhere */
+html body .btn, html body button.btn, html body a.btn, html body .add-cart, html body .pd-info .btn, html body .checkout-btn, html body .newsletter button, html body button[type=submit]:not(.lx-x){ border-radius:0 !important; letter-spacing:.14em; }
+html body .btn.solid, html body .buy-now, html body .pd-info .btn.solid{ background:var(--lx-acc-d) !important; border-color:var(--lx-acc-d) !important; color:#fff !important; }
+html body .btn:not(.solid), html body .add-cart:not(.buy-now){ background:transparent !important; border:1px solid var(--lx-line) !important; color:var(--lx-acc) !important; }
+html body .btn:not(.solid):hover, html body .add-cart:not(.buy-now):hover{ background:rgba(110,79,163,.28) !important; color:#fff !important; }
+/* product page */
+html body .pd-img{ border-radius:0 !important; }
+html body .pd-thumb{ border-radius:0 !important; }
+html body .pd-info .pd-price, html body .pd-price{ font-family:var(--lx-serif); font-weight:400; letter-spacing:.03em; }
+html body .section-head h2, html body h2{ font-family:var(--lx-serif); font-weight:400; }
+
+/* rounded, professional headings (Rubik) */
+html body .cat h3{ font-weight:400 !important; letter-spacing:.02em !important; font-size:clamp(1.1rem,4.2vw,1.5rem) !important; text-shadow:0 2px 16px rgba(8,6,16,.9); }
+html body .lx-hero .lx-h{ font-weight:400 !important; letter-spacing:0 !important; }
+html body .prod-body h4{ font-weight:400 !important; letter-spacing:.01em; }
+html body footer h5{ font-weight:500 !important; letter-spacing:.14em !important; }
+html body .cat{ aspect-ratio:4/5 !important; height:auto !important; position:relative !important; overflow:hidden !important; }
+html body .cat > img, html body .cat > video, html body .cat .cat-bg-video{ position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; max-height:none !important; object-fit:cover !important; }
+html body .cat h3{ position:absolute !important; inset-inline:0 !important; bottom:20px !important; margin:0 !important; padding:0 10px; }
