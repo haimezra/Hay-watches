@@ -565,6 +565,8 @@ html body #policy .wrap{ max-width:1000px !important; }
 </style>
 <link rel="stylesheet" href="premium.css?v=202612031600">
 <link rel="stylesheet" href="finish.css?v=202612151409">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;700&display=swap">
+<link rel="stylesheet" href="luxe.css?v=1797623603">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Store", "@id": "https://www.haywatches.co.il/#store", "name": "HAY Watches", "url": "https://www.haywatches.co.il/", "logo": "https://www.haywatches.co.il/assets/logo.png", "image": "https://www.haywatches.co.il/assets/hero-poster.jpg", "telephone": "+972-8-9944449", "email": "info@haywatches.co.il", "priceRange": "₪₪", "description": "שעונים חדשים ומשומשים, רצועות, אביזרים וחריטת לייזר", "address": {"@type": "PostalAddress", "streetAddress": "הרצל 49", "addressLocality": "אופקים", "addressCountry": "IL"}, "sameAs": ["https://www.facebook.com/share/1M7afAHcYC/"]}, {"@type": "WebSite", "@id": "https://www.haywatches.co.il/#website", "url": "https://www.haywatches.co.il/", "name": "HAY Watches", "inLanguage": "he", "publisher": {"@id": "https://www.haywatches.co.il/#store"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "האם אתם מוכרים שעונים מקוריים בלבד?", "acceptedAnswer": {"@type": "Answer", "text": "כן. אנחנו מוכרים שעונים מקוריים בלבד, ואין אצלנו העתקים או חיקויים. כל שעון עובר בדיקת מקוריות. שעונים חדשים מגיעים באריזה ובתעודות, ושעוני יד שנייה מגיעים עם כרטיס ובדרך כלל עם קופסה (לעיתים ללא קופסה)."}}, {"@type": "Question", "name": "איזו אחריות יש על השעונים?", "acceptedAnswer": {"@type": "Answer", "text": "שעונים חדשים מגיעים באריזה ובתעודות, עם אחריות יצרן של שנתיים לפחות (בדגמים מסוימים אחריות עולמית מהיצרן, בהתאם לדגם ולשנת ההוצאה). בדגמים שבתיאור שלהם צוינה אחריות מטעם HAY Watches, זו האחריות החלה עליהם במקום אחריות יצרן. שעונים יד שנייה מגיעים עם כרטיס, בדרך כלל עם קופסה (לעיתים ללא קופסה), ואחריות של 6 חודשים על התנועה הפנימית."}}, {"@type": "Question", "name": "כמה עולה משלוח ותוך כמה זמן השעון מגיע?", "acceptedAnswer": {"@type": "Answer", "text": "משלוח חינם בהזמנה מעל ₪1,500, ובהזמנות נמוכות יותר עלות קבועה של ₪45. השעון נארז באריזה מאובטחת ונשלח עם מעקב מלא, באמצעות שליח עד הבית, תוך 2–4 ימי עסקים. משלוחים לחו״ל בתיאום מראש."}}, {"@type": "Question", "name": "אפשר להחזיר שעון אם הוא לא מתאים?", "acceptedAnswer": {"@type": "Answer", "text": "כן. ניתן להחזיר מוצר תוך 14 יום ממועד הקבלה, במצבו המקורי ועם כל האריזות והתעודות, ללא דמי ביטול"}}, {"@type": "Question", "name": "איך משלמים באתר, והאם אפשר בתשלומים?", "acceptedAnswer": {"@type": "Answer", "text": "התשלום מתבצע במערכת סליקה מאובטחת (Hypay/יאד) בכרטיסי אשראי ישראליים ובינלאומיים. פרטי הכרטיס מוצפנים ואינם נשמרים באתר, והחיוב מתבצע רק לאחר אישור העסקה. ניתן לשלם גם בתשלומים, בהתאם למדיניות חברת האשראי."}}]}]}</script>
 </head>
 <body>
@@ -589,6 +591,7 @@ html body #policy .wrap{ max-width:1000px !important; }
       <svg id="musicPlayIcon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M7 5.5v13l12-6.5-12-6.5Z"/></svg>
       <svg id="musicStopIcon" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" style="display:none"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>
     </button>
+    <a class="head-logo" href="/" aria-label="HAY Watches"><img src="assets/logo-crop.png?v=1" alt="HAY Watches" width="150" height="62"></a>
     <audio id="bgMusic" src="assets/site-music.mp3" loop preload="none"></audio>
     <nav class="mainnav">
       <a href="#"><span class="he-txt">בית</span><span class="en-txt">Home</span></a>
@@ -646,42 +649,40 @@ html body #policy .wrap{ max-width:1000px !important; }
 </header>
 <main id="main">
 <!-- Hero -->
-<section class="hero">
+<section class="hero lx-hero" aria-roledescription="carousel" aria-label="HAY Watches">
   <h1 class="sr-only">HAY Watches – שעונים חדשים ומשומשים, רצועות ואביזרים</h1>
-  <video class="hero-video" muted loop playsinline preload="none" poster="assets/hero-poster.jpg" data-src="assets/hero.mp4" aria-hidden="true"></video>
-  <div class="hero-video-overlay"></div>
-  <img src="assets/logo.png?v=202612150750" alt="HAY Watches" class="hero-logo-main">
-  <div class="hero-inner">
-    <p>
-      <span class="he-txt"><span class="hc-main">שעונים שנבחרו בקפידה עם תשומת לב לכל פרט מהמנגנון ועד הרצועה</span><span class="hc-sub" lang="en" dir="ltr">Handpicked Watches Meticulously Crafted, From Movement to Strap</span><span class="hc-quote" lang="en" dir="ltr"><span class="hq-text">Time is what we want most, but what we use worst.</span><span class="hq-by">Arnold Bennett</span></span></span>
-      <span class="en-txt"><span class="hc-main">Watches carefully selected with attention to every detail from the movement to the strap</span><span class="hc-sub" lang="en" dir="ltr">Handpicked Watches Meticulously Crafted, From Movement to Strap</span><span class="hc-quote" lang="en" dir="ltr"><span class="hq-text">Time is what we want most, but what we use worst.</span><span class="hq-by">Arnold Bennett</span></span></span>
-    </p>
-    <div class="hero-menu" id="heroMenu">
-      <button type="button" class="hm-btn btn-arrow" id="heroMenuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="heroMenuPanel">
-        <span><span class="he-txt">למידע נוסף</span><span class="en-txt">Learn more</span></span>
-      </button>
-      <div class="hm-panel" id="heroMenuPanel" role="menu">
-        <a href="#catalog" role="menuitem"><span class="he-txt">כל השעונים</span><span class="en-txt">All Watches</span></a>
-        <a href="/men" role="menuitem"><span class="he-txt">שעוני גברים</span><span class="en-txt">Men's Watches</span></a>
-        <a href="/women" role="menuitem"><span class="he-txt">שעוני נשים</span><span class="en-txt">Women's Watches</span></a>
-        <a href="/kids" role="menuitem"><span class="he-txt">שעוני ילדים ונוער</span><span class="en-txt">Kids &amp; Teens Watches</span></a>
-        <span class="hm-sep" role="separator"></span>
-        <a href="/new" role="menuitem"><span class="he-txt">שעונים חדשים</span><span class="en-txt">New Watches</span></a>
-        <a href="/used" role="menuitem"><span class="he-txt">שעוני יד שנייה</span><span class="en-txt">Pre-Owned Watches</span></a>
-        <span class="hm-sep" role="separator"></span>
-        <a href="/accessories" role="menuitem"><span class="he-txt">אביזרים</span><span class="en-txt">Accessories</span></a>
-        <a href="/gifts" role="menuitem"><span class="he-txt">מתנות</span><span class="en-txt">Gifts</span></a>
-        <a href="/magazine" role="menuitem"><span class="he-txt">מגזין</span><span class="en-txt">Magazine</span></a>
-      </div>
+  <div class="lx-slide is-active" role="group" aria-roledescription="slide" aria-label="1 / 3">
+    <video class="hero-video" muted loop playsinline preload="none" poster="assets/hero-poster.jpg" data-src="assets/hero.mp4" aria-hidden="true"></video>
+    <div class="hero-video-overlay"></div>
+    <div class="lx-copy lx-copy-main">
+      <img src="assets/logo.png?v=202612150750" alt="HAY Watches" class="hero-logo-main">
+      <p class="lx-p"><span class="he-txt">שעונים שנבחרו בקפידה עם תשומת לב לכל פרט מהמנגנון ועד הרצועה</span><span class="en-txt">Watches carefully selected with attention to every detail from the movement to the strap</span></p>
+      <a class="lx-cta" href="/new"><span class="he-txt">לכל השעונים</span><span class="en-txt">View all watches</span></a>
     </div>
   </div>
+  <div class="lx-slide" role="group" aria-roledescription="slide" aria-label="2 / 3">
+    <img class="lx-bg" src="images/categories/men.jpg" alt="" loading="lazy" style="object-position:50% 40%">
+    <div class="lx-copy">
+      <h2 class="lx-h"><span class="he-txt">שעוני גברים</span><span class="en-txt">Men’s Watches</span></h2>
+      <p class="lx-p"><span class="he-txt">קלאסיקה, ספורט ווינטג׳, כל שעון נבדק ומתועד.</span><span class="en-txt">Classic, sport and vintage, every watch inspected and documented.</span></p>
+      <a class="lx-cta" href="/men"><span class="he-txt">לשעוני גברים</span><span class="en-txt">Shop men’s</span></a>
+    </div>
+  </div>
+  <div class="lx-slide" role="group" aria-roledescription="slide" aria-label="3 / 3">
+    <img class="lx-bg" src="images/categories/women-tile.jpg" alt="" loading="lazy" style="object-position:50% 35%">
+    <div class="lx-copy">
+      <h2 class="lx-h"><span class="he-txt">שעוני נשים</span><span class="en-txt">Women’s Watches</span></h2>
+      <p class="lx-p"><span class="he-txt">עדינות, אלגנטיות ופרטים שעושים את ההבדל.</span><span class="en-txt">Refined, elegant, in the details that matter.</span></p>
+      <a class="lx-cta" href="/women"><span class="he-txt">לשעוני נשים</span><span class="en-txt">Shop women’s</span></a>
+    </div>
+  </div>
+  <div class="lx-bars" role="tablist" aria-label="בחירת שקופית"><button type="button" class="on" aria-label="שקופית 1"></button><button type="button" aria-label="שקופית 2"></button><button type="button" aria-label="שקופית 3"></button></div>
   <script>
-  (function(){var m=document.getElementById('heroMenu'),b=document.getElementById('heroMenuBtn');if(!m||!b)return;
-  function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
-  b.addEventListener('click',function(e){e.stopPropagation();set(!m.classList.contains('open'));});
-  document.addEventListener('click',function(e){if(!m.contains(e.target))set(false);});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);b.focus();}});
-  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false);});});})();
+  (function(){var h=document.querySelector('.lx-hero');if(!h)return;var sl=h.querySelectorAll('.lx-slide'),bs=h.querySelectorAll('.lx-bars button'),i=0,t;
+  function go(n){i=(n+sl.length)%sl.length;sl.forEach(function(e,k){e.classList.toggle('is-active',k===i)});bs.forEach(function(e,k){e.classList.toggle('on',k===i)});}
+  function run(){clearInterval(t);t=setInterval(function(){go(i+1)},7000);}
+  bs.forEach(function(b,k){b.addEventListener('click',function(){go(k);run();});});
+  h.addEventListener('mouseenter',function(){clearInterval(t)});h.addEventListener('mouseleave',run);run();})();
   </script>
 </section>
 
@@ -710,6 +711,7 @@ html body #policy .wrap{ max-width:1000px !important; }
       <p><span class="he-txt">הבחירות המובילות של השבוע: אנו מציעים שעונים חדשים וגם שעונים יד שנייה, כל אחד עם בדיקת מקוריות ותיעוד מלא</span><span class="en-txt">This week's top picks: we offer both brand-new and pre-owned watches, each authenticated and fully documented</span></p>
     </div>
     <div class="prod-grid" id="prodGrid"></div>
+    <div class="lx-more"><a class="lx-btn" href="/new"><span class="he-txt">לכל השעונים</span><span class="en-txt">Discover all watches</span></a></div>
   </div>
 </section>
 
@@ -1024,6 +1026,7 @@ fetch(box.dataset.src,{method:'HEAD'}).then(function(r){
         </form>
       </div>
     </div>
+    <div class="foot-social"><a href="https://www.facebook.com/share/1M7afAHcYC/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8.5V7c0-.8.5-1.5 1.5-1.5H17V2.5h-2.5C12 2.5 10.5 4.2 10.5 6.8v1.7H8v3h2.5v9h3.5v-9h2.6l.4-3H14Z"/></svg></a></div>
     <div class="foot-bottom">
       <span>© 2026 HAY Watches. <span class="he-txt">כל הזכויות שמורות</span><span class="en-txt">All rights reserved</span></span>
       <span><a href="tel:089944449">08-9944449</a> · <a href="mailto:info@haywatches.co.il" class="email-em">info@haywatches.co.il</a></span>
@@ -1059,13 +1062,13 @@ fetch(box.dataset.src,{method:'HEAD'}).then(function(r){
       </div>`;
   }
   const prodGrid = document.getElementById('prodGrid');
-  PRODUCTS.filter(p=>p.featured).forEach(p=>prodGrid.insertAdjacentHTML('beforeend', prodCardHtml(p)));
-  /* Wide screens only: one more watch on each side so the row of featured pieces is full (hidden below 1101px) */
-  ['women-9','men-21'].forEach((id,i)=>{
-    const p = PRODUCTS.find(x=>x.id===id);
-    if(!p || p.featured || p.available!==true) return; // in-stock only
-    prodGrid.insertAdjacentHTML(i ? 'beforeend' : 'afterbegin', prodCardHtml(p).replace('class="prod-card"','class="prod-card wide-only"'));
-  });
+  /* "Latest": featured first, then the rest of the in-stock watches, 8 cards */
+  (function(){
+    const inStock = PRODUCTS.filter(p=>p.available===true && (p.cat==='men'||p.cat==='women'));
+    const ids = new Set(), list = [];
+    PRODUCTS.filter(p=>p.featured).concat(inStock.reverse()).forEach(p=>{ if(!ids.has(p.id) && list.length<8){ ids.add(p.id); list.push(p); }});
+    list.forEach(p=>prodGrid.insertAdjacentHTML('beforeend', prodCardHtml(p)));
+  })();
 
   /* ---- Magazine: stacked editorial list ---- */
   (function(){
