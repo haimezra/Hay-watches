@@ -143,3 +143,6 @@ html body .prod-img .badge, html body .prod-img .badge.used{ border-radius:999px
 html body .prod-img .avail-badge{ border-radius:999px !important; background:rgba(14,12,22,.5) !important; font-size:.66rem !important; padding:4px 10px !important; gap:6px !important; top:10px !important; inset-inline-start:10px !important; border:1px solid rgba(255,255,255,.14) !important; letter-spacing:.04em; }
 html body .prod-img .avail-dot{ width:6px !important; height:6px !important; }
 html body .prod-img .avail-badge{ width:auto !important; right:auto !important; left:auto !important; inset-inline-end:auto !important; inset-inline-start:10px !important; max-width:none !important; display:inline-flex !important; align-items:center; }
+html body .prod-img .badge, html body .prod-img .badge.used{ font-size:.58rem !important; padding:2px 8px !important; top:8px !important; inset-inline-end:8px !important; letter-spacing:.04em !important; }
+html body .prod-img .avail-badge{ font-size:.58rem !important; padding:2px 8px !important; top:8px !important; inset-inline-start:8px !important; gap:4px !important; }
+html body .prod-img .avail-dot{ width:5px !important; height:5px !important; }
