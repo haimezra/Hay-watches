@@ -275,7 +275,7 @@
   // "new" / "used" are views across all watch categories (not accessories, straps or boxes)
   const isCondView = (catKey === 'new' || catKey === 'used');
   const items = isCondView
-    ? PRODUCTS.filter(p => ['men','women','kids'].includes(p.cat) && (p.cond === 'used') === (catKey === 'used'))
+    ? PRODUCTS.filter(p => ['men','women'].includes(p.cat) && (p.cond === 'used') === (catKey === 'used'))
     : PRODUCTS.filter(p=>p.cat===catKey && (!kt || p.kidType===kidType));
   const prodGrid = document.getElementById('prodGrid');
 
