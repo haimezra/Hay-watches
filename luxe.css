@@ -137,3 +137,9 @@ html body footer h5{ font-weight:500 !important; letter-spacing:.14em !important
 html body .cat{ aspect-ratio:4/5 !important; height:auto !important; position:relative !important; overflow:hidden !important; }
 html body .cat > img, html body .cat > video, html body .cat .cat-bg-video{ position:absolute !important; inset:0 !important; width:100% !important; height:100% !important; max-height:none !important; object-fit:cover !important; }
 html body .cat h3{ position:absolute !important; inset-inline:0 !important; bottom:20px !important; margin:0 !important; padding:0 10px; }
+
+/* small, rounded, translucent pills on product images */
+html body .prod-img .badge, html body .prod-img .badge.used{ border-radius:999px !important; background:rgba(14,12,22,.5) !important; color:#fff !important; font-size:.66rem !important; letter-spacing:.06em !important; padding:4px 11px !important; line-height:1.4; top:10px !important; inset-inline-start:auto !important; inset-inline-end:10px !important; border:1px solid rgba(255,255,255,.14) !important; }
+html body .prod-img .avail-badge{ border-radius:999px !important; background:rgba(14,12,22,.5) !important; font-size:.66rem !important; padding:4px 10px !important; gap:6px !important; top:10px !important; inset-inline-start:10px !important; border:1px solid rgba(255,255,255,.14) !important; letter-spacing:.04em; }
+html body .prod-img .avail-dot{ width:6px !important; height:6px !important; }
+html body .prod-img .avail-badge{ width:auto !important; right:auto !important; left:auto !important; inset-inline-end:auto !important; inset-inline-start:10px !important; max-width:none !important; display:inline-flex !important; align-items:center; }
