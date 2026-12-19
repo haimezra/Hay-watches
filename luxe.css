@@ -146,3 +146,13 @@ html body .prod-img .avail-badge{ width:auto !important; right:auto !important; 
 html body .prod-img .badge, html body .prod-img .badge.used{ font-size:.58rem !important; padding:2px 8px !important; top:8px !important; inset-inline-end:8px !important; letter-spacing:.04em !important; }
 html body .prod-img .avail-badge{ font-size:.58rem !important; padding:2px 8px !important; top:8px !important; inset-inline-start:8px !important; gap:4px !important; }
 html body .prod-img .avail-dot{ width:5px !important; height:5px !important; }
+
+/* engraving tile: compact, balanced triptych (live simulation in the middle) */
+html body #engrave .eng-media{ grid-template-columns:1fr 1.25fr 1fr !important; gap:12px !important; max-width:720px !important; align-items:center; margin:8px auto 28px !important; }
+html body #engrave .eng-live{ grid-column:auto !important; order:0 !important; }
+html body #engrave .eng-ph{ border-radius:12px !important; box-shadow:0 10px 26px rgba(0,0,0,.4) !important; }
+html body #engrave .eng-live{ border-color:rgba(155,127,199,.55) !important; }
+@media (max-width:640px){
+  html body #engrave .eng-media{ gap:8px !important; max-width:100% !important; }
+  html body #engrave .eng-ph{ border-radius:10px !important; }
+}
