@@ -156,3 +156,4 @@ html body #engrave .eng-live{ border-color:rgba(155,127,199,.55) !important; }
   html body #engrave .eng-media{ gap:8px !important; max-width:100% !important; }
   html body #engrave .eng-ph{ border-radius:10px !important; }
 }
+html body .cat-hero.has-bg{ background-size:cover !important; background-position:center !important; background-repeat:no-repeat !important; padding-block:34px !important; }

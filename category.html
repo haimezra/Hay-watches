@@ -58,7 +58,7 @@
 <link rel="stylesheet" href="boutique-theme.css?v=202610181200">
 <link rel="stylesheet" href="premium.css?v=202612031600">
 <link rel="stylesheet" href="finish.css?v=202612151409">
-<link rel="stylesheet" href="luxe.css?v=1797699887">
+<link rel="stylesheet" href="luxe.css?v=1797758906">
 </head>
 <body>
 
@@ -251,6 +251,10 @@
     hero.classList.add('has-video');
     hero.style.backgroundImage = `url("${hv.poster}")`;
     hero.insertAdjacentHTML('afterbegin', `<video class="cat-hero-video" muted loop playsinline preload="none" poster="${hv.poster}" data-src="${hv.src}" aria-hidden="true"></video><div class="cat-hero-video-overlay"></div>`);
+  } else if(catKey==='new' || catKey==='used'){
+    const h=document.querySelector('.cat-hero');
+    h.classList.add('has-bg');
+    h.style.backgroundImage = `linear-gradient(180deg, rgba(10,10,16,.55) 0%, rgba(10,10,16,.9) 100%), url("assets/showreel-poster.jpg")`;
   } else if(meta.img){
     const HERO_IMGS = { straps:'images/categories/straps-hero.webp?v=2' };
     document.querySelector('.cat-hero').style.backgroundImage =
