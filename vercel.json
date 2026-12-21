@@ -109,5 +109,12 @@
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/((?!maintenance$|maintenance\\.html$|assets/|images/|favicon|apple-touch-icon).*)",
+      "destination": "/maintenance",
+      "permanent": false
+    }
   ]
 }
