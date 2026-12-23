@@ -9,8 +9,14 @@ const CATEGORIES = {
   accessories: { he:"אביזרים וקופסאות",    en:"Accessories & Boxes", img:"images/categories/accessories-box.jpg" },
   kids:        { he:"שעוני ילדים ונוער",   en:"Kids & Teens Watches" },
   new:         { he:"שעונים חדשים",        en:"New Watches" },          // view only: all new watches (men, women, kids)
-  used:        { he:"שעוני יד שנייה",       en:"Pre-Owned Watches" }     // view only: all pre-owned watches
+  used:        { he:"שעוני יד שנייה",       en:"Pre-Owned Watches" },    // view only: all pre-owned watches
+  luxury:      { he:"שעוני יוקרה",         en:"Luxury Watches" }        // view only: every men's / women's watch priced above LUXURY_MIN
 };
+
+// Luxury rule: a men's or women's watch priced above LUXURY_MIN shows on /luxury instead of /men or /women.
+// (The product itself keeps cat:"men"/"women", so checkout, gifts and the home page keep working.)
+const LUXURY_MIN = 2000;
+function isLuxury(p){ return (p.cat==='men' || p.cat==='women') && p.price > LUXURY_MIN; }
 
 // ===== Kids & Teens watches: how to add a product =====
 // Add an entry to PRODUCTS below with cat:"kids" plus these two fields (they decide where it shows on kids.html):

@@ -4,7 +4,7 @@ const path = require('path');
 const vm = require('vm');
 
 const SITE = 'https://www.haywatches.co.il';
-const PAGES = ['', 'men', 'women', 'new', 'used', 'accessories', 'straps', 'kids', 'kids-analog', 'kids-digital', 'kids-smart',
+const PAGES = ['', 'men', 'women', 'luxury', 'new', 'used', 'accessories', 'straps', 'kids', 'kids-analog', 'kids-digital', 'kids-smart',
   'gifts', 'employee-gifts','engraving', 'about', 'contact', 'guide-first-watch', 'guide-automatic-vs-quartz', 'guide-strap-care', 'guide-fake-watches',
   'terms', 'privacy', 'accessibility'];
 

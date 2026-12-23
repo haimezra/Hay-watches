@@ -87,6 +87,7 @@
           <a href="/#catalog"><span class="he-txt">כל השעונים</span><span class="en-txt">All Watches</span></a>
           <a href="/men"><span class="he-txt">שעוני גברים</span><span class="en-txt">Men's Watches</span></a>
           <a href="/women"><span class="he-txt">שעוני נשים</span><span class="en-txt">Women's Watches</span></a>
+          <a href="/luxury"><span class="he-txt">שעוני יוקרה</span><span class="en-txt">Luxury Watches</span></a>
           <a href="/kids"><span class="he-txt">שעוני ילדים ונוער</span><span class="en-txt">Kids &amp; Teens Watches</span></a>
           <span class="nav-dd-sep" role="separator"></span>
           <a href="/new"><span class="he-txt">שעונים חדשים</span><span class="en-txt">New Watches</span></a>
@@ -116,6 +117,7 @@
         <a href="/#catalog" onclick="toggleMobileMenu()"><span class="he-txt">כל השעונים</span><span class="en-txt">All Watches</span></a>
         <a href="/men" onclick="toggleMobileMenu()"><span class="he-txt">שעוני גברים</span><span class="en-txt">Men's Watches</span></a>
         <a href="/women" onclick="toggleMobileMenu()"><span class="he-txt">שעוני נשים</span><span class="en-txt">Women's Watches</span></a>
+        <a href="/luxury" onclick="toggleMobileMenu()"><span class="he-txt">שעוני יוקרה</span><span class="en-txt">Luxury Watches</span></a>
         <a href="/kids" onclick="toggleMobileMenu()"><span class="he-txt">שעוני ילדים ונוער</span><span class="en-txt">Kids &amp; Teens Watches</span></a>
         <a href="/new" onclick="toggleMobileMenu()"><span class="he-txt">שעונים חדשים</span><span class="en-txt">New Watches</span></a>
         <a href="/used" onclick="toggleMobileMenu()"><span class="he-txt">שעוני יד שנייה</span><span class="en-txt">Pre-Owned Watches</span></a>
@@ -222,7 +224,7 @@
   </div>
 </footer>
 
-<script src="data.js?v=202612210750"></script>
+<script src="data.js?v=202612230900"></script>
 <script src="main.js?v=202612131805"></script>
 <script>
   const catKey = qs('cat') || 'men';
@@ -280,7 +282,9 @@
   const isCondView = (catKey === 'new' || catKey === 'used');
   const items = isCondView
     ? PRODUCTS.filter(p => ['men','women'].includes(p.cat) && (p.cond === 'used') === (catKey === 'used'))
-    : PRODUCTS.filter(p=>p.cat===catKey && (!kt || p.kidType===kidType));
+    : (catKey === 'luxury'
+        ? PRODUCTS.filter(isLuxury)
+        : PRODUCTS.filter(p=>p.cat===catKey && (!kt || p.kidType===kidType) && !isLuxury(p)));
   const prodGrid = document.getElementById('prodGrid');
 
   if(catKey === 'women' || catKey === 'men'){
@@ -350,6 +354,7 @@
                 <span class="he-txt">${p.cond==='used'?'יד שנייה':'חדש'}</span><span class="en-txt">${p.cond==='used'?'Pre-Owned':'New'}</span>
               </span>
               ${productImgHtml(p)}
+              ${p.sold===true ? '<span class="sold-band" style="position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2;background:rgba(24,24,24,.9);color:#fff;text-align:center;font-weight:600;font-size:.8rem;letter-spacing:.28em;line-height:1;padding:7px 0 7px .28em;pointer-events:none;">SOLD OUT</span>' : ''}
               <span class="view-details"><span class="he-txt">לצפייה בפרטים</span><span class="en-txt">View Details</span></span>
             </div>
             <div class="prod-body">

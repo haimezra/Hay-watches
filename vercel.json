@@ -74,6 +74,10 @@
       "destination": "/api/category?cat=women"
     },
     {
+      "source": "/luxury",
+      "destination": "/api/category?cat=luxury"
+    },
+    {
       "source": "/new",
       "destination": "/api/category?cat=new"
     },
